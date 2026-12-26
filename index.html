@@ -271,6 +271,48 @@
     .bn-picked-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .bn-picked-txt strong { font-size: 14px; font-weight: 700; color: #1e3a8a; }
     .bn-picked-txt span { font-size: 11.5px; color: #475569; font-weight: 600; }
+    .bn-quick-saved {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+    }
+    .bn-quick-saved-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 30px;
+      border: none;
+      background: transparent;
+      color: #1e3a8a;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      padding: 2px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-quick-saved-x {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     .bn-tea-grid {
       display: grid;
@@ -689,6 +731,10 @@
       </div>
       <div class="bn-card-body">
         <div id="bnPickerArea" style="display:flex;flex-direction:column;gap:9px;">
+          <div id="bnQuickSavedBar" class="bn-quick-saved bn-hidden">
+            <button type="button" id="btnUseSavedTeacher" class="bn-quick-saved-btn">⚡ Tiếp tục</button>
+            <button type="button" id="btnForgetSavedTeacher" class="bn-quick-saved-x" title="Xóa tên GV đã nhớ trên máy này" aria-label="Xóa tên GV đã nhớ">✕</button>
+          </div>
           <div id="bnDeptGrid" class="bn-dept-grid"></div>
           <div class="bn-input-wrap">
             <input id="inpTeaSearch" type="text" class="bn-input has-clear" placeholder="🔍 Gõ tên không dấu để tìm nhanh..." autocomplete="off" />
@@ -890,6 +936,7 @@
         accepting: true,
         lockedWeeks: {},
         teachers: [],
+        savedTeacherPref: null,
         selectedDept: '',
         selectedTeacherName: '',
         teacherPickerCollapsed: false,
@@ -1071,6 +1118,26 @@
           .replace(/\s*-\s*TV$/i, '');
       }
 
+      function clearSavedTeacherPref() {
+        state.savedTeacherPref = null;
+        try { localStorage.removeItem(PREF_KEY); } catch (_) {}
+        renderQuickSavedBar();
+      }
+
+      function renderQuickSavedBar() {
+        const bar = $('bnQuickSavedBar');
+        if (!bar) return;
+        const p = state.savedTeacherPref;
+        const t = p ? state.teachers.find((x) => x.name === p.name) : null;
+        if (!t) {
+          bar.classList.add('bn-hidden');
+          return;
+        }
+        const deptTag = t.dept ? ` (${shortDeptName(t.dept)})` : '';
+        $('btnUseSavedTeacher').textContent = `⚡ Tiếp tục: ${t.displayName || t.name}${deptTag}`;
+        bar.classList.remove('bn-hidden');
+      }
+
       function renderDeptGrid() {
         const counts = new Map();
         state.teachers.forEach((t) => {
@@ -1190,7 +1257,8 @@
           state.myEntries = Array.isArray(res.entries) ? res.entries : [];
           if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
           if (res.today) state.todayIso = res.today;
-          try { localStorage.setItem(PREF_KEY, JSON.stringify({ name: t.name, dept: t.dept })); } catch (_) {}
+          state.savedTeacherPref = { name: t.name, dept: t.dept || '' };
+          try { localStorage.setItem(PREF_KEY, JSON.stringify(state.savedTeacherPref)); } catch (_) {}
           enterWorkspace();
         } catch (err) {
           $('bnAuthErr').textContent = err.message || String(err);
@@ -1662,15 +1730,38 @@
         $('btnVerifyNoPin').addEventListener('click', doVerifyTeacher);
         $('inpPin4').addEventListener('keydown', (e) => { if (e.key === 'Enter') doVerifyTeacher(); });
 
+        $('btnUseSavedTeacher').addEventListener('click', () => {
+          const p = state.savedTeacherPref;
+          if (!p || !state.teachers.some((t) => t.name === p.name)) return;
+          state.selectedDept = p.dept || '';
+          state.selectedTeacherName = p.name;
+          state.teacherPickerCollapsed = true;
+          renderDeptGrid();
+          renderTeacherGrid();
+          updateAuthStepForSelection(true);
+        });
+
+        $('btnForgetSavedTeacher').addEventListener('click', () => {
+          clearSavedTeacherPref();
+        });
+
         $('btnRepickTeacher').addEventListener('click', () => {
+          clearSavedTeacherPref();
+          state.selectedTeacherName = '';
+          state.selectedDept = '';
           state.teacherPickerCollapsed = false;
+          renderDeptGrid();
+          renderTeacherGrid();
           updateAuthStepForSelection(false);
         });
 
         $('btnChangeTeacher').addEventListener('click', () => {
+          clearSavedTeacherPref();
           state.verifiedTeacher = null;
           state.verifiedPin = '';
           state.hideHistoryNoPhone = false;
+          state.selectedTeacherName = '';
+          state.selectedDept = '';
           state.teacherPickerCollapsed = false;
           state.myEntries = [];
           state.drafts = {};
@@ -1929,12 +2020,11 @@
           try {
             const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
             if (saved && saved.name && state.teachers.some((t) => t.name === saved.name)) {
-              state.selectedDept = saved.dept || '';
-              state.selectedTeacherName = saved.name;
-              state.teacherPickerCollapsed = true;
+              state.savedTeacherPref = { name: saved.name, dept: saved.dept || '' };
             }
           } catch (_) {}
 
+          renderQuickSavedBar();
           renderDeptGrid();
           renderTeacherGrid();
           updateAuthStepForSelection(false);
