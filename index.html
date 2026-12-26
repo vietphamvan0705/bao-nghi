@@ -1002,6 +1002,7 @@
         <button type="button" id="btnRefreshMine" class="bn-btn bn-btn-sm">↻ Tải lại</button>
       </div>
       <div class="bn-card-body">
+        <div id="bnMyEntriesErr" class="bn-banner is-danger bn-hidden"></div>
         <div id="bnMyEntriesList" class="bn-entry-list"></div>
       </div>
     </section>
@@ -1628,6 +1629,8 @@
       function renderMyEntries() {
         const list = state.myEntries || [];
         $('bnMyEntriesCount').textContent = String(list.length);
+        const myErrEl = $('bnMyEntriesErr');
+        if (myErrEl) myErrEl.classList.add('bn-hidden');
         if (!list.length) {
           $('bnMyEntriesCard').classList.add('bn-hidden');
           return;
@@ -1690,6 +1693,8 @@
             const ok = await showConfirm('Hủy đăng ký nghỉ?', `Xóa ngày nghỉ ${fmtDayFull(ent.date)} (${describeScope(ent)}) khỏi danh sách?`);
             if (!ok) return;
             btn.disabled = true;
+            const myErrEl = $('bnMyEntriesErr');
+            if (myErrEl) myErrEl.classList.add('bn-hidden');
             try {
               const res = await callApi({
                 action: 'leavePublicDelete',
@@ -1698,16 +1703,22 @@
                 entryId: ent.id
               });
               if (!res || !res.ok) {
-                $('bnSubmitErr').textContent = (res && res.error) || 'Không thể hủy mục này.';
-                $('bnSubmitErr').classList.remove('bn-hidden');
+                if (myErrEl) {
+                  myErrEl.textContent = (res && res.error) || 'Không thể hủy mục này.';
+                  myErrEl.classList.remove('bn-hidden');
+                  myErrEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
                 return;
               }
               state.myEntries = Array.isArray(res.entries) ? res.entries : [];
               renderMyEntries();
               renderCalendar();
             } catch (err) {
-              $('bnSubmitErr').textContent = err.message || String(err);
-              $('bnSubmitErr').classList.remove('bn-hidden');
+              if (myErrEl) {
+                myErrEl.textContent = err.message || String(err);
+                myErrEl.classList.remove('bn-hidden');
+                myErrEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
             } finally {
               btn.disabled = false;
             }
@@ -2118,6 +2129,8 @@
         $('btnRefreshMine').addEventListener('click', async () => {
           if (!state.verifiedTeacher) return;
           $('btnRefreshMine').disabled = true;
+          const myErrEl = $('bnMyEntriesErr');
+          if (myErrEl) myErrEl.classList.add('bn-hidden');
           try {
             const res = await callApi({
               action: 'leavePublicLookup',
@@ -2129,8 +2142,16 @@
               if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
               renderMyEntries();
               renderCalendar();
+            } else if (myErrEl) {
+              myErrEl.textContent = (res && res.error) || 'Không tải lại được lịch đã gửi.';
+              myErrEl.classList.remove('bn-hidden');
             }
-          } catch (_) {}
+          } catch (err) {
+            if (myErrEl) {
+              myErrEl.textContent = err.message || 'Lỗi kết nối khi tải lại lịch đã gửi.';
+              myErrEl.classList.remove('bn-hidden');
+            }
+          }
           $('btnRefreshMine').disabled = false;
         });
 
