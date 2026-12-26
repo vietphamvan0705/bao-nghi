@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   <style>
     :root {
-      --bg: #e2e8f0;
+      --bg: #dbe4f0;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
@@ -104,20 +104,21 @@
       padding: 12px 12px calc(32px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       overflow-x: clip;
     }
     .bn-card {
       background: var(--card);
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
       overflow: hidden;
     }
     .bn-card-head {
       padding: 10px 12px;
       background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1.5px solid #e2e8f0;
+      border-left: 5px solid #2563eb;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -126,13 +127,71 @@
     }
     .bn-card-head h2 {
       margin: 0;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--blue-dark);
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    /* Phân màu tách biệt rõ ràng từng khối bước */
+    .bn-card.is-step1 {
+      border-color: #93c5fd;
+      background: #ffffff;
+    }
+    .bn-card.is-step1 .bn-card-head {
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
+      border-bottom-color: #bfdbfe;
+      border-left-color: #1d4ed8;
+    }
+    .bn-card.is-identity {
+      border-color: #93c5fd;
+      border-left: 5px solid #1e3a8a;
+    }
+    .bn-card.is-sent-card {
+      border-color: #fcd34d;
+      background: #fffdf5;
+    }
+    .bn-card.is-sent-card .bn-card-head {
+      background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+      border-bottom-color: #fde68a;
+      border-left-color: #d97706;
+    }
+    .bn-card.is-sent-card .bn-card-head h2 {
+      color: #92400e;
+    }
+    .bn-card.is-step2 {
+      border-color: #93c5fd;
+      background: #ffffff;
+    }
+    .bn-card.is-step2 .bn-card-head {
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
+      border-bottom-color: #bfdbfe;
+      border-left-color: #2563eb;
+    }
+    .bn-card.is-step3 {
+      border-color: #5eead4;
+      background: #f5fefc;
+    }
+    .bn-card.is-step3 .bn-card-head {
+      background: linear-gradient(90deg, #ccfbf1 0%, #f0fdfa 100%);
+      border-bottom-color: #99f6e4;
+      border-left-color: #0f766e;
+    }
+    .bn-card.is-step3 .bn-card-head h2 {
+      color: #115e59;
+    }
+    .bn-cal-hint {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
+      border-radius: 9px;
+      padding: 6px 8px;
+      line-height: 1.3;
     }
     .bn-card-head .bn-btn-sm { flex-shrink: 0; white-space: nowrap; }
     .bn-card-body {
@@ -217,60 +276,31 @@
     .bn-btn-danger-soft { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
     .bn-btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* Step 1: Compact Dept + 1-line Teacher Grid + Auto-collapse */
-    .bn-dept-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+    /* Step 1: 2 Dropdown Selects (Tổ CM + Giáo viên) + Quick Saved Chip */
+    .bn-select {
       width: 100%;
-    }
-    .bn-dept-pill {
-      width: 100%;
-      min-height: 34px;
-      padding: 5px 9px;
-      border-radius: 9px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-      text-align: left;
-      white-space: nowrap;
-      overflow: hidden;
-      font-family: inherit;
-    }
-    .bn-dept-pill > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .bn-dept-pill[data-dept=""] { grid-column: 1 / -1; justify-content: center; text-align: center; }
-    .bn-dept-pill .bn-cnt {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #475569;
-      flex-shrink: 0;
-    }
-    .bn-dept-pill.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
-    .bn-dept-pill.active .bn-cnt { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
-
-    .bn-picked-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
+      min-height: 42px;
+      padding: 8px 34px 8px 12px;
       border-radius: 10px;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23475569' d='M2 4l4 4 4-4' stroke='%23475569' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill-opacity='0'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 0.15s;
     }
-    .bn-picked-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .bn-picked-txt strong { font-size: 14px; font-weight: 700; color: #1e3a8a; }
-    .bn-picked-txt span { font-size: 11.5px; color: #475569; font-weight: 600; }
+    .bn-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
     .bn-quick-saved {
       display: flex;
       align-items: center;
@@ -314,47 +344,6 @@
       justify-content: center;
     }
 
-    .bn-tea-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      max-height: 192px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 2px;
-      -webkit-overflow-scrolling: touch;
-    }
-    @media (min-width: 600px) {
-      .bn-tea-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 220px; }
-    }
-    .bn-tea-card {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 9px;
-      background: #ffffff;
-      padding: 7px 9px;
-      min-height: 36px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      transition: border-color 0.12s, background 0.12s;
-      font-family: inherit;
-    }
-    .bn-tea-card:hover { border-color: #93c5fd; background: #f8fbff; }
-    .bn-tea-card.active { border-color: #1d4ed8; background: #eff6ff; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16); }
-    .bn-tea-card-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-    }
-    .bn-tea-card.active .bn-tea-card-name { color: #1d4ed8; }
-    .bn-tea-empty { grid-column: 1 / -1; text-align: center; padding: 18px 10px; color: #64748b; font-size: 13px; font-weight: 700; }
-
     .bn-pin-box {
       background: #f8fafc;
       border: 1.5px dashed #93c5fd;
@@ -381,8 +370,8 @@
     /* Step 2: Visual 6-Column Calendar (T2 -> T7) */
     .bn-quick-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .bn-qjmp-btn {
-      min-height: 35px;
-      padding: 5px 6px;
+      min-height: 44px;
+      padding: 5px 4px;
       border-radius: 9px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
@@ -391,23 +380,42 @@
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .bn-qjmp-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
     }
     .bn-qjmp-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
-    .bn-cal-nav { display: grid; grid-template-columns: 78px minmax(0, 1fr) 78px; align-items: stretch; gap: 6px; }
-    .bn-cal-nav .bn-btn { width: 100%; min-height: 36px; padding: 4px 6px; white-space: nowrap; }
+    .bn-qjmp-btn.active .bn-qjmp-sub { color: rgba(255, 255, 255, 0.9); }
+    .bn-cal-nav { display: grid; grid-template-columns: 70px minmax(0, 1fr) 70px; align-items: stretch; gap: 6px; }
+    .bn-cal-nav .bn-btn { width: 100%; min-height: 36px; padding: 4px 4px; white-space: nowrap; }
     .bn-cal-month-title {
       text-align: center;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #0f172a;
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 6px 6px;
+      padding: 6px 4px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    @media (min-width: 440px) {
+      .bn-cal-nav { grid-template-columns: 82px minmax(0, 1fr) 82px; }
+      .bn-cal-month-title { font-size: 13.5px; }
     }
     .bn-cal-legend {
       display: flex;
@@ -472,6 +480,8 @@
       font-family: inherit;
       transition: background 0.1s;
     }
+    .bn-cal-wrap.is-week-mode .bn-cal-cell { min-height: 68px; justify-content: center; gap: 4px; }
+    .bn-cal-wrap.is-week-mode .bn-c-num { font-size: 13px; }
     .bn-cal-cell:last-child { border-right: none; }
     .bn-cal-cell:hover:not(:disabled) { background: #eff6ff; }
     .bn-cal-cell.is-out-month .bn-c-num { color: #94a3b8; }
@@ -483,9 +493,10 @@
     .bn-cal-cell.is-selected .bn-c-num { color: #ffffff !important; }
     .bn-c-num { font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.15; }
     .bn-c-sub {
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 700;
-      padding: 1px 4px;
+      padding: 1px 3px;
+      letter-spacing: -0.2px;
       border-radius: 999px;
       max-width: 96%;
       white-space: nowrap;
@@ -724,31 +735,25 @@
     <div id="bnNoticeBox" class="bn-banner is-info bn-hidden"></div>
     <div id="bnClosedBox" class="bn-banner is-danger bn-hidden">🔒 Nhà trường đang tạm khóa tiếp nhận đăng ký báo nghỉ. Thầy/Cô vẫn có thể tra cứu lịch đã gửi trước đó.</div>
 
-    <!-- Bước 1: Chọn Tổ CM & Giáo viên (1 khung gọn, tự thu gọn khi chọn tên) -->
-    <section id="bnStepAuth" class="bn-card bn-hidden">
+    <!-- Bước 1: Chọn Tổ CM & Giáo viên (2 danh sách thả xuống gọn chuẩn mobile) -->
+    <section id="bnStepAuth" class="bn-card is-step1 bn-hidden">
       <div class="bn-card-head">
-        <h2>👤 Bước 1: Chọn Giáo viên (<span id="bnTeaMatchCount">0</span>)</h2>
+        <h2>👤 Bước 1: Chọn Giáo viên</h2>
       </div>
       <div class="bn-card-body">
-        <div id="bnPickerArea" style="display:flex;flex-direction:column;gap:9px;">
-          <div id="bnQuickSavedBar" class="bn-quick-saved bn-hidden">
-            <button type="button" id="btnUseSavedTeacher" class="bn-quick-saved-btn">⚡ Tiếp tục</button>
-            <button type="button" id="btnForgetSavedTeacher" class="bn-quick-saved-x" title="Xóa tên GV đã nhớ trên máy này" aria-label="Xóa tên GV đã nhớ">✕</button>
-          </div>
-          <div id="bnDeptGrid" class="bn-dept-grid"></div>
-          <div class="bn-input-wrap">
-            <input id="inpTeaSearch" type="text" class="bn-input has-clear" placeholder="🔍 Gõ tên không dấu để tìm nhanh..." autocomplete="off" />
-            <button type="button" id="btnClearTeaSearch" class="bn-clear-inp bn-hidden" aria-label="Xóa ô tìm kiếm">✕</button>
-          </div>
-          <div id="bnTeaGrid" class="bn-tea-grid"></div>
+        <div id="bnQuickSavedBar" class="bn-quick-saved bn-hidden">
+          <button type="button" id="btnUseSavedTeacher" class="bn-quick-saved-btn">⚡ Tiếp tục</button>
+          <button type="button" id="btnForgetSavedTeacher" class="bn-quick-saved-x" title="Xóa tên GV đã nhớ trên máy này" aria-label="Xóa tên GV đã nhớ">✕</button>
         </div>
 
-        <div id="bnPickedBar" class="bn-picked-bar bn-hidden">
-          <div class="bn-picked-txt">
-            <strong id="bnPickedName">—</strong>
-            <span id="bnPickedDept">—</span>
-          </div>
-          <button type="button" id="btnRepickTeacher" class="bn-btn bn-btn-sm">Chọn lại</button>
+        <div class="bn-field">
+          <label class="bn-label" for="selDept">Tổ chuyên môn</label>
+          <select id="selDept" class="bn-select"></select>
+        </div>
+
+        <div class="bn-field">
+          <label class="bn-label" for="selTeacher">Họ và tên Giáo viên</label>
+          <select id="selTeacher" class="bn-select"></select>
         </div>
 
         <div id="bnPinWrap" class="bn-pin-box bn-hidden">
@@ -769,7 +774,7 @@
     </section>
 
     <!-- Thanh GV đã xác nhận -->
-    <section id="bnIdentityCard" class="bn-card bn-hidden">
+    <section id="bnIdentityCard" class="bn-card is-identity bn-hidden">
       <div class="bn-identity-bar">
         <div>
           <div class="bn-identity-name" id="bnIdName">—</div>
@@ -783,7 +788,7 @@
     <div id="bnSubmitResult" class="bn-banner is-ok bn-hidden"></div>
 
     <!-- Lịch nghỉ sắp tới đã gửi -->
-    <section id="bnMyEntriesCard" class="bn-card bn-hidden">
+    <section id="bnMyEntriesCard" class="bn-card is-sent-card bn-hidden">
       <div class="bn-card-head">
         <h2>📋 Lịch đã gửi (<span id="bnMyEntriesCount">0</span>)</h2>
         <button type="button" id="btnRefreshMine" class="bn-btn bn-btn-sm">↻ Tải lại</button>
@@ -794,22 +799,24 @@
     </section>
 
     <!-- Bước 2: Lịch trực quan 6 cột (T2 -> T7) -->
-    <section id="bnStepPick" class="bn-card bn-hidden">
+    <section id="bnStepPick" class="bn-card is-step2 bn-hidden">
       <div class="bn-card-head">
-        <h2>📅 Bước 2: Chạm ngày nghỉ trên lịch</h2>
+        <h2>📅 Bước 2: Chọn ngày nghỉ</h2>
       </div>
       <div class="bn-card-body">
         <div class="bn-quick-jumps">
-          <button type="button" class="bn-qjmp-btn" data-jump="this">Tuần này</button>
-          <button type="button" class="bn-qjmp-btn active" data-jump="next">Tuần tới</button>
-          <button type="button" class="bn-qjmp-btn" data-jump="nextMonth">Tháng sau</button>
+          <button type="button" class="bn-qjmp-btn" data-jump="this"><span>Tuần này</span><span class="bn-qjmp-sub" id="bnQjmpThisSub">—</span></button>
+          <button type="button" class="bn-qjmp-btn active" data-jump="next"><span>Tuần tới</span><span class="bn-qjmp-sub" id="bnQjmpNextSub">—</span></button>
+          <button type="button" class="bn-qjmp-btn" data-jump="month"><span>Xem tháng</span><span class="bn-qjmp-sub" id="bnQjmpMonthSub">—</span></button>
         </div>
 
         <div class="bn-cal-nav">
-          <button type="button" id="btnPrevMonth" class="bn-btn bn-btn-sm" title="Tháng trước">‹ Trước</button>
+          <button type="button" id="btnPrevMonth" class="bn-btn bn-btn-sm" title="Lùi lại">‹ Trước</button>
           <div class="bn-cal-month-title" id="bnMonthTitle">—</div>
-          <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tháng sau">Sau ›</button>
+          <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
         </div>
+
+        <div class="bn-cal-hint">👆 Chạm vào ngày cần nghỉ bên dưới để chọn buổi &amp; lý do</div>
 
         <div class="bn-cal-legend">
           <span><i class="bn-dot is-sel"></i>Bắt buộc nghỉ</span>
@@ -818,7 +825,7 @@
           <span><i class="bn-dot is-lock"></i>Tuần khóa</span>
         </div>
 
-        <div class="bn-cal-wrap">
+        <div class="bn-cal-wrap" id="bnCalWrap">
           <div class="bn-cal-head">
             <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div>
           </div>
@@ -828,7 +835,7 @@
     </section>
 
     <!-- Bước 3: Danh sách các ngày đã xác nhận + Gửi -->
-    <section id="bnStepSubmit" class="bn-card bn-hidden">
+    <section id="bnStepSubmit" class="bn-card is-step3 bn-hidden">
       <div class="bn-card-head">
         <h2>📨 Bước 3: Chờ gửi (<span id="bnDraftCount">0</span> ngày)</h2>
         <button type="button" id="btnClearDraft" class="bn-btn bn-btn-sm bn-btn-danger-soft bn-hidden">🗑️ Xóa hết</button>
@@ -935,15 +942,15 @@
         savedTeacherPref: null,
         selectedDept: '',
         selectedTeacherName: '',
-        teacherPickerCollapsed: false,
         verifiedTeacher: null,
         verifiedPin: '',
         hideHistoryNoPhone: false,
         myEntries: [],
+        viewMode: 'week', // 'week' | 'month'
+        viewWeekMon: '',
         viewYear: 2026,
         viewMonth: 11,
-        activeJump: 'next',
-        drafts: {}, // dateIso -> { date, scope, morningPeriods, afternoonPeriods, priority, reasonType, reasonText }
+        drafts: {}, // dateIso -> { date, scope, morningPeriods, afternoonPeriods, priority, reasonType }
         modalDraft: null // temporary draft inside Day Picker Popup
       };
 
@@ -1098,19 +1105,7 @@
         $('bnFatalCard').classList.remove('bn-hidden');
       }
 
-      // ==================== BƯỚC 1: CHỌN TỔ & GIÁO VIÊN (GỌN 1 KHUNG) ====================
-      function shortDeptName(fullDept) {
-        const s = String(fullDept || '').trim();
-        if (!s) return 'Khác';
-        return s
-          .replace(/Ngoại ngữ/gi, 'NN')
-          .replace(/Công nghệ/gi, 'CN')
-          .replace(/GDQPAN/gi, 'QP')
-          .replace(/GDKTPL/gi, 'KTPL')
-          .replace(/GDTC/gi, 'TD')
-          .replace(/\s*-\s*TV$/i, '');
-      }
-
+      // ==================== BƯỚC 1: CHỌN TỔ & GIÁO VIÊN (2 DANH SÁCH THẢ XUỐNG) ====================
       function clearSavedTeacherPref() {
         state.savedTeacherPref = null;
         try { localStorage.removeItem(PREF_KEY); } catch (_) {}
@@ -1126,82 +1121,72 @@
           bar.classList.add('bn-hidden');
           return;
         }
-        const deptTag = t.dept ? ` (${shortDeptName(t.dept)})` : '';
+        const deptTag = t.dept ? ` (${t.dept})` : '';
         $('btnUseSavedTeacher').textContent = `⚡ Tiếp tục: ${t.displayName || t.name}${deptTag}`;
         bar.classList.remove('bn-hidden');
       }
 
-      function renderDeptGrid() {
+      function renderDeptSelect() {
         const counts = new Map();
         state.teachers.forEach((t) => {
           const d = t.dept || 'Khác';
           counts.set(d, (counts.get(d) || 0) + 1);
         });
         const depts = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'vi'));
-        const html = [
-          `<button type="button" class="bn-dept-pill ${state.selectedDept === '' ? 'active' : ''}" data-dept=""><span>Tất cả Tổ CM</span><span class="bn-cnt">${state.teachers.length}</span></button>`
+        const opts = [
+          `<option value="">Tất cả Tổ CM (${state.teachers.length} GV)</option>`
         ];
         depts.forEach((d) => {
-          html.push(`<button type="button" class="bn-dept-pill ${state.selectedDept === d ? 'active' : ''}" data-dept="${escapeHtml(d)}" title="${escapeHtml(d)}"><span>${escapeHtml(shortDeptName(d))}</span><span class="bn-cnt">${counts.get(d)}</span></button>`);
+          opts.push(`<option value="${escapeHtml(d)}">${escapeHtml(d)} (${counts.get(d)} GV)</option>`);
         });
-        const box = $('bnDeptGrid');
-        box.innerHTML = html.join('');
-        box.querySelectorAll('.bn-dept-pill').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.selectedDept = btn.dataset.dept || '';
-            renderDeptGrid();
-            renderTeacherGrid();
-          });
-        });
+        const sel = $('selDept');
+        sel.innerHTML = opts.join('');
+        sel.value = state.selectedDept || '';
       }
 
-      function renderTeacherGrid() {
-        const q = stripVi($('inpTeaSearch').value);
-        $('btnClearTeaSearch').classList.toggle('bn-hidden', !($('inpTeaSearch').value || '').length);
+      function formatTeacherOptLabel(t) {
+        const full = t.displayName || t.name;
+        return (t.displayName && t.displayName !== t.name) ? `${full} (${t.name})` : full;
+      }
 
+      function renderTeacherSelect() {
+        const sel = $('selTeacher');
         const list = state.teachers.filter((t) => {
           const d = t.dept || 'Khác';
-          if (state.selectedDept && d !== state.selectedDept) return false;
-          if (q && !stripVi(`${t.displayName} ${t.name} ${t.dept}`).includes(q)) return false;
-          return true;
+          return !state.selectedDept || d === state.selectedDept;
         });
 
-        $('bnTeaMatchCount').textContent = String(list.length);
-        const grid = $('bnTeaGrid');
-        if (!list.length) {
-          grid.innerHTML = '<div class="bn-tea-empty">Không tìm thấy giáo viên phù hợp. Thử chọn "Tất cả" hoặc xóa ô tìm kiếm.</div>';
-          return;
-        }
-        grid.innerHTML = list.map((t) => {
-          const active = state.selectedTeacherName === t.name;
-          const tip = [t.displayName || t.name, t.displayName && t.displayName !== t.name ? `(${t.name})` : '', t.dept || ''].filter(Boolean).join(' — ');
-          return `
-            <button type="button" class="bn-tea-card ${active ? 'active' : ''}" data-tea-name="${escapeHtml(t.name)}" title="${escapeHtml(tip)}">
-              <span class="bn-tea-card-name">${escapeHtml(t.displayName || t.name)}</span>
-            </button>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.bn-tea-card').forEach((card) => {
-          card.addEventListener('click', () => {
-            state.selectedTeacherName = card.dataset.teaName || '';
-            state.teacherPickerCollapsed = true;
-            renderTeacherGrid();
-            updateAuthStepForSelection(true);
+        let html = '<option value="">-- Chọn Họ và tên Giáo viên --</option>';
+        if (state.selectedDept) {
+          html += list.map((t) =>
+            `<option value="${escapeHtml(t.name)}">${escapeHtml(formatTeacherOptLabel(t))}</option>`
+          ).join('');
+        } else {
+          const byDept = new Map();
+          list.forEach((t) => {
+            const d = t.dept || 'Khác';
+            if (!byDept.has(d)) byDept.set(d, []);
+            byDept.get(d).push(t);
           });
-        });
+          const depts = Array.from(byDept.keys()).sort((a, b) => a.localeCompare(b, 'vi'));
+          html += depts.map((d) => {
+            const arr = byDept.get(d) || [];
+            const inner = arr.map((t) =>
+              `<option value="${escapeHtml(t.name)}">${escapeHtml(formatTeacherOptLabel(t))}</option>`
+            ).join('');
+            return `<optgroup label="Tổ ${escapeHtml(d)} (${arr.length} GV)">${inner}</optgroup>`;
+          }).join('');
+        }
+        sel.innerHTML = html;
+
+        const stillValid = list.some((t) => t.name === state.selectedTeacherName);
+        if (!stillValid) state.selectedTeacherName = '';
+        sel.value = state.selectedTeacherName || '';
       }
 
       function updateAuthStepForSelection(shouldFocus) {
         const t = state.teachers.find((x) => x.name === state.selectedTeacherName) || null;
         $('bnAuthErr').classList.add('bn-hidden');
-        const showCollapsed = !!(t && state.teacherPickerCollapsed);
-        $('bnPickerArea').classList.toggle('bn-hidden', showCollapsed);
-        $('bnPickedBar').classList.toggle('bn-hidden', !showCollapsed);
-        if (showCollapsed) {
-          $('bnPickedName').textContent = `✓ ${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
-          $('bnPickedDept').textContent = t.dept ? `Tổ ${t.dept}` : 'Giáo viên nhà trường';
-        }
         if (!t) {
           $('bnPinWrap').classList.add('bn-hidden');
           $('bnNoPinWrap').classList.add('bn-hidden');
@@ -1262,6 +1247,15 @@
         }
       }
 
+      function getDefaultMonthTarget(todayIso) {
+        const todayDate = parseIso(todayIso) || new Date();
+        const nextSat = parseIso(addDaysIso(getMondayIso(todayIso), 12)) || todayDate;
+        if (nextSat.getFullYear() !== todayDate.getFullYear() || nextSat.getMonth() !== todayDate.getMonth()) {
+          return { year: nextSat.getFullYear(), month: nextSat.getMonth() };
+        }
+        return { year: todayDate.getFullYear(), month: todayDate.getMonth() };
+      }
+
       function enterWorkspace() {
         const t = state.verifiedTeacher;
         $('bnStepAuth').classList.add('bn-hidden');
@@ -1271,10 +1265,11 @@
         $('bnNoPhonePrivacyBox').classList.toggle('bn-hidden', !state.hideHistoryNoPhone);
 
         const nextMon = addDaysIso(getMondayIso(state.todayIso), 7);
-        const nmDate = parseIso(nextMon) || new Date();
-        state.viewYear = nmDate.getFullYear();
-        state.viewMonth = nmDate.getMonth();
-        state.activeJump = 'next';
+        const defM = getDefaultMonthTarget(state.todayIso);
+        state.viewMode = 'week';
+        state.viewWeekMon = nextMon;
+        state.viewYear = defM.year;
+        state.viewMonth = defM.month;
 
         renderMyEntries();
         if (state.accepting) {
@@ -1331,8 +1326,9 @@
           btn.addEventListener('click', () => {
             const ent = state.myEntries.find((x) => x.id === btn.dataset.editId);
             if (!ent) return;
-            const dObj = parseIso(ent.date);
-            if (dObj) { state.viewYear = dObj.getFullYear(); state.viewMonth = dObj.getMonth(); renderCalendar(); }
+            state.viewMode = 'week';
+            state.viewWeekMon = getMondayIso(ent.date);
+            renderCalendar();
             const rRaw = String(ent.reason || '').trim();
             const isWork = /^công tác$/i.test(rRaw);
             openDayModal(ent.date, {
@@ -1341,8 +1337,7 @@
               morningPeriods: Array.isArray(ent.morningPeriods) ? ent.morningPeriods.slice() : [],
               afternoonPeriods: Array.isArray(ent.afternoonPeriods) ? ent.afternoonPeriods.slice() : [],
               priority: ent.priority === 'prefer' ? 'prefer' : 'must',
-              reasonType: isWork ? 'work' : (rRaw ? 'personal' : ''),
-              reasonText: isWork ? '' : (rRaw === 'Lý do riêng' ? '' : rRaw)
+              reasonType: isWork ? 'work' : (rRaw ? 'personal' : '')
             });
           });
         });
@@ -1400,31 +1395,56 @@
       function renderCalendar() {
         const todayDate = parseIso(state.todayIso) || new Date();
         const thisMon = getMondayIso(state.todayIso);
+        const thisSat = addDaysIso(thisMon, 5);
         const nextMon = addDaysIso(thisMon, 7);
+        const nextSat = addDaysIso(nextMon, 5);
+        const defM = getDefaultMonthTarget(state.todayIso);
+        const isWeekMode = state.viewMode !== 'month';
+
+        if (!state.viewWeekMon || state.viewWeekMon < thisMon) state.viewWeekMon = nextMon;
+
+        $('bnQjmpThisSub').textContent = `${fmtDdMm(thisMon)} – ${fmtDdMm(thisSat)}`;
+        $('bnQjmpNextSub').textContent = `${fmtDdMm(nextMon)} – ${fmtDdMm(nextSat)}`;
+        const showMY = isWeekMode ? defM : { year: state.viewYear, month: state.viewMonth };
+        $('bnQjmpMonthSub').textContent = `Tháng ${showMY.month + 1}/${showMY.year}`;
+
         const minYm = todayDate.getFullYear() * 12 + todayDate.getMonth();
         const curYm = state.viewYear * 12 + state.viewMonth;
 
-        $('bnMonthTitle').textContent = `Tháng ${state.viewMonth + 1} / ${state.viewYear}`;
-        $('btnPrevMonth').disabled = curYm <= minYm;
+        if (isWeekMode) {
+          const curSat = addDaysIso(state.viewWeekMon, 5);
+          $('bnMonthTitle').textContent = `Tuần ${fmtDdMm(state.viewWeekMon)} – ${fmtDdMm(curSat)}`;
+          $('btnPrevMonth').disabled = state.viewWeekMon <= thisMon;
+        } else {
+          $('bnMonthTitle').textContent = `Tháng ${state.viewMonth + 1} / ${state.viewYear}`;
+          $('btnPrevMonth').disabled = curYm <= minYm;
+        }
+
         document.querySelectorAll('.bn-qjmp-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.jump === state.activeJump);
+          const jp = b.dataset.jump;
+          const act = (jp === 'this' && isWeekMode && state.viewWeekMon === thisMon)
+            || (jp === 'next' && isWeekMode && state.viewWeekMon === nextMon)
+            || (jp === 'month' && !isWeekMode);
+          b.classList.toggle('active', act);
         });
+
+        $('bnCalWrap').classList.toggle('is-week-mode', isWeekMode);
 
         const existingByDate = {};
         (state.myEntries || []).forEach((e) => { existingByDate[e.date] = e; });
 
-        const weeks = buildMonthWeeks(state.viewYear, state.viewMonth);
+        const weeks = isWeekMode ? [state.viewWeekMon] : buildMonthWeeks(state.viewYear, state.viewMonth);
         const weeksHtml = weeks.map((wkMon) => {
           const wkSat = addDaysIso(wkMon, 5);
-          if (wkSat < state.todayIso) return '';
+          if (!isWeekMode && wkSat < state.todayIso) return '';
 
           const wkLocked = !!(state.lockedWeeks && state.lockedWeeks[wkMon]);
           const isThis = wkMon === thisMon;
           const isNext = wkMon === nextMon;
-          const wkLabel = `Tuần ${fmtDdMm(wkMon)} – ${fmtDdMm(wkSat)}`;
+          const wkLabel = `Từ ${fmtDdMm(wkMon)} đến ${fmtDdMm(wkSat)}`;
           let wkTag = '';
           if (wkLocked) wkTag = '🔒 Đã chốt TKB';
-          else if (isThis) wkTag = '⚠️ Tuần này (báo thêm BGH)';
+          else if (isThis) wkTag = '⚠️ Tuần này (báo BGH)';
           else if (isNext) wkTag = '⭐ Tuần tới (xếp TKB)';
 
           const rowCls = wkLocked ? 'is-locked-week' : (isNext ? 'is-next-week' : (isThis ? 'is-this-week' : ''));
@@ -1434,13 +1454,15 @@
             const dObj = parseIso(dIso);
             const isPast = dIso < state.todayIso;
             const isToday = dIso === state.todayIso;
-            const isOutMonth = dObj && dObj.getMonth() !== state.viewMonth;
+            const isOutMonth = !isWeekMode && !!(dObj && dObj.getMonth() !== state.viewMonth);
             const existing = existingByDate[dIso] || null;
             const entryLocked = !!(existing && (existing.status === 'applied' || existing.status === 'substituted'));
             const disabled = isPast || wkLocked || entryLocked;
             const draft = state.drafts[dIso] || null;
 
-            const dayNumTxt = (dObj && (dObj.getDate() === 1 || isOutMonth)) ? fmtDdMm(dIso) : String(dObj ? dObj.getDate() : '');
+            const dayNumTxt = isWeekMode
+              ? fmtDdMm(dIso)
+              : ((dObj && (dObj.getDate() === 1 || isOutMonth)) ? fmtDdMm(dIso) : String(dObj ? dObj.getDate() : ''));
             let subHtml = '';
             if (draft) {
               subHtml = `<span class="bn-c-sub">${escapeHtml(describeScopeTiny(draft))}</span>`;
@@ -1708,12 +1730,17 @@
       }
 
       function wireEvents() {
-        $('inpTeaSearch').addEventListener('input', () => renderTeacherGrid());
-        $('btnClearTeaSearch').addEventListener('click', () => {
-          $('inpTeaSearch').value = '';
-          renderTeacherGrid();
-          $('inpTeaSearch').focus();
+        $('selDept').addEventListener('change', () => {
+          state.selectedDept = $('selDept').value || '';
+          renderTeacherSelect();
+          updateAuthStepForSelection(false);
         });
+
+        $('selTeacher').addEventListener('change', () => {
+          state.selectedTeacherName = $('selTeacher').value || '';
+          updateAuthStepForSelection(true);
+        });
+
         $('btnVerifyTeacher').addEventListener('click', doVerifyTeacher);
         $('btnVerifyNoPin').addEventListener('click', doVerifyTeacher);
         $('inpPin4').addEventListener('keydown', (e) => { if (e.key === 'Enter') doVerifyTeacher(); });
@@ -1723,24 +1750,13 @@
           if (!p || !state.teachers.some((t) => t.name === p.name)) return;
           state.selectedDept = p.dept || '';
           state.selectedTeacherName = p.name;
-          state.teacherPickerCollapsed = true;
-          renderDeptGrid();
-          renderTeacherGrid();
+          renderDeptSelect();
+          renderTeacherSelect();
           updateAuthStepForSelection(true);
         });
 
         $('btnForgetSavedTeacher').addEventListener('click', () => {
           clearSavedTeacherPref();
-        });
-
-        $('btnRepickTeacher').addEventListener('click', () => {
-          clearSavedTeacherPref();
-          state.selectedTeacherName = '';
-          state.selectedDept = '';
-          state.teacherPickerCollapsed = false;
-          renderDeptGrid();
-          renderTeacherGrid();
-          updateAuthStepForSelection(false);
         });
 
         $('btnChangeTeacher').addEventListener('click', () => {
@@ -1750,7 +1766,6 @@
           state.hideHistoryNoPhone = false;
           state.selectedTeacherName = '';
           state.selectedDept = '';
-          state.teacherPickerCollapsed = false;
           state.myEntries = [];
           state.drafts = {};
           $('bnIdentityCard').classList.add('bn-hidden');
@@ -1760,8 +1775,8 @@
           $('bnStepSubmit').classList.add('bn-hidden');
           $('bnSubmitResult').classList.add('bn-hidden');
           $('bnStepAuth').classList.remove('bn-hidden');
-          renderDeptGrid();
-          renderTeacherGrid();
+          renderDeptSelect();
+          renderTeacherSelect();
           updateAuthStepForSelection(false);
         });
 
@@ -1787,25 +1802,31 @@
         document.querySelectorAll('.bn-qjmp-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const mode = btn.dataset.jump;
-            state.activeJump = mode;
-            const todayDate = parseIso(state.todayIso) || new Date();
+            const thisMon = getMondayIso(state.todayIso);
             if (mode === 'this') {
-              state.viewYear = todayDate.getFullYear();
-              state.viewMonth = todayDate.getMonth();
+              state.viewMode = 'week';
+              state.viewWeekMon = thisMon;
             } else if (mode === 'next') {
-              const nm = parseIso(addDaysIso(getMondayIso(state.todayIso), 7)) || todayDate;
-              state.viewYear = nm.getFullYear();
-              state.viewMonth = nm.getMonth();
-            } else if (mode === 'nextMonth') {
-              const nextM = new Date(todayDate.getFullYear(), todayDate.getMonth() + 1, 1, 12, 0, 0);
-              state.viewYear = nextM.getFullYear();
-              state.viewMonth = nextM.getMonth();
+              state.viewMode = 'week';
+              state.viewWeekMon = addDaysIso(thisMon, 7);
+            } else if (mode === 'month') {
+              state.viewMode = 'month';
+              const defM = getDefaultMonthTarget(state.todayIso);
+              state.viewYear = defM.year;
+              state.viewMonth = defM.month;
             }
             renderCalendar();
           });
         });
 
         $('btnPrevMonth').addEventListener('click', () => {
+          const thisMon = getMondayIso(state.todayIso);
+          if (state.viewMode !== 'month') {
+            if (state.viewWeekMon <= thisMon) return;
+            state.viewWeekMon = addDaysIso(state.viewWeekMon, -7);
+            renderCalendar();
+            return;
+          }
           const todayDate = parseIso(state.todayIso) || new Date();
           const minYm = todayDate.getFullYear() * 12 + todayDate.getMonth();
           const curYm = state.viewYear * 12 + state.viewMonth;
@@ -1813,15 +1834,18 @@
           const prev = new Date(state.viewYear, state.viewMonth - 1, 1, 12, 0, 0);
           state.viewYear = prev.getFullYear();
           state.viewMonth = prev.getMonth();
-          state.activeJump = '';
           renderCalendar();
         });
 
         $('btnNextMonth').addEventListener('click', () => {
+          if (state.viewMode !== 'month') {
+            state.viewWeekMon = addDaysIso(state.viewWeekMon, 7);
+            renderCalendar();
+            return;
+          }
           const next = new Date(state.viewYear, state.viewMonth + 1, 1, 12, 0, 0);
           state.viewYear = next.getFullYear();
           state.viewMonth = next.getMonth();
-          state.activeJump = '';
           renderCalendar();
         });
 
@@ -1975,6 +1999,9 @@
             $('bnOrgLabel').textContent = `SỞ GD&ĐT PHÚ THỌ • ${meta.schoolName.toUpperCase()}`;
             document.title = `Đăng ký Báo nghỉ GV — ${meta.schoolName}`;
           }
+          const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
+          const bootNextSat = addDaysIso(bootNextMon, 5);
+          $('bnSubLabel').textContent = `Tuần tới: từ ${fmtDdMm(bootNextMon)} đến ${fmtDdMm(bootNextSat)} • Hoặc chọn ngày bất kỳ`;
           if (meta.note) {
             $('bnNoticeBox').textContent = '📌 ' + meta.note;
             $('bnNoticeBox').classList.remove('bn-hidden');
@@ -1997,8 +2024,8 @@
           } catch (_) {}
 
           renderQuickSavedBar();
-          renderDeptGrid();
-          renderTeacherGrid();
+          renderDeptSelect();
+          renderTeacherSelect();
           updateAuthStepForSelection(false);
           $('bnStepAuth').classList.remove('bn-hidden');
         } catch (err) {
