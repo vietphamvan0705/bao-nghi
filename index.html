@@ -530,52 +530,6 @@
       font-weight: 700;
       color: #64748b;
     }
-    .bn-quick-saved {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 6px 4px 10px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-    }
-    .bn-quick-saved-btn {
-      flex: 1 1 auto;
-      min-width: 0;
-      min-height: 30px;
-      border: none;
-      background: transparent;
-      color: #1e3a8a;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      padding: 2px 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bn-quick-saved-x {
-      flex: 0 0 26px;
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      border: 1px solid #bfdbfe;
-      background: #ffffff;
-      color: #475569;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .bn-pin-box {
       width: 100%;
       max-width: 100%;
@@ -589,9 +543,8 @@
       gap: 8px;
     }
     .bn-pin-box .bn-label { margin-bottom: 0; }
-    .bn-pin-input { font-size: 18px; font-weight: 700; letter-spacing: 5px; text-align: center; width: 100%; min-width: 0; }
-    .bn-pin-row { display: grid; grid-template-columns: minmax(96px, 118px) minmax(0, 1fr); align-items: stretch; gap: 8px; width: 100%; min-width: 0; }
-    .bn-pin-row .bn-btn { white-space: nowrap; padding: 8px 8px; min-width: 0; }
+    .bn-pin-input { font-size: 18px; font-weight: 700; letter-spacing: 6px; text-align: center; width: 100%; min-width: 0; }
+    .bn-continue-btn { width: 100%; min-height: 44px; font-size: 15px; margin-top: 2px; }
     .bn-identity-bar {
       width: 100%;
       min-width: 0;
@@ -999,11 +952,6 @@
         <h2>👤 Bước 1: Chọn Giáo viên</h2>
       </div>
       <div class="bn-card-body">
-        <div id="bnQuickSavedBar" class="bn-quick-saved bn-hidden">
-          <button type="button" id="btnUseSavedTeacher" class="bn-quick-saved-btn">⚡ Tiếp tục</button>
-          <button type="button" id="btnForgetSavedTeacher" class="bn-quick-saved-x" title="Xóa tên GV đã nhớ trên máy này" aria-label="Xóa tên GV đã nhớ">✕</button>
-        </div>
-
         <div class="bn-field">
           <span class="bn-label">Tổ chuyên môn</span>
           <button type="button" id="btnPickDept" class="bn-picker-trigger" aria-haspopup="dialog">
@@ -1021,19 +969,15 @@
         </div>
 
         <div id="bnPinWrap" class="bn-pin-box bn-hidden">
-          <div class="bn-label" id="bnPinPrompt">🔐 Nhập 4 số cuối SĐT của Thầy/Cô để xác nhận chính chủ:</div>
-          <div class="bn-pin-row">
-            <input id="inpPin4" type="tel" inputmode="numeric" maxlength="4" class="bn-input bn-pin-input" placeholder="••••" autocomplete="off" />
-            <button type="button" id="btnVerifyTeacher" class="bn-btn bn-btn-primary">Mở lịch ›</button>
-          </div>
+          <div class="bn-label" id="bnPinPrompt">🔐 Nhập 4 số cuối SĐT của Thầy/Cô để xác nhận:</div>
+          <input id="inpPin4" type="tel" inputmode="numeric" maxlength="4" class="bn-input bn-pin-input" placeholder="• • • •" autocomplete="off" />
         </div>
 
-        <div id="bnNoPinWrap" class="bn-pin-box bn-hidden" style="border-color:#86efac;background:#f0fdf4;">
-          <div style="font-size:12.5px;color:#166534;font-weight:700;">✅ Chưa có SĐT trong danh bạ trường — không cần nhập mã xác nhận.</div>
-          <button type="button" id="btnVerifyNoPin" class="bn-btn bn-btn-primary">Mở lịch đăng ký ›</button>
-        </div>
+        <div id="bnNoPinWrap" class="bn-banner is-ok bn-hidden">✅ Chưa có SĐT trong danh bạ trường — bấm <strong>Tiếp tục ›</strong> để mở lịch.</div>
 
         <div id="bnAuthErr" class="bn-banner is-danger bn-hidden"></div>
+
+        <button type="button" id="btnContinueAuth" class="bn-btn bn-btn-primary bn-continue-btn" disabled>Tiếp tục ›</button>
       </div>
     </section>
 
@@ -1080,7 +1024,7 @@
           <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
         </div>
 
-        <div class="bn-cal-hint">👆 Chạm ngày cần nghỉ để chọn buổi &amp; lý do</div>
+        <div class="bn-cal-hint">👇 Chạm ngày cần nghỉ để chọn buổi &amp; lý do</div>
 
         <div class="bn-cal-legend">
           <span><i class="bn-dot is-sel"></i>Bắt buộc nghỉ</span>
@@ -1406,21 +1350,6 @@
       function clearSavedTeacherPref() {
         state.savedTeacherPref = null;
         try { localStorage.removeItem(PREF_KEY); } catch (_) {}
-        renderQuickSavedBar();
-      }
-
-      function renderQuickSavedBar() {
-        const bar = $('bnQuickSavedBar');
-        if (!bar) return;
-        const p = state.savedTeacherPref;
-        const t = p ? state.teachers.find((x) => x.name === p.name) : null;
-        if (!t) {
-          bar.classList.add('bn-hidden');
-          return;
-        }
-        const deptTag = t.dept ? ` (${t.dept})` : '';
-        $('btnUseSavedTeacher').textContent = `⚡ Tiếp tục: ${t.displayName || t.name}${deptTag}`;
-        bar.classList.remove('bn-hidden');
       }
 
       function getDeptCounts() {
@@ -1577,7 +1506,10 @@
         box.innerHTML = html;
         box.querySelectorAll('[data-pick-tea]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.selectedTeacherName = btn.dataset.pickTea || '';
+            const pickedName = btn.dataset.pickTea || '';
+            const foundT = state.teachers.find((x) => x.name === pickedName) || null;
+            state.selectedTeacherName = pickedName;
+            if (foundT && foundT.dept) state.selectedDept = foundT.dept;
             closeTeacherModal();
             renderStep1Triggers();
             updateAuthStepForSelection(true);
@@ -1594,6 +1526,7 @@
       function updateAuthStepForSelection(shouldFocus) {
         const t = state.teachers.find((x) => x.name === state.selectedTeacherName) || null;
         $('bnAuthErr').classList.add('bn-hidden');
+        $('btnContinueAuth').disabled = !t;
         if (!t) {
           $('bnPinWrap').classList.add('bn-hidden');
           $('bnNoPinWrap').classList.add('bn-hidden');
@@ -1618,9 +1551,10 @@
         if (t.hasPhone && pin.length !== 4) {
           $('bnAuthErr').textContent = 'Vui lòng nhập đủ 4 số cuối SĐT của Thầy/Cô.';
           $('bnAuthErr').classList.remove('bn-hidden');
+          $('inpPin4').focus();
           return;
         }
-        const btn = t.hasPhone ? $('btnVerifyTeacher') : $('btnVerifyNoPin');
+        const btn = $('btnContinueAuth');
         btn.disabled = true;
         const oldTxt = btn.textContent;
         btn.textContent = 'Đang xác nhận...';
@@ -2158,22 +2092,8 @@
           $('inpTeaModalSearch').focus();
         });
 
-        $('btnVerifyTeacher').addEventListener('click', doVerifyTeacher);
-        $('btnVerifyNoPin').addEventListener('click', doVerifyTeacher);
+        $('btnContinueAuth').addEventListener('click', doVerifyTeacher);
         $('inpPin4').addEventListener('keydown', (e) => { if (e.key === 'Enter') doVerifyTeacher(); });
-
-        $('btnUseSavedTeacher').addEventListener('click', () => {
-          const p = state.savedTeacherPref;
-          if (!p || !state.teachers.some((t) => t.name === p.name)) return;
-          state.selectedDept = p.dept || '';
-          state.selectedTeacherName = p.name;
-          renderStep1Triggers();
-          updateAuthStepForSelection(true);
-        });
-
-        $('btnForgetSavedTeacher').addEventListener('click', () => {
-          clearSavedTeacherPref();
-        });
 
         $('btnChangeTeacher').addEventListener('click', () => {
           clearSavedTeacherPref();
@@ -2435,12 +2355,14 @@
 
           try {
             const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
-            if (saved && saved.name && state.teachers.some((t) => t.name === saved.name)) {
-              state.savedTeacherPref = { name: saved.name, dept: saved.dept || '' };
+            const foundSaved = saved && saved.name ? state.teachers.find((t) => t.name === saved.name) : null;
+            if (foundSaved) {
+              state.savedTeacherPref = { name: foundSaved.name, dept: foundSaved.dept || '' };
+              state.selectedDept = foundSaved.dept || '';
+              state.selectedTeacherName = foundSaved.name;
             }
           } catch (_) {}
 
-          renderQuickSavedBar();
           renderStep1Triggers();
           updateAuthStepForSelection(false);
           $('bnStepAuth').classList.remove('bn-hidden');
