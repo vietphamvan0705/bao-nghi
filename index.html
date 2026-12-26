@@ -378,7 +378,9 @@
     }
     .bn-picker-trigger:hover { border-color: #93c5fd; background: #f8fbff; }
     .bn-picker-trigger:active { transform: scale(0.99); }
-    .bn-picker-trigger.has-value { border-color: #93c5fd; background: #f8fbff; color: #1e3a8a; }
+    .bn-picker-trigger.has-value { border-color: #93c5fd; background: #f5f9ff; color: #1e3a8a; }
+    .bn-picker-trigger.is-all-dept { border-color: #5eead4; background: #f0fdfa; color: #0f766e; }
+    .bn-picker-trigger.is-all-dept .bn-trig-arr { background: #ccfbf1; color: #0f766e; }
     .bn-trig-txt {
       flex: 1 1 auto;
       min-width: 0;
@@ -429,7 +431,11 @@
       padding: 6px 9px;
       border-radius: 9px;
       background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      border: 1.5px solid #93c5fd;
+    }
+    .bn-pick-dept-strip.is-all-dept {
+      background: #f0fdfa;
+      border-color: #5eead4;
     }
     .bn-pick-dept-lbl {
       flex: 1 1 auto;
@@ -440,6 +446,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .bn-pick-dept-strip.is-all-dept .bn-pick-dept-lbl {
+      color: #0f766e;
     }
     .bn-pick-list {
       flex: 1 1 auto;
@@ -453,14 +462,24 @@
       gap: 6px;
     }
     .bn-pick-group-hdr {
-      padding: 6px 6px 2px;
-      font-size: 11px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
+      border: 1.5px solid #93c5fd;
+      border-left: 4px solid #2563eb;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #1e40af;
+      color: #1e3a8a;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
     }
-    .bn-pick-group-hdr:first-child { padding-top: 2px; }
+    .bn-pick-group-hdr:first-child { margin-top: 0; }
+    .bn-pick-divider {
+      height: 1px;
+      background: #cbd5e1;
+      margin: 3px 4px;
+    }
     .bn-pick-row {
       width: 100%;
       min-width: 0;
@@ -486,6 +505,37 @@
       background: #eff6ff;
       box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
     }
+    /* Mục Tất cả Tổ CM — màu xanh ngọc dịu tách biệt hẳn với từng Tổ */
+    .bn-pick-row.is-all-dept {
+      border: 1.5px solid #5eead4;
+      border-left: 4px solid #0d9488;
+      background: linear-gradient(90deg, #f0fdfa 0%, #ffffff 100%);
+    }
+    .bn-pick-row.is-all-dept .bn-pick-row-main { color: #0f766e; }
+    .bn-pick-row.is-all-dept .bn-pick-badge { background: #ccfbf1; border-color: #5eead4; color: #0f766e; }
+    .bn-pick-row.is-all-dept.active {
+      border-color: #0d9488;
+      background: #ccfbf1;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16);
+    }
+    .bn-pick-row.is-all-dept.active .bn-pick-row-main { color: #115e59; }
+    .bn-pick-row.is-all-dept.active .bn-pick-badge { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+    .bn-pick-row.is-all-dept.active .bn-pick-chk { color: #0f766e; }
+    /* Các Tổ chuyên môn — bo khung đồng màu xanh lam dịu rõ nét */
+    .bn-pick-row.is-dept-row {
+      border: 1.5px solid #93c5fd;
+      border-left: 4px solid #2563eb;
+      background: linear-gradient(90deg, #f5f9ff 0%, #ffffff 100%);
+    }
+    .bn-pick-row.is-dept-row .bn-pick-row-main { color: #1e3a8a; }
+    .bn-pick-row.is-dept-row .bn-pick-badge { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+    .bn-pick-row.is-dept-row.active {
+      border-color: #1d4ed8;
+      background: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
+    }
+    .bn-pick-row.is-dept-row.active .bn-pick-row-main { color: #1e3a8a; }
+    .bn-pick-row.is-dept-row.active .bn-pick-badge { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
     .bn-pick-row-main {
       flex: 1 1 auto;
       min-width: 0;
@@ -1578,9 +1628,11 @@
           const cnt = counts.get(state.selectedDept) || 0;
           deptTxt.textContent = `${state.selectedDept} (${cnt} GV)`;
           deptBtn.classList.add('has-value');
+          deptBtn.classList.remove('is-all-dept');
         } else {
           deptTxt.textContent = `Tất cả Tổ CM (${state.teachers.length} GV)`;
           deptBtn.classList.remove('has-value');
+          deptBtn.classList.add('is-all-dept');
         }
 
         const teaBtn = $('btnPickTeacher');
@@ -1606,19 +1658,20 @@
         const counts = getDeptCounts();
         const depts = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'vi'));
         const rows = [
-          `<button type="button" class="bn-pick-row ${state.selectedDept === '' ? 'active' : ''}" data-pick-dept="">
-            <span class="bn-pick-row-main">Tất cả Tổ CM</span>
+          `<button type="button" class="bn-pick-row is-all-dept ${state.selectedDept === '' ? 'active' : ''}" data-pick-dept="">
+            <span class="bn-pick-row-main">🌐 Tất cả Tổ CM</span>
             <span class="bn-pick-row-meta">
               <span class="bn-pick-badge">${state.teachers.length} GV</span>
               ${state.selectedDept === '' ? '<span class="bn-pick-chk">✓</span>' : ''}
             </span>
-          </button>`
+          </button>`,
+          '<div class="bn-pick-divider"></div>'
         ];
         depts.forEach((d) => {
           const act = state.selectedDept === d;
           rows.push(`
-            <button type="button" class="bn-pick-row ${act ? 'active' : ''}" data-pick-dept="${escapeHtml(d)}">
-              <span class="bn-pick-row-main">${escapeHtml(d)}</span>
+            <button type="button" class="bn-pick-row is-dept-row ${act ? 'active' : ''}" data-pick-dept="${escapeHtml(d)}">
+              <span class="bn-pick-row-main">📁 ${escapeHtml(d)}</span>
               <span class="bn-pick-row-meta">
                 <span class="bn-pick-badge">${counts.get(d)} GV</span>
                 ${act ? '<span class="bn-pick-chk">✓</span>' : ''}
@@ -1664,12 +1717,15 @@
         });
 
         $('bnTeaModalTitle').textContent = `👤 Chọn Giáo viên (${list.length})`;
+        const deptStrip = document.querySelector('#bnTeaModalBg .bn-pick-dept-strip');
         if (state.selectedDept) {
           $('bnTeaModalDeptLbl').textContent = `📁 Tổ: ${state.selectedDept}`;
           $('btnSwitchDeptInModal').textContent = 'Đổi Tổ';
+          if (deptStrip) deptStrip.classList.remove('is-all-dept');
         } else {
-          $('bnTeaModalDeptLbl').textContent = `📁 Tất cả Tổ CM (${state.teachers.length} GV)`;
+          $('bnTeaModalDeptLbl').textContent = `🌐 Tất cả Tổ CM (${state.teachers.length} GV)`;
           $('btnSwitchDeptInModal').textContent = 'Lọc theo Tổ';
+          if (deptStrip) deptStrip.classList.add('is-all-dept');
         }
 
         const box = $('bnTeaModalList');
