@@ -126,9 +126,9 @@
       flex: 1 1 auto;
       min-width: 0;
       margin: 0;
-      font-size: clamp(15.5px, 4.7vw, 19px);
+      font-size: clamp(13.5px, 4.1vw, 18.5px);
       font-weight: 700;
-      letter-spacing: -0.2px;
+      letter-spacing: 0.1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -785,16 +785,34 @@
       box-shadow: 0 18px 46px rgba(15, 23, 42, 0.34);
     }
     .bn-dm-head {
-      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
       color: #ffffff;
-      padding: 11px 13px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-shrink: 0;
     }
-    .bn-dm-head strong { font-size: 14.5px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-dm-head strong { font-size: 15px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-day-modal-card .bn-dm-head {
+      padding: 13px 14px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
+    #bnDmTitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(14.5px, 4.3vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.15px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #ffffff;
+      max-width: calc(100% - 38px);
+    }
     .bn-dm-close {
       width: 30px;
       height: 30px;
@@ -892,24 +910,6 @@
       flex-shrink: 0;
     }
     .bn-dm-foot .bn-btn { width: 100%; min-width: 0; white-space: nowrap; font-size: clamp(12px, 3.4vw, 13.5px); padding: 9px 6px; }
-    .bn-add-more-wrap {
-      margin-top: 2px;
-      width: 100%;
-    }
-    .bn-add-more-btn {
-      width: 100%;
-      min-height: 41px;
-      border: 1.5px solid #2563eb;
-      background: linear-gradient(135deg, #eff6ff, #dbeafe);
-      color: #1d4ed8;
-      font-size: clamp(12.5px, 3.5vw, 13.5px);
-      font-weight: 700;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
-    }
-    .bn-add-more-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-    }
     .bn-sent-done-card {
       width: 100%;
       max-width: 390px;
@@ -996,9 +996,9 @@
   <div class="bn-page">
   <header class="bn-header">
     <div class="bn-header-inner">
-      <div class="bn-org" id="bnOrgLabel">SỞ GD&amp;ĐT PHÚ THỌ • TRƯỜNG THPT SÁNG SƠN</div>
+      <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
       <div class="bn-header-row">
-        <h1 class="bn-title">📝 Đăng ký Báo nghỉ</h1>
+        <h1 class="bn-title">📝 ĐĂNG KÝ BÁO NGHỈ</h1>
         <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
       </div>
       <p class="bn-sub" id="bnSubLabel">Chọn ngày trực tiếp trên lịch tuần tới hoặc các tháng sắp tới</p>
@@ -1200,10 +1200,6 @@
           </div>
         </div>
 
-        <div id="bnDmAddMoreWrap" class="bn-add-more-wrap">
-          <button type="button" id="btnDmAddMore" class="bn-btn bn-add-more-btn" disabled>➕ Chọn thêm ngày khác</button>
-        </div>
-
         <div id="bnDmErr" class="bn-banner is-danger bn-hidden"></div>
       </div>
       <div class="bn-dm-foot">
@@ -1326,6 +1322,13 @@
         const d = parseIso(iso);
         if (!d) return iso;
         return `${DAY_NAMES[d.getDay()]}, ${fmtDdMm(iso)}`;
+      }
+
+      function fmtDayFullYear(iso) {
+        const d = parseIso(iso);
+        const p = String(iso || '').split('-');
+        if (!d || p.length !== 3) return fmtDayFull(iso);
+        return `${DAY_NAMES[d.getDay()]}, ${p[2]}/${p[1]}/${p[0]}`;
       }
 
       function describeScope(item) {
@@ -1982,7 +1985,7 @@
           reasonType: src ? (src.reasonType || '') : ''
         };
 
-        $('bnDmTitle').textContent = `📅 ${fmtDayFull(dateIso)}`;
+        $('bnDmTitle').textContent = `📅 ${fmtDayFullYear(dateIso)}`;
         const isThisWeek = getMondayIso(dateIso) === getMondayIso(state.todayIso);
         $('bnDmThisWeekWarn').classList.toggle('bn-hidden', !isThisWeek);
         $('bnDmErr').classList.add('bn-hidden');
@@ -2051,16 +2054,6 @@
         const canDeleteInModal = !!(d.isExisting && d.existingId && !state.hideHistoryNoPhone);
         const btnCancel = $('btnDmCancelOrRemove');
         const btnOk = $('btnDmConfirm');
-        const addMoreWrap = $('bnDmAddMoreWrap');
-        const btnAddMore = $('btnDmAddMore');
-
-        if (addMoreWrap) addMoreWrap.classList.toggle('bn-hidden', !!d.isExisting);
-        if (btnAddMore) {
-          btnAddMore.disabled = !!d.submitting || !valid;
-          btnAddMore.textContent = (d.submitting && d.submitIntent === 'add_more')
-            ? '⏳ Đang lưu để chọn tiếp...'
-            : '➕ Chọn thêm ngày khác';
-        }
 
         btnCancel.disabled = !!d.submitting;
         btnCancel.className = canDeleteInModal ? 'bn-btn bn-btn-danger-soft' : 'bn-btn';
@@ -2068,9 +2061,7 @@
 
         if (d.submitting) {
           btnOk.disabled = true;
-          btnOk.textContent = d.submitIntent === 'add_more'
-            ? '📨 Gửi đăng ký nghỉ'
-            : (d.isExisting ? '⏳ Đang cập nhật...' : '⏳ Đang gửi...');
+          btnOk.textContent = d.isExisting ? '⏳ Đang cập nhật...' : '⏳ Đang gửi...';
         } else {
           btnOk.disabled = !valid;
           btnOk.textContent = d.isExisting ? '💾 Cập nhật lại' : '📨 Gửi đăng ký nghỉ';
@@ -2138,7 +2129,7 @@
             state.myEntries = returned;
           }
 
-          const dayLabel = fmtDayFull(d.date);
+          const dayLabel = fmtDayFullYear(d.date);
           const scopeLabel = describeScope(d);
           const prioLabel = d.priority === 'prefer' ? '🟡 Xin hạn chế xếp' : '🔴 Bắt buộc nghỉ';
           const reasonLabel = formatEntryReason(d);
@@ -2203,7 +2194,7 @@
             renderDayModalState();
             return;
           }
-          const dayLabel = fmtDayFull(d.date);
+          const dayLabel = fmtDayFullYear(d.date);
           state.myEntries = Array.isArray(res.entries) ? res.entries : state.myEntries.filter((x) => x.id !== d.existingId);
           d.submitting = false;
           closeDayModal();
@@ -2421,7 +2412,6 @@
           closeDayModal();
         });
 
-        $('btnDmAddMore').addEventListener('click', () => doSubmitSingleDayFromModal('add_more'));
         $('btnDmConfirm').addEventListener('click', () => doSubmitSingleDayFromModal('finish'));
 
         const reloadBtn = $('btnReloadPage');
@@ -2480,7 +2470,7 @@
           state.teachers = Array.isArray(meta.teachers) ? meta.teachers : [];
 
           if (meta.schoolName) {
-            $('bnOrgLabel').textContent = `SỞ GD&ĐT PHÚ THỌ • ${meta.schoolName.toUpperCase()}`;
+            $('bnOrgLabel').textContent = meta.schoolName.toUpperCase();
             document.title = `Đăng ký Báo nghỉ GV — ${meta.schoolName}`;
           }
           const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
