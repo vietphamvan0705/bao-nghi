@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Đăng ký Báo nghỉ GV — Trường THPT Sáng Sơn</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
@@ -286,6 +293,42 @@
     .bn-banner.is-warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
     .bn-banner.is-danger { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
     .bn-banner.is-ok { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+    .bn-banner.is-existing-edit { background: #f0fdfa; border-color: #5eead4; color: #0f766e; font-weight: 700; }
+    .bn-install-bar {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: -2px;
+    }
+    .bn-install-btn {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid #5eead4;
+      background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+      color: #0f766e;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.1);
+    }
+    .bn-install-btn:hover { background: #ccfbf1; }
+    .bn-install-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.45;
+    }
 
     .bn-field { display: block; width: 100%; max-width: 100%; min-width: 0; }
     .bn-label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px; }
@@ -366,8 +409,8 @@
       min-height: 44px;
       padding: 9px 12px;
       border-radius: 11px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      background: #f8fbff;
       color: var(--ink);
       font-size: 14.5px;
       font-weight: 700;
@@ -376,9 +419,9 @@
       cursor: pointer;
       transition: border-color 0.15s, background 0.12s, box-shadow 0.15s;
     }
-    .bn-picker-trigger:hover { border-color: #93c5fd; background: #f8fbff; }
+    .bn-picker-trigger:hover { border-color: #2563eb; background: #eff6ff; }
     .bn-picker-trigger:active { transform: scale(0.99); }
-    .bn-picker-trigger.has-value { border-color: #93c5fd; background: #f5f9ff; color: #1e3a8a; }
+    .bn-picker-trigger.has-value { border-color: #60a5fa; background: #eff6ff; color: #1e3a8a; }
     .bn-picker-trigger.is-all-dept { border-color: #5eead4; background: #f0fdfa; color: #0f766e; }
     .bn-picker-trigger.is-all-dept .bn-trig-arr { background: #ccfbf1; color: #0f766e; }
     .bn-trig-txt {
@@ -462,17 +505,17 @@
       gap: 6px;
     }
     .bn-pick-group-hdr {
-      margin-top: 6px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
-      border: 1.5px solid #93c5fd;
-      border-left: 4px solid #2563eb;
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2d62c4, #3b7be6);
+      border: none;
       font-size: 11.5px;
       font-weight: 700;
-      color: #1e3a8a;
+      color: #ffffff;
       text-transform: uppercase;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.18);
     }
     .bn-pick-group-hdr:first-child { margin-top: 0; }
     .bn-pick-divider {
@@ -543,6 +586,26 @@
       font-weight: 700;
       color: #0f172a;
       line-height: 1.3;
+    }
+    .bn-pick-row.is-tea-row {
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.08);
+    }
+    .bn-pick-row.is-tea-row .bn-pick-badge {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .bn-pick-row.is-tea-row.active {
+      border-color: #1d4ed8;
+      background: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
+    }
+    .bn-pick-row.is-tea-row.active .bn-pick-badge {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
     }
     .bn-pick-row.is-tea-row .bn-pick-row-main {
       white-space: nowrap;
@@ -753,6 +816,7 @@
 
     .bn-cal-cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .bn-cal-cell {
+      position: relative;
       min-width: 0;
       min-height: 60px;
       padding: 5px 1px;
@@ -768,6 +832,25 @@
       font-family: inherit;
       transition: background 0.1s;
     }
+    .bn-c-chk {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+    }
+    .bn-c-chk.is-sent { background: #16a34a; }
+    .bn-c-chk.is-prefer { background: #d97706; }
+    .bn-c-chk.is-done { background: #0f766e; }
     .bn-cal-wrap.is-week-mode .bn-cal-cell { min-height: 66px; justify-content: center; gap: 4px; }
     .bn-cal-wrap.is-week-mode .bn-c-num { font-size: clamp(11px, 3.3vw, 13px); }
     .bn-cal-cell:last-child { border-right: none; }
@@ -1275,6 +1358,10 @@
       </div>
     </section>
 
+    <div id="bnInstallBar" class="bn-install-bar bn-hidden">
+      <button type="button" id="btnInstallApp" class="bn-install-btn">📲 Đưa "Báo nghỉ GV" ra màn hình chính</button>
+    </div>
+
     <div class="bn-foot">Trường THPT Sáng Sơn • Cổng đăng ký báo nghỉ giáo viên</div>
   </main>
   </div>
@@ -1319,6 +1406,7 @@
         <button type="button" id="btnDmClose" class="bn-dm-close" aria-label="Đóng">✕</button>
       </div>
       <div class="bn-dm-body">
+        <div id="bnDmExistingBanner" class="bn-banner is-existing-edit bn-hidden">✅ Ngày này đã gửi — Thầy/Cô có thể chỉnh lại rồi bấm "Cập nhật lại" hoặc bấm "Hủy ngày".</div>
         <div id="bnDmThisWeekWarn" class="bn-banner is-warn bn-hidden">⚠️ Ngày trong tuần đang học — sau khi gửi, Thầy/Cô nhớ báo thêm cho BGH để kịp xếp dạy thay.</div>
 
         <div class="bn-field">
@@ -1362,6 +1450,27 @@
       <div class="bn-dm-foot">
         <button type="button" id="btnDmCancelOrRemove" class="bn-btn">Đóng</button>
         <button type="button" id="btnDmConfirm" class="bn-btn bn-btn-teal">📨 Gửi đăng ký nghỉ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup hướng dẫn đưa biểu tượng ra màn hình chính -->
+  <div id="bnInstallBg" class="bn-modal-bg" role="dialog" aria-modal="true" aria-label="Đưa ra màn hình chính">
+    <div class="bn-sent-done-card">
+      <div class="bn-dm-head">
+        <strong>📲 Đưa ra màn hình chính</strong>
+        <button type="button" id="btnInstallClose" class="bn-dm-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="bn-sent-done-body">
+        <div style="display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:11px;padding:8px 10px;">
+          <img src="./icons/icon-192.png" alt="Báo nghỉ GV" style="width:44px;height:44px;border-radius:10px;flex-shrink:0;" />
+          <div style="font-size:12.5px;color:#334155;line-height:1.35;">
+            <strong style="color:#0f172a;font-size:13.5px;">Báo nghỉ GV</strong><br />
+            Mở nhanh 1 chạm như ứng dụng, không cần tìm lại link Zalo.
+          </div>
+        </div>
+        <ol id="bnInstallSteps" class="bn-install-steps"></ol>
+        <button type="button" id="btnInstallOk" class="bn-btn bn-btn-primary" style="width:100%;">Đã hiểu</button>
       </div>
     </div>
   </div>
@@ -2093,11 +2202,13 @@
             const dayNumTxt = isWeekMode
               ? fmtDdMm(dIso)
               : ((dObj && (dObj.getDate() === 1 || isOutMonth)) ? fmtDdMm(dIso) : String(dObj ? dObj.getDate() : ''));
+            let chkHtml = '';
             let subHtml = '';
             if (existing) {
+              chkHtml = `<span class="bn-c-chk ${entryLocked ? 'is-done' : (isSentPrefer ? 'is-prefer' : 'is-sent')}" aria-label="Đã gửi">✓</span>`;
               subHtml = entryLocked
-                ? '<span class="bn-c-sub is-sent-done">✓ Chốt</span>'
-                : `<span class="bn-c-sub ${isSentPrefer ? 'is-sent-prefer' : 'is-sent-pending'}">✓ Đã gửi</span>`;
+                ? '<span class="bn-c-sub is-sent-done">🔒 Chốt</span>'
+                : `<span class="bn-c-sub ${isSentPrefer ? 'is-sent-prefer' : 'is-sent-pending'}">${escapeHtml(describeScopeTiny(existing))}</span>`;
             } else if (wkLocked && !isPast) {
               subHtml = '<span class="bn-c-sub is-lock-tag">🔒</span>';
             } else if (isToday) {
@@ -2116,6 +2227,7 @@
 
             cellsHtml.push(`
               <button type="button" class="${cls}" data-cal-date="${dIso}" ${disabled ? 'disabled' : ''}>
+                ${chkHtml}
                 <span class="bn-c-num">${escapeHtml(dayNumTxt)}</span>
                 ${subHtml}
               </button>
@@ -2186,6 +2298,15 @@
         };
 
         $('bnDmTitle').textContent = `📅 ${fmtDayFullYear(dateIso)}`;
+        const exBanner = $('bnDmExistingBanner');
+        if (exBanner) {
+          exBanner.classList.toggle('bn-hidden', !state.modalDraft.isExisting);
+          if (state.modalDraft.isExisting) {
+            exBanner.textContent = state.hideHistoryNoPhone
+              ? '✅ Ngày này đã gửi — Thầy/Cô có thể chỉnh lại rồi bấm "Cập nhật lại".'
+              : '✅ Ngày này đã gửi — Thầy/Cô có thể chỉnh lại rồi bấm "Cập nhật lại" hoặc bấm "Hủy ngày".';
+          }
+        }
         const isThisWeek = getMondayIso(dateIso) === getMondayIso(state.todayIso);
         $('bnDmThisWeekWarn').classList.toggle('bn-hidden', !isThisWeek);
         $('bnDmErr').classList.add('bn-hidden');
@@ -2621,6 +2742,51 @@
         });
 
         $('btnDmConfirm').addEventListener('click', () => doSubmitSingleDayFromModal('finish'));
+
+        // Đưa biểu tượng "Báo nghỉ GV" ra màn hình chính (Android native install + hướng dẫn iPhone Safari)
+        let deferredInstallPrompt = null;
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const installBar = $('bnInstallBar');
+        const installBtn = $('btnInstallApp');
+        const installBg = $('bnInstallBg');
+        const closeInstallModal = () => installBg && installBg.classList.remove('open');
+
+        if (!isStandalone && installBar) {
+          installBar.classList.remove('bn-hidden');
+        }
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          if (!isStandalone && installBar) installBar.classList.remove('bn-hidden');
+        });
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          if (installBar) installBar.classList.add('bn-hidden');
+        });
+        if (installBtn) {
+          installBtn.addEventListener('click', async () => {
+            if (deferredInstallPrompt) {
+              try {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                return;
+              } catch (_) {}
+            }
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+            const stepsEl = $('bnInstallSteps');
+            if (stepsEl) {
+              stepsEl.innerHTML = isIOS
+                ? '<li>Bấm biểu tượng <strong>Chia sẻ (⬆️)</strong> ở thanh dưới trình duyệt Safari (nếu đang mở trong Zalo, bấm <strong>⋯ → Mở bằng Safari</strong> trước).</li><li>Kéo xuống chọn <strong>Thêm vào MH chính (Add to Home Screen)</strong> → bấm <strong>Thêm</strong>.</li>'
+                : '<li>Bấm biểu tượng <strong>⋮ (3 chấm)</strong> ở góc trên bên phải trình duyệt Chrome (nếu đang mở trong Zalo, chọn <strong>Mở bằng trình duyệt</strong> trước).</li><li>Chọn <strong>Thêm vào màn hình chính</strong> (hoặc <strong>Cài đặt ứng dụng</strong>) → bấm <strong>Thêm</strong>.</li>';
+            }
+            if (installBg) installBg.classList.add('open');
+          });
+        }
+        $('btnInstallClose')?.addEventListener('click', closeInstallModal);
+        $('btnInstallOk')?.addEventListener('click', closeInstallModal);
+        installBg?.addEventListener('click', (e) => { if (e.target === installBg) closeInstallModal(); });
 
         const reloadBtn = $('btnReloadPage');
         if (reloadBtn) {

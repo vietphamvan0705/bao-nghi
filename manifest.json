@@ -1,0 +1,26 @@
+{
+  "name": "Báo nghỉ GV — Trường THPT Sáng Sơn",
+  "short_name": "Báo nghỉ GV",
+  "description": "Cổng đăng ký báo nghỉ dự kiến dành cho Giáo viên Trường THPT Sáng Sơn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#dbe4f0",
+  "theme_color": "#1e3a8a",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
