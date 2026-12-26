@@ -195,17 +195,21 @@
     }
     /* Phân màu tách biệt rõ ràng từng khối bước */
     .bn-card.is-step1 {
-      border-color: #93c5fd;
+      border: 1.5px solid #93c5fd;
       background: #ffffff;
     }
     .bn-card.is-step1 .bn-card-head {
-      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
-      border-bottom-color: #bfdbfe;
-      border-left-color: #1d4ed8;
+      background: linear-gradient(135deg, #2d62c4, #3b7be6);
+      border-bottom: none;
+      border-left: none;
+      padding: 10px 12px;
+    }
+    .bn-card.is-step1 .bn-card-head h2 {
+      color: #ffffff;
     }
     .bn-card.is-identity {
       border-color: #93c5fd;
-      border-left: 5px solid #1e3a8a;
+      border-left: 5px solid #2d62c4;
     }
     .bn-card.is-sent-card {
       border: 2px solid #93c5fd;
@@ -227,29 +231,21 @@
       color: #1e40af;
     }
     .bn-card.is-step2 {
-      border-color: #93c5fd;
+      border: 1.5px solid #93c5fd;
       background: #ffffff;
     }
     .bn-card.is-step2 .bn-card-head {
-      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
-      border-bottom-color: #bfdbfe;
-      border-left-color: #2563eb;
+      background: linear-gradient(135deg, #2d62c4, #3b7be6);
+      border-bottom: none;
+      border-left: none;
+      padding: 10px 12px;
     }
-    .bn-card.is-step3 {
-      border-color: #5eead4;
-      background: #f5fefc;
-    }
-    .bn-card.is-step3 .bn-card-head {
-      background: linear-gradient(90deg, #ccfbf1 0%, #f0fdfa 100%);
-      border-bottom-color: #99f6e4;
-      border-left-color: #0f766e;
-    }
-    .bn-card.is-step3 .bn-card-head h2 {
-      color: #115e59;
+    .bn-card.is-step2 .bn-card-head h2 {
+      color: #ffffff;
     }
     .bn-cal-hint {
       text-align: center;
-      font-size: clamp(11px, 3.1vw, 12px);
+      font-size: clamp(10.5px, 2.95vw, 12px);
       font-weight: 700;
       color: #1e40af;
       background: #eff6ff;
@@ -662,12 +658,16 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 2px 6px;
-      padding: 3px 7px;
+      padding: 4px 8px;
       background: #f1f5f9;
-      font-size: clamp(9.5px, 2.75vw, 10.5px);
+      font-size: clamp(10px, 2.85vw, 11px);
       font-weight: 700;
       color: #475569;
       border-bottom: 1px solid #e2e8f0;
+    }
+    .bn-cal-wk-strip.is-centered {
+      justify-content: center;
+      text-align: center;
     }
     .bn-cal-wk-row.is-next-week .bn-cal-wk-strip { background: #dbeafe; color: #1e40af; }
     .bn-cal-wk-row.is-this-week .bn-cal-wk-strip { background: #fef3c7; color: #92400e; }
@@ -1176,12 +1176,12 @@
           <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
         </div>
 
-        <div class="bn-cal-hint">👇 Chạm từng ngày cần nghỉ → chọn buổi &amp; lý do → bấm Gửi là xong ngay</div>
+        <div class="bn-cal-hint">👇 Chạm ngày trên lịch → chọn buổi &amp; lý do → bấm Gửi</div>
 
         <div class="bn-cal-legend">
-          <span><i class="bn-dot is-sent"></i>Đã gửi (Bắt buộc)</span>
-          <span><i class="bn-dot is-pref"></i>Đã gửi (Hạn chế)</span>
-          <span><i class="bn-dot is-lock"></i>Tuần khóa / Đã chốt</span>
+          <span><i class="bn-dot is-sent"></i>Bắt buộc</span>
+          <span><i class="bn-dot is-pref"></i>Hạn chế</span>
+          <span><i class="bn-dot is-lock"></i>Đã khóa</span>
         </div>
 
         <div class="bn-cal-wrap" id="bnCalWrap">
@@ -1979,9 +1979,10 @@
           const isNext = wkMon === nextMon;
           const wkLabel = `Từ ${fmtDdMmYyyy(wkMon)} đến ${fmtDdMmYyyy(wkSat)}`;
           let wkTag = '';
-          if (wkLocked) wkTag = '🔒 Đã chốt TKB';
-          else if (isThis) wkTag = '⚠️ Tuần này (báo BGH)';
-          else if (isNext) wkTag = '⭐ Tuần tới (xếp TKB)';
+          if (wkLocked) wkTag = isWeekMode ? '🔒 Tuần này đã chốt TKB' : '🔒 Đã chốt TKB';
+          else if (isThis) wkTag = isWeekMode ? '⚠️ Tuần đang học — Nhớ báo thêm BGH' : '⚠️ Tuần này (báo BGH)';
+          else if (isNext) wkTag = isWeekMode ? '⭐ Tuần tới — Dùng để xếp TKB mới' : '⭐ Tuần tới (xếp TKB)';
+          else if (isWeekMode) wkTag = '📅 Tuần sắp tới';
 
           const rowCls = wkLocked ? 'is-locked-week' : (isNext ? 'is-next-week' : (isThis ? 'is-this-week' : ''));
           const cellsHtml = [];
@@ -2028,12 +2029,13 @@
             `);
           }
 
+          const stripHtml = isWeekMode
+            ? `<div class="bn-cal-wk-strip is-centered"><span>${escapeHtml(wkTag)}</span></div>`
+            : `<div class="bn-cal-wk-strip"><span>${escapeHtml(wkLabel)}</span><span>${escapeHtml(wkTag)}</span></div>`;
+
           return `
             <div class="bn-cal-wk-row ${rowCls}">
-              <div class="bn-cal-wk-strip">
-                <span>${escapeHtml(wkLabel)}</span>
-                <span>${escapeHtml(wkTag)}</span>
-              </div>
+              ${stripHtml}
               <div class="bn-cal-cells">${cellsHtml.join('')}</div>
             </div>
           `;
@@ -2580,7 +2582,7 @@
           }
           const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
           const bootNextSat = addDaysIso(bootNextMon, 5);
-          $('bnSubLabel').textContent = `Tuần tới: từ ${fmtDdMmYyyy(bootNextMon)} đến ${fmtDdMmYyyy(bootNextSat)} • Hoặc chọn ngày bất kỳ`;
+          $('bnSubLabel').textContent = `Tuần tới: ${fmtDdMmYyyy(bootNextMon)} – ${fmtDdMmYyyy(bootNextSat)}`;
           if (meta.note) {
             $('bnNoticeBox').textContent = '📌 ' + meta.note;
             $('bnNoticeBox').classList.remove('bn-hidden');
