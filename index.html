@@ -31,13 +31,19 @@
     html {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
       background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       overscroll-behavior: none;
       overscroll-behavior-y: none;
     }
     body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -49,24 +55,37 @@
       overflow-anchor: none;
       touch-action: pan-y;
     }
+    .bn-page {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
     .bn-header {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
       color: #ffffff;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 16px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 14px max(12px, env(safe-area-inset-left, 0px));
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     }
     .bn-header-inner {
+      width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      display: block;
+      min-width: 0;
     }
     .bn-header-row {
+      width: 100%;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-top: 3px;
     }
     .bn-reload-btn {
       flex: 0 0 auto;
@@ -89,25 +108,61 @@
     .bn-reload-btn:hover { background: rgba(255, 255, 255, 0.26); }
     .bn-reload-btn:active { transform: scale(0.96); }
     .bn-reload-btn:disabled { opacity: 0.65; cursor: wait; }
-    .bn-org { font-size: 10.5px; font-weight: 700; letter-spacing: 0.35px; opacity: 0.92; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bn-title { margin: 0; font-size: 17.5px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bn-sub { margin: 1px 0 0; font-size: 12px; opacity: 0.92; }
-    @media (min-width: 440px) {
-      .bn-org { font-size: 11px; }
-      .bn-title { font-size: 19px; }
-      .bn-sub { font-size: 12.5px; }
+    .bn-org {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      font-size: clamp(9.5px, 2.75vw, 11px);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      opacity: 0.92;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      font-size: clamp(15.5px, 4.7vw, 19px);
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-sub {
+      margin: 3px 0 0;
+      font-size: clamp(11px, 3.1vw, 12.5px);
+      opacity: 0.92;
+      word-break: break-word;
     }
     .bn-main {
+      display: block;
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: 12px 12px calc(32px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow-x: clip;
+      padding: 11px max(10px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+    }
+    .bn-main > * {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 13px;
+    }
+    .bn-main > *:last-child { margin-bottom: 0; }
+    @media (min-width: 400px) {
+      .bn-main {
+        padding: 12px max(12px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+      }
+      .bn-main > * { margin-bottom: 14px; }
     }
     .bn-card {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: var(--card);
       border: 1.5px solid #cbd5e1;
       border-radius: 15px;
@@ -115,21 +170,24 @@
       overflow: hidden;
     }
     .bn-card-head {
-      padding: 10px 12px;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 11px;
       background: #f8fafc;
       border-bottom: 1.5px solid #e2e8f0;
       border-left: 5px solid #2563eb;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
     .bn-card-head h2 {
       margin: 0;
-      font-size: 14.5px;
+      font-size: clamp(13px, 3.7vw, 14.5px);
       font-weight: 700;
       color: var(--blue-dark);
+      flex: 1 1 auto;
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -184,46 +242,63 @@
     }
     .bn-cal-hint {
       text-align: center;
-      font-size: 12px;
+      font-size: clamp(11px, 3.1vw, 12px);
       font-weight: 700;
       color: #1e40af;
       background: #eff6ff;
       border: 1px dashed #93c5fd;
       border-radius: 9px;
-      padding: 6px 8px;
+      padding: 6px 6px;
       line-height: 1.3;
     }
     .bn-card-head .bn-btn-sm { flex-shrink: 0; white-space: nowrap; }
     .bn-card-body {
-      padding: 13px 14px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 11px 11px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .bn-card-body > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (min-width: 400px) {
+      .bn-card-head { padding: 10px 12px; }
+      .bn-card-body { padding: 13px 14px; }
+    }
     .bn-banner {
+      width: 100%;
+      max-width: 100%;
       padding: 9px 11px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 600;
       border: 1px solid transparent;
+      word-break: break-word;
     }
     .bn-banner.is-info { background: var(--blue-soft); border-color: #bfdbfe; color: #1e40af; }
     .bn-banner.is-warn { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
     .bn-banner.is-danger { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
     .bn-banner.is-ok { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
 
-    .bn-field { display: flex; flex-direction: column; gap: 6px; }
-    .bn-label { font-size: 12.5px; font-weight: 700; color: #334155; }
-    .bn-input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .bn-field { display: block; width: 100%; max-width: 100%; min-width: 0; }
+    .bn-label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .bn-input-wrap { position: relative; display: flex; align-items: center; width: 100%; max-width: 100%; min-width: 0; }
     .bn-input {
+      display: block;
       width: 100%;
-      min-height: 40px;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 42px;
       padding: 8px 12px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       color: var(--ink);
-      font-size: 14px;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s;
@@ -276,32 +351,189 @@
     .bn-btn-danger-soft { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
     .bn-btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* Step 1: 2 Dropdown Selects (Tổ CM + Giáo viên) + Quick Saved Chip */
-    .bn-select {
+    /* Step 1: 2 Nút mở Popup chọn Tổ & GV kiểu App (không dùng <select> gốc iOS) */
+    .bn-picker-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       width: 100%;
-      min-height: 42px;
-      padding: 8px 34px 8px 12px;
-      border-radius: 10px;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 11px;
       border: 1.5px solid #cbd5e1;
-      background-color: #ffffff;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23475569' d='M2 4l4 4 4-4' stroke='%23475569' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill-opacity='0'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
+      background: #ffffff;
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       font-family: inherit;
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
+      text-align: left;
       cursor: pointer;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, background 0.12s, box-shadow 0.15s;
     }
-    .bn-select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    .bn-picker-trigger:hover { border-color: #93c5fd; background: #f8fbff; }
+    .bn-picker-trigger:active { transform: scale(0.99); }
+    .bn-picker-trigger.has-value { border-color: #93c5fd; background: #f8fbff; color: #1e3a8a; }
+    .bn-trig-txt {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bn-trig-txt.is-placeholder { color: #64748b; font-weight: 600; }
+    .bn-trig-arr {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Popup Chọn Tổ CM & Chọn Giáo viên kiểu App */
+    .bn-pick-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86dvh;
+      background: #f8fafc;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.36);
+    }
+    .bn-pick-tools {
+      padding: 10px 12px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .bn-pick-dept-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    .bn-pick-dept-lbl {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e40af;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bn-pick-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bn-pick-group-hdr {
+      padding: 6px 6px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e40af;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .bn-pick-group-hdr:first-child { padding-top: 2px; }
+    .bn-pick-row {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .bn-pick-row:hover { border-color: #93c5fd; background: #f8fbff; }
+    .bn-pick-row:active { transform: scale(0.99); }
+    .bn-pick-row.active {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .bn-pick-row-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .bn-pick-row.is-tea-row .bn-pick-row-main {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-pick-row.active .bn-pick-row-main { color: #1d4ed8; }
+    .bn-pick-row-meta {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bn-pick-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .bn-pick-row.active .bn-pick-badge {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .bn-pick-chk {
+      color: #1d4ed8;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .bn-pick-empty {
+      text-align: center;
+      padding: 24px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
     }
     .bn-quick-saved {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -345,38 +577,47 @@
     }
 
     .bn-pin-box {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: #f8fafc;
       border: 1.5px dashed #93c5fd;
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .bn-pin-input { font-size: 18px; font-weight: 700; letter-spacing: 5px; text-align: center; width: 100%; }
-    .bn-pin-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: stretch; gap: 8px; width: 100%; }
-    .bn-pin-row .bn-btn { white-space: nowrap; padding: 8px 10px; }
+    .bn-pin-box .bn-label { margin-bottom: 0; }
+    .bn-pin-input { font-size: 18px; font-weight: 700; letter-spacing: 5px; text-align: center; width: 100%; min-width: 0; }
+    .bn-pin-row { display: grid; grid-template-columns: minmax(96px, 118px) minmax(0, 1fr); align-items: stretch; gap: 8px; width: 100%; min-width: 0; }
+    .bn-pin-row .bn-btn { white-space: nowrap; padding: 8px 8px; min-width: 0; }
     .bn-identity-bar {
+      width: 100%;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
+      gap: 8px;
+      padding: 10px 12px;
       background: linear-gradient(135deg, #eff6ff, #f8fafc);
     }
-    .bn-identity-name { font-size: 15px; font-weight: 700; color: #1e3a8a; }
-    .bn-identity-dept { font-size: 12px; color: #475569; font-weight: 600; }
+    .bn-identity-bar > div { flex: 1 1 auto; min-width: 0; }
+    .bn-identity-bar .bn-btn { flex-shrink: 0; white-space: nowrap; }
+    .bn-identity-name { font-size: clamp(14px, 4vw, 15px); font-weight: 700; color: #1e3a8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-identity-dept { font-size: 12px; color: #475569; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Step 2: Visual 6-Column Calendar (T2 -> T7) */
-    .bn-quick-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .bn-quick-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; min-width: 0; }
     .bn-qjmp-btn {
       min-height: 44px;
-      padding: 5px 4px;
+      min-width: 0;
+      padding: 5px 2px;
       border-radius: 9px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 12.5px;
+      font-size: clamp(11px, 3.3vw, 12.5px);
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -387,19 +628,21 @@
       gap: 1px;
       line-height: 1.2;
       white-space: nowrap;
+      overflow: hidden;
     }
     .bn-qjmp-sub {
-      font-size: 10px;
+      font-size: clamp(9px, 2.65vw, 10px);
       font-weight: 600;
       color: #64748b;
     }
     .bn-qjmp-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
     .bn-qjmp-btn.active .bn-qjmp-sub { color: rgba(255, 255, 255, 0.9); }
-    .bn-cal-nav { display: grid; grid-template-columns: 70px minmax(0, 1fr) 70px; align-items: stretch; gap: 6px; }
-    .bn-cal-nav .bn-btn { width: 100%; min-height: 36px; padding: 4px 4px; white-space: nowrap; }
+    .bn-cal-nav { display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; align-items: stretch; gap: 5px; width: 100%; min-width: 0; }
+    .bn-cal-nav .bn-btn { width: 100%; min-width: 0; min-height: 36px; padding: 4px 3px; font-size: clamp(11px, 3.2vw, 12px); white-space: nowrap; }
     .bn-cal-month-title {
+      min-width: 0;
       text-align: center;
-      font-size: 12.5px;
+      font-size: clamp(11.5px, 3.3vw, 13.5px);
       font-weight: 700;
       color: #0f172a;
       background: #f1f5f9;
@@ -413,9 +656,12 @@
       align-items: center;
       justify-content: center;
     }
+    @media (min-width: 360px) {
+      .bn-quick-jumps { gap: 6px; }
+      .bn-cal-nav { grid-template-columns: 70px minmax(0, 1fr) 70px; gap: 6px; }
+    }
     @media (min-width: 440px) {
       .bn-cal-nav { grid-template-columns: 82px minmax(0, 1fr) 82px; }
-      .bn-cal-month-title { font-size: 13.5px; }
     }
     .bn-cal-legend {
       display: flex;
@@ -453,9 +699,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 3px 8px;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      padding: 3px 7px;
       background: #f1f5f9;
-      font-size: 10.5px;
+      font-size: clamp(9.5px, 2.75vw, 10.5px);
       font-weight: 700;
       color: #475569;
       border-bottom: 1px solid #e2e8f0;
@@ -466,8 +714,9 @@
 
     .bn-cal-cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .bn-cal-cell {
+      min-width: 0;
       min-height: 60px;
-      padding: 5px 2px;
+      padding: 5px 1px;
       border: none;
       border-right: 1px solid #e2e8f0;
       background: transparent;
@@ -480,8 +729,8 @@
       font-family: inherit;
       transition: background 0.1s;
     }
-    .bn-cal-wrap.is-week-mode .bn-cal-cell { min-height: 68px; justify-content: center; gap: 4px; }
-    .bn-cal-wrap.is-week-mode .bn-c-num { font-size: 13px; }
+    .bn-cal-wrap.is-week-mode .bn-cal-cell { min-height: 66px; justify-content: center; gap: 4px; }
+    .bn-cal-wrap.is-week-mode .bn-c-num { font-size: clamp(11px, 3.3vw, 13px); }
     .bn-cal-cell:last-child { border-right: none; }
     .bn-cal-cell:hover:not(:disabled) { background: #eff6ff; }
     .bn-cal-cell.is-out-month .bn-c-num { color: #94a3b8; }
@@ -552,22 +801,24 @@
     .bn-tag.is-must { background: #fee2e2; color: #991b1b; }
     .bn-tag.is-prefer { background: #fef3c7; color: #92400e; }
 
-    /* Day Picker Popup (vừa khung, không thừa/cắt) */
+    /* Day Picker Popup (vừa khung mọi cỡ điện thoại từ 320px đến PC) */
     .bn-modal-bg {
       position: fixed;
       inset: 0;
+      width: 100%;
+      max-width: 100%;
       background: rgba(15, 23, 42, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       z-index: 999;
     }
     .bn-modal-bg.open { display: flex; }
     .bn-day-modal-card {
       width: 100%;
       max-width: 440px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       background: #ffffff;
       border-radius: 16px;
       overflow: hidden;
@@ -578,14 +829,14 @@
     .bn-dm-head {
       background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
       color: #ffffff;
-      padding: 12px 14px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-shrink: 0;
     }
-    .bn-dm-head strong { font-size: 15px; font-weight: 700; }
+    .bn-dm-head strong { font-size: 14.5px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bn-dm-close {
       width: 30px;
       height: 30px;
@@ -603,22 +854,23 @@
       font-family: inherit;
     }
     .bn-dm-body {
-      padding: 13px 14px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       overflow-y: auto;
       overscroll-behavior: contain;
     }
-    .bn-day-scopes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
+    .bn-day-scopes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
     .bn-sc-btn {
       min-height: 38px;
-      padding: 6px 8px;
+      min-width: 0;
+      padding: 6px 4px;
       border-radius: 9px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 12.5px;
+      font-size: clamp(11px, 3.2vw, 12.5px);
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -630,53 +882,58 @@
       background: #f8fbff;
       border: 1.5px solid #bfdbfe;
       border-radius: 10px;
-      padding: 8px 9px;
+      padding: 7px 8px;
+      margin-top: 7px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-    .bn-p-row { display: flex; align-items: center; gap: 6px; }
-    .bn-p-lbl { width: 44px; font-size: 12px; font-weight: 700; color: #334155; flex-shrink: 0; }
-    .bn-p-grid { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .bn-p-row { display: flex; align-items: center; gap: 5px; }
+    .bn-p-lbl { width: 40px; font-size: 11.5px; font-weight: 700; color: #334155; flex-shrink: 0; }
+    .bn-p-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
     .bn-p-btn {
       min-height: 32px;
+      min-width: 0;
+      padding: 2px;
       border-radius: 7px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       color: #334155;
-      font-size: 12.5px;
+      font-size: clamp(11px, 3.1vw, 12.5px);
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
     .bn-p-btn.active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
-    .bn-choice-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
+    .bn-choice-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
     .bn-choice-btn {
       min-height: 38px;
-      padding: 6px 8px;
+      min-width: 0;
+      padding: 6px 4px;
       border-radius: 9px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 12.5px;
+      font-size: clamp(11px, 3.2vw, 12.5px);
       font-weight: 700;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
       font-family: inherit;
     }
     .bn-choice-btn.active.is-must { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
     .bn-choice-btn.active.is-prefer { background: #fffbeb; border-color: #d97706; color: #92400e; }
     .bn-choice-btn.active.is-reason { background: #eff6ff; border-color: #1d4ed8; color: #1e3a8a; }
     .bn-dm-foot {
-      padding: 11px 14px;
+      padding: 10px 12px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
-    .bn-dm-foot .bn-btn { width: 100%; white-space: nowrap; padding: 8px 8px; }
+    .bn-dm-foot .bn-btn { width: 100%; min-width: 0; white-space: nowrap; font-size: clamp(12px, 3.4vw, 13.5px); padding: 8px 6px; }
 
     /* Confirm Modal */
     .bn-modal-box {
@@ -707,6 +964,7 @@
   </style>
 </head>
 <body>
+  <div class="bn-page">
   <header class="bn-header">
     <div class="bn-header-inner">
       <div class="bn-org" id="bnOrgLabel">SỞ GD&amp;ĐT PHÚ THỌ • TRƯỜNG THPT SÁNG SƠN</div>
@@ -735,7 +993,7 @@
     <div id="bnNoticeBox" class="bn-banner is-info bn-hidden"></div>
     <div id="bnClosedBox" class="bn-banner is-danger bn-hidden">🔒 Nhà trường đang tạm khóa tiếp nhận đăng ký báo nghỉ. Thầy/Cô vẫn có thể tra cứu lịch đã gửi trước đó.</div>
 
-    <!-- Bước 1: Chọn Tổ CM & Giáo viên (2 danh sách thả xuống gọn chuẩn mobile) -->
+    <!-- Bước 1: Chọn Tổ CM & Giáo viên (2 ô mở Popup chọn kiểu App gọn đẹp) -->
     <section id="bnStepAuth" class="bn-card is-step1 bn-hidden">
       <div class="bn-card-head">
         <h2>👤 Bước 1: Chọn Giáo viên</h2>
@@ -747,13 +1005,19 @@
         </div>
 
         <div class="bn-field">
-          <label class="bn-label" for="selDept">Tổ chuyên môn</label>
-          <select id="selDept" class="bn-select"></select>
+          <span class="bn-label">Tổ chuyên môn</span>
+          <button type="button" id="btnPickDept" class="bn-picker-trigger" aria-haspopup="dialog">
+            <span class="bn-trig-txt" id="bnPickDeptTxt">Tất cả Tổ CM</span>
+            <span class="bn-trig-arr">▾</span>
+          </button>
         </div>
 
         <div class="bn-field">
-          <label class="bn-label" for="selTeacher">Họ và tên Giáo viên</label>
-          <select id="selTeacher" class="bn-select"></select>
+          <span class="bn-label">Họ và tên Giáo viên</span>
+          <button type="button" id="btnPickTeacher" class="bn-picker-trigger" aria-haspopup="dialog">
+            <span class="bn-trig-txt is-placeholder" id="bnPickTeaTxt">Chạm để chọn Giáo viên...</span>
+            <span class="bn-trig-arr">▾</span>
+          </button>
         </div>
 
         <div id="bnPinWrap" class="bn-pin-box bn-hidden">
@@ -816,7 +1080,7 @@
           <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
         </div>
 
-        <div class="bn-cal-hint">👆 Chạm vào ngày cần nghỉ bên dưới để chọn buổi &amp; lý do</div>
+        <div class="bn-cal-hint">👆 Chạm ngày cần nghỉ để chọn buổi &amp; lý do</div>
 
         <div class="bn-cal-legend">
           <span><i class="bn-dot is-sel"></i>Bắt buộc nghỉ</span>
@@ -837,7 +1101,7 @@
     <!-- Bước 3: Danh sách các ngày đã xác nhận + Gửi -->
     <section id="bnStepSubmit" class="bn-card is-step3 bn-hidden">
       <div class="bn-card-head">
-        <h2>📨 Bước 3: Chờ gửi (<span id="bnDraftCount">0</span> ngày)</h2>
+        <h2>📨 Bước 3: Chờ gửi (<span id="bnDraftCount">0</span>)</h2>
         <button type="button" id="btnClearDraft" class="bn-btn bn-btn-sm bn-btn-danger-soft bn-hidden">🗑️ Xóa hết</button>
       </div>
       <div class="bn-card-body">
@@ -852,6 +1116,39 @@
 
     <div class="bn-foot">Trường THPT Sáng Sơn • Cổng đăng ký báo nghỉ giáo viên</div>
   </main>
+  </div>
+
+  <!-- Popup Chọn Tổ chuyên môn -->
+  <div id="bnDeptModalBg" class="bn-modal-bg" role="dialog" aria-modal="true" aria-label="Chọn Tổ chuyên môn">
+    <div class="bn-pick-modal-card">
+      <div class="bn-dm-head">
+        <strong>📁 Chọn Tổ chuyên môn</strong>
+        <button type="button" id="btnDeptModalClose" class="bn-dm-close" aria-label="Đóng">✕</button>
+      </div>
+      <div id="bnDeptModalList" class="bn-pick-list"></div>
+    </div>
+  </div>
+
+  <!-- Popup Chọn Giáo viên (có tìm nhanh & 1 dòng sắc nét) -->
+  <div id="bnTeaModalBg" class="bn-modal-bg" role="dialog" aria-modal="true" aria-label="Chọn Giáo viên">
+    <div class="bn-pick-modal-card">
+      <div class="bn-dm-head">
+        <strong id="bnTeaModalTitle">👤 Chọn Giáo viên</strong>
+        <button type="button" id="btnTeaModalClose" class="bn-dm-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="bn-pick-tools">
+        <div class="bn-pick-dept-strip">
+          <span class="bn-pick-dept-lbl" id="bnTeaModalDeptLbl">📁 Tất cả Tổ CM</span>
+          <button type="button" id="btnSwitchDeptInModal" class="bn-btn bn-btn-sm">Lọc theo Tổ</button>
+        </div>
+        <div class="bn-input-wrap">
+          <input id="inpTeaModalSearch" type="text" class="bn-input has-clear" placeholder="🔍 Gõ tên không dấu để tìm nhanh..." autocomplete="off" />
+          <button type="button" id="btnClearTeaModalSearch" class="bn-clear-inp bn-hidden" aria-label="Xóa ô tìm kiếm">✕</button>
+        </div>
+      </div>
+      <div id="bnTeaModalList" class="bn-pick-list"></div>
+    </div>
+  </div>
 
   <!-- Popup Chọn buổi / tiết, Mức độ & Lý do cho từng ngày -->
   <div id="bnDayModalBg" class="bn-modal-bg" role="dialog" aria-modal="true" aria-label="Chọn buổi và lý do nghỉ">
@@ -1105,7 +1402,7 @@
         $('bnFatalCard').classList.remove('bn-hidden');
       }
 
-      // ==================== BƯỚC 1: CHỌN TỔ & GIÁO VIÊN (2 DANH SÁCH THẢ XUỐNG) ====================
+      // ==================== BƯỚC 1: CHỌN TỔ & GIÁO VIÊN (POPUP KIỂU APP) ====================
       function clearSavedTeacherPref() {
         state.savedTeacherPref = null;
         try { localStorage.removeItem(PREF_KEY); } catch (_) {}
@@ -1126,42 +1423,142 @@
         bar.classList.remove('bn-hidden');
       }
 
-      function renderDeptSelect() {
+      function getDeptCounts() {
         const counts = new Map();
         state.teachers.forEach((t) => {
           const d = t.dept || 'Khác';
           counts.set(d, (counts.get(d) || 0) + 1);
         });
+        return counts;
+      }
+
+      function renderStep1Triggers() {
+        const counts = getDeptCounts();
+        const deptBtn = $('btnPickDept');
+        const deptTxt = $('bnPickDeptTxt');
+        if (state.selectedDept) {
+          const cnt = counts.get(state.selectedDept) || 0;
+          deptTxt.textContent = `${state.selectedDept} (${cnt} GV)`;
+          deptBtn.classList.add('has-value');
+        } else {
+          deptTxt.textContent = `Tất cả Tổ CM (${state.teachers.length} GV)`;
+          deptBtn.classList.remove('has-value');
+        }
+
+        const teaBtn = $('btnPickTeacher');
+        const teaTxt = $('bnPickTeaTxt');
+        const t = state.teachers.find((x) => x.name === state.selectedTeacherName) || null;
+        if (t) {
+          const full = t.displayName || t.name;
+          teaTxt.textContent = (t.displayName && t.displayName !== t.name) ? `${full} (${t.name})` : full;
+          teaTxt.classList.remove('is-placeholder');
+          teaBtn.classList.add('has-value');
+        } else {
+          teaTxt.textContent = 'Chạm để chọn Giáo viên...';
+          teaTxt.classList.add('is-placeholder');
+          teaBtn.classList.remove('has-value');
+        }
+      }
+
+      function closeDeptModal() {
+        $('bnDeptModalBg').classList.remove('open');
+      }
+
+      function openDeptModal() {
+        const counts = getDeptCounts();
         const depts = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'vi'));
-        const opts = [
-          `<option value="">Tất cả Tổ CM (${state.teachers.length} GV)</option>`
+        const rows = [
+          `<button type="button" class="bn-pick-row ${state.selectedDept === '' ? 'active' : ''}" data-pick-dept="">
+            <span class="bn-pick-row-main">Tất cả Tổ CM</span>
+            <span class="bn-pick-row-meta">
+              <span class="bn-pick-badge">${state.teachers.length} GV</span>
+              ${state.selectedDept === '' ? '<span class="bn-pick-chk">✓</span>' : ''}
+            </span>
+          </button>`
         ];
         depts.forEach((d) => {
-          opts.push(`<option value="${escapeHtml(d)}">${escapeHtml(d)} (${counts.get(d)} GV)</option>`);
+          const act = state.selectedDept === d;
+          rows.push(`
+            <button type="button" class="bn-pick-row ${act ? 'active' : ''}" data-pick-dept="${escapeHtml(d)}">
+              <span class="bn-pick-row-main">${escapeHtml(d)}</span>
+              <span class="bn-pick-row-meta">
+                <span class="bn-pick-badge">${counts.get(d)} GV</span>
+                ${act ? '<span class="bn-pick-chk">✓</span>' : ''}
+              </span>
+            </button>
+          `);
         });
-        const sel = $('selDept');
-        sel.innerHTML = opts.join('');
-        sel.value = state.selectedDept || '';
+        const listEl = $('bnDeptModalList');
+        listEl.innerHTML = rows.join('');
+        listEl.querySelectorAll('[data-pick-dept]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextDept = btn.dataset.pickDept || '';
+            state.selectedDept = nextDept;
+            if (state.selectedTeacherName) {
+              const curT = state.teachers.find((x) => x.name === state.selectedTeacherName);
+              if (!curT || (nextDept && (curT.dept || 'Khác') !== nextDept)) {
+                state.selectedTeacherName = '';
+              }
+            }
+            closeDeptModal();
+            renderStep1Triggers();
+            updateAuthStepForSelection(false);
+            openTeacherModal();
+          });
+        });
+        $('bnDeptModalBg').classList.add('open');
       }
 
-      function formatTeacherOptLabel(t) {
-        const full = t.displayName || t.name;
-        return (t.displayName && t.displayName !== t.name) ? `${full} (${t.name})` : full;
+      function closeTeacherModal() {
+        $('bnTeaModalBg').classList.remove('open');
       }
 
-      function renderTeacherSelect() {
-        const sel = $('selTeacher');
+      function renderTeacherModalList() {
+        const qRaw = $('inpTeaModalSearch').value || '';
+        const q = stripVi(qRaw);
+        $('btnClearTeaModalSearch').classList.toggle('bn-hidden', !qRaw.length);
+
         const list = state.teachers.filter((t) => {
           const d = t.dept || 'Khác';
-          return !state.selectedDept || d === state.selectedDept;
+          if (state.selectedDept && d !== state.selectedDept) return false;
+          if (q && !stripVi(`${t.displayName} ${t.name} ${d}`).includes(q)) return false;
+          return true;
         });
 
-        let html = '<option value="">-- Chọn Họ và tên Giáo viên --</option>';
+        $('bnTeaModalTitle').textContent = `👤 Chọn Giáo viên (${list.length})`;
         if (state.selectedDept) {
-          html += list.map((t) =>
-            `<option value="${escapeHtml(t.name)}">${escapeHtml(formatTeacherOptLabel(t))}</option>`
-          ).join('');
+          $('bnTeaModalDeptLbl').textContent = `📁 Tổ: ${state.selectedDept}`;
+          $('btnSwitchDeptInModal').textContent = 'Đổi Tổ';
         } else {
+          $('bnTeaModalDeptLbl').textContent = `📁 Tất cả Tổ CM (${state.teachers.length} GV)`;
+          $('btnSwitchDeptInModal').textContent = 'Lọc theo Tổ';
+        }
+
+        const box = $('bnTeaModalList');
+        if (!list.length) {
+          box.innerHTML = '<div class="bn-pick-empty">Không tìm thấy giáo viên phù hợp. Thử xóa từ khóa hoặc bấm "Đổi Tổ".</div>';
+          return;
+        }
+
+        const renderRow = (t) => {
+          const act = state.selectedTeacherName === t.name;
+          const full = t.displayName || t.name;
+          const shortBadge = (t.displayName && t.displayName !== t.name)
+            ? `<span class="bn-pick-badge">${escapeHtml(t.name)}</span>`
+            : '';
+          return `
+            <button type="button" class="bn-pick-row is-tea-row ${act ? 'active' : ''}" data-pick-tea="${escapeHtml(t.name)}">
+              <span class="bn-pick-row-main">${escapeHtml(full)}</span>
+              <span class="bn-pick-row-meta">
+                ${shortBadge}
+                ${act ? '<span class="bn-pick-chk">✓</span>' : ''}
+              </span>
+            </button>
+          `;
+        };
+
+        let html = '';
+        if (!state.selectedDept && !q) {
           const byDept = new Map();
           list.forEach((t) => {
             const d = t.dept || 'Khác';
@@ -1169,19 +1566,29 @@
             byDept.get(d).push(t);
           });
           const depts = Array.from(byDept.keys()).sort((a, b) => a.localeCompare(b, 'vi'));
-          html += depts.map((d) => {
+          html = depts.map((d) => {
             const arr = byDept.get(d) || [];
-            const inner = arr.map((t) =>
-              `<option value="${escapeHtml(t.name)}">${escapeHtml(formatTeacherOptLabel(t))}</option>`
-            ).join('');
-            return `<optgroup label="Tổ ${escapeHtml(d)} (${arr.length} GV)">${inner}</optgroup>`;
+            return `<div class="bn-pick-group-hdr">Tổ ${escapeHtml(d)} • ${arr.length} GV</div>` + arr.map(renderRow).join('');
           }).join('');
+        } else {
+          html = list.map(renderRow).join('');
         }
-        sel.innerHTML = html;
 
-        const stillValid = list.some((t) => t.name === state.selectedTeacherName);
-        if (!stillValid) state.selectedTeacherName = '';
-        sel.value = state.selectedTeacherName || '';
+        box.innerHTML = html;
+        box.querySelectorAll('[data-pick-tea]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedTeacherName = btn.dataset.pickTea || '';
+            closeTeacherModal();
+            renderStep1Triggers();
+            updateAuthStepForSelection(true);
+          });
+        });
+      }
+
+      function openTeacherModal() {
+        $('inpTeaModalSearch').value = '';
+        renderTeacherModalList();
+        $('bnTeaModalBg').classList.add('open');
       }
 
       function updateAuthStepForSelection(shouldFocus) {
@@ -1315,7 +1722,7 @@
               ${!isFinal && state.accepting ? `
                 <div class="bn-entry-acts">
                   <button type="button" class="bn-btn bn-btn-sm" data-edit-id="${escapeHtml(e.id)}">✏️ Sửa</button>
-                  <button type="button" class="bn-btn bn-btn-sm bn-btn-danger-soft" data-del-id="${escapeHtml(e.id)}">🗑️ Hủy ngày này</button>
+                  <button type="button" class="bn-btn bn-btn-sm bn-btn-danger-soft" data-del-id="${escapeHtml(e.id)}">🗑️ Hủy ngày</button>
                 </div>
               ` : ''}
             </div>
@@ -1730,15 +2137,25 @@
       }
 
       function wireEvents() {
-        $('selDept').addEventListener('change', () => {
-          state.selectedDept = $('selDept').value || '';
-          renderTeacherSelect();
-          updateAuthStepForSelection(false);
+        $('btnPickDept').addEventListener('click', openDeptModal);
+        $('btnPickTeacher').addEventListener('click', openTeacherModal);
+        $('btnDeptModalClose').addEventListener('click', closeDeptModal);
+        $('bnDeptModalBg').addEventListener('click', (e) => {
+          if (e.target === $('bnDeptModalBg')) closeDeptModal();
         });
-
-        $('selTeacher').addEventListener('change', () => {
-          state.selectedTeacherName = $('selTeacher').value || '';
-          updateAuthStepForSelection(true);
+        $('btnTeaModalClose').addEventListener('click', closeTeacherModal);
+        $('bnTeaModalBg').addEventListener('click', (e) => {
+          if (e.target === $('bnTeaModalBg')) closeTeacherModal();
+        });
+        $('btnSwitchDeptInModal').addEventListener('click', () => {
+          closeTeacherModal();
+          openDeptModal();
+        });
+        $('inpTeaModalSearch').addEventListener('input', renderTeacherModalList);
+        $('btnClearTeaModalSearch').addEventListener('click', () => {
+          $('inpTeaModalSearch').value = '';
+          renderTeacherModalList();
+          $('inpTeaModalSearch').focus();
         });
 
         $('btnVerifyTeacher').addEventListener('click', doVerifyTeacher);
@@ -1750,8 +2167,7 @@
           if (!p || !state.teachers.some((t) => t.name === p.name)) return;
           state.selectedDept = p.dept || '';
           state.selectedTeacherName = p.name;
-          renderDeptSelect();
-          renderTeacherSelect();
+          renderStep1Triggers();
           updateAuthStepForSelection(true);
         });
 
@@ -1775,8 +2191,7 @@
           $('bnStepSubmit').classList.add('bn-hidden');
           $('bnSubmitResult').classList.add('bn-hidden');
           $('bnStepAuth').classList.remove('bn-hidden');
-          renderDeptSelect();
-          renderTeacherSelect();
+          renderStep1Triggers();
           updateAuthStepForSelection(false);
         });
 
@@ -1863,8 +2278,10 @@
           if (e.target === $('bnDayModalBg')) closeDayModal();
         });
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && $('bnDayModalBg').classList.contains('open')) {
-            closeDayModal();
+          if (e.key === 'Escape') {
+            if ($('bnDayModalBg').classList.contains('open')) closeDayModal();
+            else if ($('bnTeaModalBg').classList.contains('open')) closeTeacherModal();
+            else if ($('bnDeptModalBg').classList.contains('open')) closeDeptModal();
           }
         });
 
@@ -2024,8 +2441,7 @@
           } catch (_) {}
 
           renderQuickSavedBar();
-          renderDeptSelect();
-          renderTeacherSelect();
+          renderStep1Triggers();
           updateAuthStepForSelection(false);
           $('bnStepAuth').classList.remove('bn-hidden');
         } catch (err) {
