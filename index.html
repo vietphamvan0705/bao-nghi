@@ -562,6 +562,34 @@
     .bn-identity-bar .bn-btn { flex-shrink: 0; white-space: nowrap; }
     .bn-identity-name { font-size: clamp(14px, 4vw, 15px); font-weight: 700; color: #1e3a8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bn-identity-dept { font-size: 12px; color: #475569; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-sent-jump-bar {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #99f6e4;
+      background: linear-gradient(90deg, #f0fdfa 0%, #ccfbf1 100%);
+      color: #0f766e;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(12px, 3.3vw, 13px);
+      font-weight: 700;
+      text-align: left;
+    }
+    .bn-sent-jump-bar:hover { background: #ccfbf1; }
+    .bn-sent-jump-pill {
+      background: #0d9488;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     /* Step 2: Visual 6-Column Calendar (T2 -> T7) */
     .bn-quick-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; min-width: 0; }
@@ -1141,22 +1169,14 @@
         </div>
         <button type="button" id="btnChangeTeacher" class="bn-btn bn-btn-sm">Đổi GV</button>
       </div>
+      <button type="button" id="btnJumpSent" class="bn-sent-jump-bar bn-hidden">
+        <span id="bnJumpSentText">📋 Đã gửi 0 ngày nghỉ</span>
+        <span class="bn-sent-jump-pill">Xem ↓</span>
+      </button>
     </section>
 
     <div id="bnNoPhonePrivacyBox" class="bn-banner is-info bn-hidden">🔒 Để bảo mật, lịch sử đăng ký cũ chỉ hiển thị khi đã xác thực 4 số cuối SĐT trong danh bạ trường. Thầy/Cô vẫn có thể đăng ký ngày nghỉ mới bên dưới.</div>
     <div id="bnSubmitResult" class="bn-banner is-ok bn-hidden"></div>
-
-    <!-- Lịch nghỉ sắp tới đã gửi -->
-    <section id="bnMyEntriesCard" class="bn-card is-sent-card bn-hidden">
-      <div class="bn-card-head">
-        <h2>📋 Lịch đã gửi (<span id="bnMyEntriesCount">0</span>)</h2>
-        <button type="button" id="btnRefreshMine" class="bn-btn bn-btn-sm">↻ Tải lại</button>
-      </div>
-      <div class="bn-card-body">
-        <div id="bnMyEntriesErr" class="bn-banner is-danger bn-hidden"></div>
-        <div id="bnMyEntriesList" class="bn-entry-list"></div>
-      </div>
-    </section>
 
     <!-- Bước 2: Lịch trực quan 6 cột (T2 -> T7) -->
     <section id="bnStepPick" class="bn-card is-step2 bn-hidden">
@@ -1190,6 +1210,18 @@
           </div>
           <div id="bnCalWeeks" class="bn-cal-weeks"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- Lịch nghỉ sắp tới đã gửi -->
+    <section id="bnMyEntriesCard" class="bn-card is-sent-card bn-hidden">
+      <div class="bn-card-head">
+        <h2>📋 Lịch đã gửi (<span id="bnMyEntriesCount">0</span>)</h2>
+        <button type="button" id="btnRefreshMine" class="bn-btn bn-btn-sm">↻ Tải lại</button>
+      </div>
+      <div class="bn-card-body">
+        <div id="bnMyEntriesErr" class="bn-banner is-danger bn-hidden"></div>
+        <div id="bnMyEntriesList" class="bn-entry-list"></div>
       </div>
     </section>
 
@@ -1802,6 +1834,11 @@
       function renderMyEntries() {
         const list = state.myEntries || [];
         $('bnMyEntriesCount').textContent = String(list.length);
+        const jumpBtn = $('btnJumpSent');
+        if (jumpBtn) {
+          jumpBtn.classList.toggle('bn-hidden', list.length === 0);
+          $('bnJumpSentText').textContent = `📋 Đã gửi ${list.length} ngày nghỉ sắp tới`;
+        }
         const myErrEl = $('bnMyEntriesErr');
         if (myErrEl) myErrEl.classList.add('bn-hidden');
         if (!list.length) {
@@ -2353,6 +2390,7 @@
           state.selectedDept = '';
           state.myEntries = [];
           $('bnIdentityCard').classList.add('bn-hidden');
+          $('btnJumpSent')?.classList.add('bn-hidden');
           $('bnNoPhonePrivacyBox').classList.add('bn-hidden');
           $('bnMyEntriesCard').classList.add('bn-hidden');
           $('bnStepPick').classList.add('bn-hidden');
@@ -2360,6 +2398,13 @@
           $('bnStepAuth').classList.remove('bn-hidden');
           renderStep1Triggers();
           updateAuthStepForSelection(false);
+        });
+
+        $('btnJumpSent')?.addEventListener('click', () => {
+          const card = $('bnMyEntriesCard');
+          if (card && !card.classList.contains('bn-hidden')) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
 
         $('btnRefreshMine').addEventListener('click', async () => {
