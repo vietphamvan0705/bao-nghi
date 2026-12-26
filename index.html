@@ -1318,6 +1318,11 @@
         return p.length === 3 ? `${p[2]}/${p[1]}` : iso;
       }
 
+      function fmtDdMmYyyy(iso) {
+        const p = String(iso || '').split('-');
+        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+      }
+
       function fmtDayFull(iso) {
         const d = parseIso(iso);
         if (!d) return iso;
@@ -2475,7 +2480,7 @@
           }
           const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
           const bootNextSat = addDaysIso(bootNextMon, 5);
-          $('bnSubLabel').textContent = `Tuần tới: từ ${fmtDdMm(bootNextMon)} đến ${fmtDdMm(bootNextSat)} • Hoặc chọn ngày bất kỳ`;
+          $('bnSubLabel').textContent = `Tuần tới: từ ${fmtDdMmYyyy(bootNextMon)} đến ${fmtDdMmYyyy(bootNextSat)} • Hoặc chọn ngày bất kỳ`;
           if (meta.note) {
             $('bnNoticeBox').textContent = '📌 ' + meta.note;
             $('bnNoticeBox').classList.remove('bn-hidden');
