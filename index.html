@@ -885,14 +885,10 @@
         </div>
 
         <div class="bn-field">
-          <span class="bn-label">3. Lý do</span>
+          <span class="bn-label">3. Lý do <span style="color:#dc2626;">*</span></span>
           <div class="bn-choice-2">
             <button type="button" class="bn-choice-btn is-reason" data-dm-rtype="work">📌 Công tác</button>
-            <button type="button" class="bn-choice-btn is-reason" data-dm-rtype="personal">✏️ Lý do riêng</button>
-          </div>
-          <div id="bnDmReasonInputWrap" class="bn-input-wrap bn-hidden">
-            <input id="inpDmReason" type="text" maxlength="200" class="bn-input has-clear" placeholder="Nhập ngắn gọn lý do riêng (không bắt buộc)..." autocomplete="off" />
-            <button type="button" id="btnDmClearReason" class="bn-clear-inp bn-hidden" aria-label="Xóa lý do">✕</button>
+            <button type="button" class="bn-choice-btn is-reason" data-dm-rtype="personal">👤 Lý do riêng</button>
           </div>
         </div>
 
@@ -1039,11 +1035,8 @@
       function formatEntryReason(item) {
         if (!item) return '';
         if (item.reasonType === 'work') return 'Công tác';
-        if (item.reasonType === 'personal') {
-          const t = String(item.reasonText || '').trim();
-          return t || 'Lý do riêng';
-        }
-        return String(item.reasonText || '').trim();
+        if (item.reasonType === 'personal') return 'Lý do riêng';
+        return '';
       }
 
       function resolveApiConfig() {
@@ -1524,7 +1517,8 @@
         if (!d || !d.scope) return false;
         const mLen = Array.isArray(d.morningPeriods) ? d.morningPeriods.length : 0;
         const aLen = Array.isArray(d.afternoonPeriods) ? d.afternoonPeriods.length : 0;
-        return mLen > 0 || aLen > 0;
+        if (mLen === 0 && aLen === 0) return false;
+        return d.reasonType === 'work' || d.reasonType === 'personal';
       }
 
       function openDayModal(dateIso, prefillObj) {
@@ -1538,14 +1532,12 @@
           afternoonPeriods: src && Array.isArray(src.afternoonPeriods) ? src.afternoonPeriods.slice() : [],
           expandedPeriods: src ? (src.scope === 'periods') : false,
           priority: src && src.priority === 'prefer' ? 'prefer' : 'must',
-          reasonType: src ? (src.reasonType || '') : '',
-          reasonText: src ? (src.reasonText || '') : ''
+          reasonType: src ? (src.reasonType || '') : ''
         };
 
         $('bnDmTitle').textContent = `📅 ${fmtDayFull(dateIso)}`;
         const isThisWeek = getMondayIso(dateIso) === getMondayIso(state.todayIso);
         $('bnDmThisWeekWarn').classList.toggle('bn-hidden', !isThisWeek);
-        $('inpDmReason').value = state.modalDraft.reasonText || '';
         $('bnDmErr').classList.add('bn-hidden');
 
         renderDayModalState();
@@ -1602,10 +1594,6 @@
         document.querySelectorAll('#bnDayModalBg [data-dm-rtype]').forEach((b) => {
           b.classList.toggle('active', b.dataset.dmRtype === d.reasonType);
         });
-
-        const showInput = d.reasonType === 'personal';
-        $('bnDmReasonInputWrap').classList.toggle('bn-hidden', !showInput);
-        $('btnDmClearReason').classList.toggle('bn-hidden', !(d.reasonText || '').length);
 
         const valid = isModalDraftValid(d);
         const btnCancel = $('btnDmCancelOrRemove');
@@ -1891,25 +1879,10 @@
           b.addEventListener('click', () => {
             const d = state.modalDraft;
             if (!d) return;
-            const rt = b.dataset.dmRtype;
-            d.reasonType = (d.reasonType === rt) ? '' : rt;
+            d.reasonType = b.dataset.dmRtype === 'work' ? 'work' : 'personal';
+            $('bnDmErr').classList.add('bn-hidden');
             renderDayModalState();
-            if (d.reasonType === 'personal') $('inpDmReason').focus();
           });
-        });
-
-        $('inpDmReason').addEventListener('input', () => {
-          if (!state.modalDraft) return;
-          state.modalDraft.reasonText = $('inpDmReason').value || '';
-          $('btnDmClearReason').classList.toggle('bn-hidden', !state.modalDraft.reasonText.length);
-        });
-
-        $('btnDmClearReason').addEventListener('click', () => {
-          if (!state.modalDraft) return;
-          state.modalDraft.reasonText = '';
-          $('inpDmReason').value = '';
-          $('btnDmClearReason').classList.add('bn-hidden');
-          $('inpDmReason').focus();
         });
 
         $('btnDmCancelOrRemove').addEventListener('click', () => {
@@ -1926,7 +1899,7 @@
           const d = state.modalDraft;
           if (!d) return;
           if (!isModalDraftValid(d)) {
-            $('bnDmErr').textContent = 'Vui lòng chọn Cả ngày / Sáng / Chiều hoặc ít nhất 1 tiết lẻ.';
+            $('bnDmErr').textContent = 'Vui lòng chọn buổi/tiết nghỉ và lý do (Công tác hoặc Lý do riêng).';
             $('bnDmErr').classList.remove('bn-hidden');
             return;
           }
@@ -1936,8 +1909,7 @@
             morningPeriods: d.morningPeriods.slice(),
             afternoonPeriods: d.afternoonPeriods.slice(),
             priority: d.priority,
-            reasonType: d.reasonType,
-            reasonText: d.reasonType === 'personal' ? (d.reasonText || '').trim() : ''
+            reasonType: d.reasonType
           };
           closeDayModal();
           renderCalendar();
