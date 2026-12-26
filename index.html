@@ -693,6 +693,10 @@
     .bn-cal-cell.is-selected { background: #1d4ed8 !important; color: #ffffff !important; }
     .bn-cal-cell.is-selected.is-prefer { background: #d97706 !important; color: #ffffff !important; }
     .bn-cal-cell.is-selected .bn-c-num { color: #ffffff !important; }
+    .bn-cal-cell.is-sent-cell { background: #ecfdf5 !important; box-shadow: inset 0 0 0 1.5px #16a34a; }
+    .bn-cal-cell.is-sent-cell .bn-c-num { color: #065f46; }
+    .bn-cal-cell.is-sent-cell.is-sent-prefer { background: #fffbeb !important; box-shadow: inset 0 0 0 1.5px #d97706; }
+    .bn-cal-cell.is-sent-cell.is-sent-prefer .bn-c-num { color: #92400e; }
     .bn-c-num { font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.15; }
     .bn-c-sub {
       font-size: 8.5px;
@@ -706,8 +710,9 @@
       text-overflow: ellipsis;
     }
     .bn-cal-cell.is-selected .bn-c-sub { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
-    .bn-c-sub.is-sent-pending { background: #fef3c7; color: #92400e; }
-    .bn-c-sub.is-sent-done { background: #dcfce7; color: #166534; }
+    .bn-c-sub.is-sent-pending { background: #dcfce7; color: #166534; }
+    .bn-c-sub.is-sent-prefer { background: #fef3c7; color: #92400e; }
+    .bn-c-sub.is-sent-done { background: #bbf7d0; color: #14532d; }
     .bn-c-sub.is-lock-tag { background: #fee2e2; color: #991b1b; }
     .bn-c-sub.is-today-tag { background: #dbeafe; color: #1d4ed8; font-size: 8.5px; padding: 1px 3px; letter-spacing: -0.2px; }
 
@@ -882,11 +887,11 @@
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 0.72fr 1.28fr;
       gap: 7px;
       flex-shrink: 0;
     }
-    .bn-dm-foot .bn-btn { width: 100%; min-width: 0; white-space: nowrap; font-size: clamp(12px, 3.4vw, 13.5px); padding: 8px 6px; }
+    .bn-dm-foot .bn-btn { width: 100%; min-width: 0; white-space: nowrap; font-size: clamp(12px, 3.4vw, 13.5px); padding: 9px 6px; }
 
     /* Confirm Modal */
     .bn-modal-box {
@@ -1025,13 +1030,12 @@
           <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
         </div>
 
-        <div class="bn-cal-hint">👇 Chạm ngày cần nghỉ để chọn buổi &amp; lý do</div>
+        <div class="bn-cal-hint">👇 Chạm từng ngày cần nghỉ → chọn buổi &amp; lý do → bấm Gửi là xong ngay</div>
 
         <div class="bn-cal-legend">
-          <span><i class="bn-dot is-sel"></i>Bắt buộc nghỉ</span>
-          <span><i class="bn-dot is-pref"></i>Hạn chế xếp</span>
-          <span><i class="bn-dot is-sent"></i>Đã gửi</span>
-          <span><i class="bn-dot is-lock"></i>Tuần khóa</span>
+          <span><i class="bn-dot is-sent"></i>Đã gửi (Bắt buộc)</span>
+          <span><i class="bn-dot is-pref"></i>Đã gửi (Hạn chế)</span>
+          <span><i class="bn-dot is-lock"></i>Tuần khóa / Đã chốt</span>
         </div>
 
         <div class="bn-cal-wrap" id="bnCalWrap">
@@ -1040,22 +1044,6 @@
           </div>
           <div id="bnCalWeeks" class="bn-cal-weeks"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Bước 3: Danh sách các ngày đã xác nhận + Gửi -->
-    <section id="bnStepSubmit" class="bn-card is-step3 bn-hidden">
-      <div class="bn-card-head">
-        <h2>📨 Bước 3: Chờ gửi (<span id="bnDraftCount">0</span>)</h2>
-        <button type="button" id="btnClearDraft" class="bn-btn bn-btn-sm bn-btn-danger-soft bn-hidden">🗑️ Xóa hết</button>
-      </div>
-      <div class="bn-card-body">
-        <div id="bnBasketEmpty" style="font-size:13px;color:#64748b;text-align:center;padding:8px 0;">
-          Chạm vào <strong>1 hoặc nhiều ngày bất kỳ trên lịch ở Bước 2</strong> để chọn buổi, lý do và xác nhận.
-        </div>
-        <div id="bnBasketList" class="bn-basket-list"></div>
-        <div id="bnSubmitErr" class="bn-banner is-danger bn-hidden"></div>
-        <button type="button" id="btnSubmitLeave" class="bn-btn bn-btn-teal" disabled>📨 Gửi đăng ký nghỉ</button>
       </div>
     </section>
 
@@ -1144,8 +1132,8 @@
         <div id="bnDmErr" class="bn-banner is-danger bn-hidden"></div>
       </div>
       <div class="bn-dm-foot">
-        <button type="button" id="btnDmCancelOrRemove" class="bn-btn bn-btn-danger-soft">Hủy chọn</button>
-        <button type="button" id="btnDmConfirm" class="bn-btn bn-btn-primary">✓ Xác nhận</button>
+        <button type="button" id="btnDmCancelOrRemove" class="bn-btn">Đóng</button>
+        <button type="button" id="btnDmConfirm" class="bn-btn bn-btn-teal">📨 Gửi đăng ký nghỉ</button>
       </div>
     </div>
   </div>
@@ -1616,12 +1604,9 @@
         renderMyEntries();
         if (state.accepting) {
           $('bnStepPick').classList.remove('bn-hidden');
-          $('bnStepSubmit').classList.remove('bn-hidden');
           renderCalendar();
-          renderBasket();
         } else {
           $('bnStepPick').classList.add('bn-hidden');
-          $('bnStepSubmit').classList.add('bn-hidden');
         }
       }
 
@@ -1677,6 +1662,7 @@
             const isWork = /^công tác$/i.test(rRaw);
             openDayModal(ent.date, {
               date: ent.date,
+              existingId: ent.id,
               scope: ent.scope || 'full',
               morningPeriods: Array.isArray(ent.morningPeriods) ? ent.morningPeriods.slice() : [],
               afternoonPeriods: Array.isArray(ent.afternoonPeriods) ? ent.afternoonPeriods.slice() : [],
@@ -1810,18 +1796,16 @@
             const existing = existingByDate[dIso] || null;
             const entryLocked = !!(existing && (existing.status === 'applied' || existing.status === 'substituted'));
             const disabled = isPast || wkLocked || entryLocked;
-            const draft = state.drafts[dIso] || null;
+            const isSentPrefer = !!(existing && existing.priority === 'prefer');
 
             const dayNumTxt = isWeekMode
               ? fmtDdMm(dIso)
               : ((dObj && (dObj.getDate() === 1 || isOutMonth)) ? fmtDdMm(dIso) : String(dObj ? dObj.getDate() : ''));
             let subHtml = '';
-            if (draft) {
-              subHtml = `<span class="bn-c-sub">${escapeHtml(describeScopeTiny(draft))}</span>`;
-            } else if (existing) {
+            if (existing) {
               subHtml = entryLocked
                 ? '<span class="bn-c-sub is-sent-done">✓ Chốt</span>'
-                : '<span class="bn-c-sub is-sent-pending">⏳ Gửi</span>';
+                : `<span class="bn-c-sub ${isSentPrefer ? 'is-sent-prefer' : 'is-sent-pending'}">✓ Đã gửi</span>`;
             } else if (wkLocked && !isPast) {
               subHtml = '<span class="bn-c-sub is-lock-tag">🔒</span>';
             } else if (isToday) {
@@ -1834,8 +1818,8 @@
               isPast ? 'is-past' : '',
               (wkLocked || entryLocked) && !isPast ? 'is-locked' : '',
               isToday ? 'is-today' : '',
-              draft ? 'is-selected' : '',
-              draft && draft.priority === 'prefer' ? 'is-prefer' : ''
+              existing && !entryLocked ? 'is-sent-cell' : '',
+              existing && !entryLocked && isSentPrefer ? 'is-sent-prefer' : ''
             ].filter(Boolean).join(' ');
 
             cellsHtml.push(`
@@ -1864,29 +1848,27 @@
           cell.addEventListener('click', () => {
             const dIso = cell.dataset.calDate;
             if (!dIso) return;
-            if (!state.drafts[dIso]) {
-              const sent = (state.myEntries || []).find((e) => e.date === dIso);
-              if (sent) {
-                const rRaw = String(sent.reason || '').trim();
-                const isWork = /^công tác$/i.test(rRaw);
-                openDayModal(dIso, {
-                  date: dIso,
-                  scope: sent.scope || 'full',
-                  morningPeriods: Array.isArray(sent.morningPeriods) ? sent.morningPeriods.slice() : [],
-                  afternoonPeriods: Array.isArray(sent.afternoonPeriods) ? sent.afternoonPeriods.slice() : [],
-                  priority: sent.priority === 'prefer' ? 'prefer' : 'must',
-                  reasonType: isWork ? 'work' : (rRaw ? 'personal' : ''),
-                  reasonText: isWork ? '' : (rRaw === 'Lý do riêng' ? '' : rRaw)
-                });
-                return;
-              }
+            const sent = (state.myEntries || []).find((e) => e.date === dIso);
+            if (sent) {
+              const rRaw = String(sent.reason || '').trim();
+              const isWork = /^công tác$/i.test(rRaw);
+              openDayModal(dIso, {
+                date: dIso,
+                existingId: sent.id,
+                scope: sent.scope || 'full',
+                morningPeriods: Array.isArray(sent.morningPeriods) ? sent.morningPeriods.slice() : [],
+                afternoonPeriods: Array.isArray(sent.afternoonPeriods) ? sent.afternoonPeriods.slice() : [],
+                priority: sent.priority === 'prefer' ? 'prefer' : 'must',
+                reasonType: isWork ? 'work' : (rRaw ? 'personal' : '')
+              });
+              return;
             }
             openDayModal(dIso);
           });
         });
       }
 
-      // ==================== POPUP CHỌN NGÀY / BUỔI / MỨC ĐỘ / LÝ DO ====================
+      // ==================== POPUP CHỌN NGÀY & GỬI THẲNG 1 BƯỚC ====================
       function isModalDraftValid(d) {
         if (!d || !d.scope) return false;
         const mLen = Array.isArray(d.morningPeriods) ? d.morningPeriods.length : 0;
@@ -1896,11 +1878,12 @@
       }
 
       function openDayModal(dateIso, prefillObj) {
-        const existingDraft = state.drafts[dateIso] || null;
-        const src = prefillObj || existingDraft;
+        const src = prefillObj || null;
         state.modalDraft = {
           date: dateIso,
-          isExisting: !!existingDraft,
+          existingId: src && src.existingId ? String(src.existingId) : '',
+          isExisting: !!(src && src.existingId),
+          submitting: false,
           scope: src ? (src.scope || '') : '',
           morningPeriods: src && Array.isArray(src.morningPeriods) ? src.morningPeriods.slice() : [],
           afternoonPeriods: src && Array.isArray(src.afternoonPeriods) ? src.afternoonPeriods.slice() : [],
@@ -1919,6 +1902,7 @@
       }
 
       function closeDayModal() {
+        if (state.modalDraft && state.modalDraft.submitting) return;
         state.modalDraft = null;
         $('bnDayModalBg').classList.remove('open');
       }
@@ -1931,6 +1915,7 @@
           const sc = b.dataset.dmScope;
           const active = d.scope === sc;
           b.classList.toggle('active', active);
+          b.disabled = !!d.submitting;
         });
 
         const pPanel = $('bnDmPeriodsPanel');
@@ -1939,13 +1924,14 @@
           const mSet = new Set(d.morningPeriods);
           const aSet = new Set(d.afternoonPeriods);
           $('bnDmMorningP').innerHTML = [1, 2, 3, 4, 5].map((p) =>
-            `<button type="button" class="bn-p-btn ${mSet.has(p) ? 'active' : ''}" data-dm-sess="m" data-dm-p="${p}">T${p}</button>`
+            `<button type="button" class="bn-p-btn ${mSet.has(p) ? 'active' : ''}" data-dm-sess="m" data-dm-p="${p}" ${d.submitting ? 'disabled' : ''}>T${p}</button>`
           ).join('');
           $('bnDmAfternoonP').innerHTML = [1, 2, 3, 4, 5].map((p) =>
-            `<button type="button" class="bn-p-btn ${aSet.has(p) ? 'active' : ''}" data-dm-sess="a" data-dm-p="${p}">T${p}</button>`
+            `<button type="button" class="bn-p-btn ${aSet.has(p) ? 'active' : ''}" data-dm-sess="a" data-dm-p="${p}" ${d.submitting ? 'disabled' : ''}>T${p}</button>`
           ).join('');
           pPanel.querySelectorAll('.bn-p-btn').forEach((pb) => {
             pb.addEventListener('click', () => {
+              if (d.submitting) return;
               const arrKey = pb.dataset.dmSess === 'm' ? 'morningPeriods' : 'afternoonPeriods';
               const pNum = Number(pb.dataset.dmP);
               const s = new Set(d[arrKey]);
@@ -1963,121 +1949,141 @@
 
         document.querySelectorAll('#bnDayModalBg [data-dm-prio]').forEach((b) => {
           b.classList.toggle('active', b.dataset.dmPrio === d.priority);
+          b.disabled = !!d.submitting;
         });
 
         document.querySelectorAll('#bnDayModalBg [data-dm-rtype]').forEach((b) => {
           b.classList.toggle('active', b.dataset.dmRtype === d.reasonType);
+          b.disabled = !!d.submitting;
         });
 
         const valid = isModalDraftValid(d);
+        const canDeleteInModal = !!(d.isExisting && d.existingId && !state.hideHistoryNoPhone);
         const btnCancel = $('btnDmCancelOrRemove');
         const btnOk = $('btnDmConfirm');
-        btnCancel.textContent = d.isExisting ? '🗑️ Bỏ ngày này' : 'Hủy chọn';
-        btnOk.textContent = d.isExisting ? '✓ Cập nhật' : '✓ Xác nhận';
-        btnOk.disabled = !valid;
+        btnCancel.disabled = !!d.submitting;
+        btnCancel.className = canDeleteInModal ? 'bn-btn bn-btn-danger-soft' : 'bn-btn';
+        btnCancel.textContent = canDeleteInModal ? '🗑️ Hủy ngày' : 'Đóng';
+
+        if (d.submitting) {
+          btnOk.disabled = true;
+          btnOk.textContent = d.isExisting ? '⏳ Đang cập nhật...' : '⏳ Đang gửi...';
+        } else {
+          btnOk.disabled = !valid;
+          btnOk.textContent = d.isExisting ? '💾 Cập nhật lại' : '📨 Gửi đăng ký nghỉ';
+        }
       }
 
-      // ==================== BƯỚC 3: GIỎ ĐÃ XÁC NHẬN (SIÊU GỌN) ====================
-      function getValidDraftList() {
-        return Object.values(state.drafts)
-          .filter((it) => isModalDraftValid(it))
-          .sort((a, b) => a.date.localeCompare(b.date));
-      }
-
-      function renderBasket() {
-        const items = getValidDraftList();
-        $('bnDraftCount').textContent = String(items.length);
-        $('btnClearDraft').classList.toggle('bn-hidden', items.length === 0);
-        $('bnBasketEmpty').classList.toggle('bn-hidden', items.length > 0);
-        $('btnSubmitLeave').disabled = items.length === 0;
-        $('btnSubmitLeave').textContent = items.length > 0
-          ? `📨 Gửi đăng ký nghỉ (${items.length} ngày)`
-          : '📨 Gửi đăng ký nghỉ';
-
-        const box = $('bnBasketList');
-        box.innerHTML = items.map((it) => {
-          const isPref = it.priority === 'prefer';
-          const reasonStr = formatEntryReason(it);
-          const prioBadge = isPref
-            ? '<span class="bn-tag is-prefer">🟡 Hạn chế xếp</span>'
-            : '<span class="bn-tag is-must">🔴 Bắt buộc nghỉ</span>';
-          return `
-            <div class="bn-basket-item ${isPref ? 'is-prefer' : ''}">
-              <div class="bn-basket-top">
-                <span class="bn-basket-date">${escapeHtml(fmtDayFull(it.date))}</span>
-                ${prioBadge}
-              </div>
-              <div class="bn-basket-meta">
-                ${escapeHtml(describeScope(it))}${reasonStr ? ' • ' + escapeHtml(reasonStr) : ''}
-              </div>
-              <div class="bn-basket-acts">
-                <button type="button" class="bn-btn bn-btn-sm" data-edit-draft="${escapeHtml(it.date)}">✏️ Sửa</button>
-                <button type="button" class="bn-btn bn-btn-sm bn-btn-danger-soft" data-rm-draft="${escapeHtml(it.date)}">🗑️ Bỏ ngày</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        box.querySelectorAll('[data-edit-draft]').forEach((b) => {
-          b.addEventListener('click', () => openDayModal(b.dataset.editDraft));
-        });
-        box.querySelectorAll('[data-rm-draft]').forEach((b) => {
-          b.addEventListener('click', () => {
-            delete state.drafts[b.dataset.rmDraft];
-            renderCalendar();
-            renderBasket();
-          });
-        });
-      }
-
-      async function doSubmitLeave() {
-        const items = getValidDraftList();
-        if (!items.length || !state.verifiedTeacher) return;
-        const btn = $('btnSubmitLeave');
-        btn.disabled = true;
-        btn.textContent = 'Đang gửi lên hệ thống...';
-        $('bnSubmitErr').classList.add('bn-hidden');
-        $('bnSubmitResult').classList.add('bn-hidden');
+      async function doSubmitSingleDayFromModal() {
+        const d = state.modalDraft;
+        if (!d || d.submitting || !state.verifiedTeacher) return;
+        if (!isModalDraftValid(d)) {
+          $('bnDmErr').textContent = 'Vui lòng chọn buổi/tiết nghỉ và lý do (Công tác hoặc Lý do riêng).';
+          $('bnDmErr').classList.remove('bn-hidden');
+          return;
+        }
+        d.submitting = true;
+        $('bnDmErr').classList.add('bn-hidden');
+        renderDayModalState();
 
         try {
-          const payloadItems = items.map((it) => ({
-            date: it.date,
-            scope: it.scope,
-            morningPeriods: it.morningPeriods,
-            afternoonPeriods: it.afternoonPeriods,
-            priority: it.priority || 'must',
-            reason: formatEntryReason(it)
-          }));
+          const itemPayload = {
+            date: d.date,
+            scope: d.scope,
+            morningPeriods: d.morningPeriods.slice(),
+            afternoonPeriods: d.afternoonPeriods.slice(),
+            priority: d.priority || 'must',
+            reason: formatEntryReason(d)
+          };
           const res = await callApi({
             action: 'leavePublicSubmit',
             teacherName: state.verifiedTeacher.name,
             phoneLast4: state.verifiedPin,
             reason: '',
-            items: payloadItems
+            items: [itemPayload]
           });
           if (!res || !res.ok) {
-            $('bnSubmitErr').textContent = (res && res.error) || 'Gửi đăng ký thất bại. Vui lòng thử lại.';
-            $('bnSubmitErr').classList.remove('bn-hidden');
+            const errMsg = (res && res.error)
+              || (res && Array.isArray(res.rejected) && res.rejected[0] && res.rejected[0].reason)
+              || 'Gửi đăng ký thất bại. Vui lòng thử lại.';
+            $('bnDmErr').textContent = errMsg;
+            $('bnDmErr').classList.remove('bn-hidden');
+            d.submitting = false;
+            renderDayModalState();
             return;
           }
-          state.myEntries = Array.isArray(res.entries) ? res.entries : state.myEntries;
-          state.drafts = {};
-          const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          let msg = `✅ Đã ghi nhận thành công ${res.savedCount} ngày báo nghỉ lúc ${nowStr}!`;
-          if (Array.isArray(res.rejected) && res.rejected.length) {
-            msg += ' (Bỏ qua ' + res.rejected.length + ' ngày bị khóa: ' + res.rejected.map((r) => fmtDdMm(r.date)).join(', ') + ')';
+
+          const returned = Array.isArray(res.entries) ? res.entries : [];
+          if (state.hideHistoryNoPhone) {
+            // Merge ngày vừa gửi vào phiên hiện tại để GV chưa có SĐT thấy đủ các ngày mình vừa đăng ký
+            const map = new Map((state.myEntries || []).map((e) => [e.date, e]));
+            returned.forEach((e) => { if (e && e.date) map.set(e.date, e); });
+            state.myEntries = Array.from(map.values()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+          } else {
+            state.myEntries = returned;
           }
-          $('bnSubmitResult').textContent = msg;
+
+          const dayLabel = fmtDayFull(d.date);
+          const scopeLabel = describeScope(d);
+          const wasEdit = !!d.isExisting;
+          const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          d.submitting = false;
+          closeDayModal();
+
+          $('bnSubmitResult').textContent = wasEdit
+            ? `✅ Đã cập nhật ${dayLabel} (${scopeLabel}) thành công lúc ${nowStr}!`
+            : `✅ Đã gửi đăng ký ${dayLabel} (${scopeLabel}) thành công lúc ${nowStr}! (Muốn đăng ký thêm ngày khác, chạm tiếp vào lịch bên dưới)`;
           $('bnSubmitResult').classList.remove('bn-hidden');
           renderMyEntries();
           renderCalendar();
-          renderBasket();
-          $('bnSubmitResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          $('bnSubmitResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) {
-          $('bnSubmitErr').textContent = err.message || String(err);
-          $('bnSubmitErr').classList.remove('bn-hidden');
-        } finally {
-          renderBasket();
+          $('bnDmErr').textContent = err.message || 'Lỗi kết nối máy chủ. Vui lòng thử lại.';
+          $('bnDmErr').classList.remove('bn-hidden');
+          if (state.modalDraft) {
+            state.modalDraft.submitting = false;
+            renderDayModalState();
+          }
+        }
+      }
+
+      async function doDeleteDayFromModal() {
+        const d = state.modalDraft;
+        if (!d || d.submitting || !d.existingId || !state.verifiedTeacher) return;
+        const ok = await showConfirm('Hủy đăng ký nghỉ?', `Xóa ngày nghỉ ${fmtDayFull(d.date)} (${describeScope(d)}) khỏi danh sách đã gửi?`);
+        if (!ok) return;
+        d.submitting = true;
+        $('bnDmErr').classList.add('bn-hidden');
+        renderDayModalState();
+        try {
+          const res = await callApi({
+            action: 'leavePublicDelete',
+            teacherName: state.verifiedTeacher.name,
+            phoneLast4: state.verifiedPin,
+            entryId: d.existingId
+          });
+          if (!res || !res.ok) {
+            $('bnDmErr').textContent = (res && res.error) || 'Không thể hủy ngày nghỉ này.';
+            $('bnDmErr').classList.remove('bn-hidden');
+            d.submitting = false;
+            renderDayModalState();
+            return;
+          }
+          const dayLabel = fmtDayFull(d.date);
+          state.myEntries = Array.isArray(res.entries) ? res.entries : state.myEntries.filter((x) => x.id !== d.existingId);
+          d.submitting = false;
+          closeDayModal();
+          $('bnSubmitResult').textContent = `🗑️ Đã hủy đăng ký nghỉ ngày ${dayLabel}.`;
+          $('bnSubmitResult').classList.remove('bn-hidden');
+          renderMyEntries();
+          renderCalendar();
+        } catch (err) {
+          $('bnDmErr').textContent = err.message || 'Lỗi kết nối khi hủy ngày nghỉ.';
+          $('bnDmErr').classList.remove('bn-hidden');
+          if (state.modalDraft) {
+            state.modalDraft.submitting = false;
+            renderDayModalState();
+          }
         }
       }
 
@@ -2114,12 +2120,10 @@
           state.selectedTeacherName = '';
           state.selectedDept = '';
           state.myEntries = [];
-          state.drafts = {};
           $('bnIdentityCard').classList.add('bn-hidden');
           $('bnNoPhonePrivacyBox').classList.add('bn-hidden');
           $('bnMyEntriesCard').classList.add('bn-hidden');
           $('bnStepPick').classList.add('bn-hidden');
-          $('bnStepSubmit').classList.add('bn-hidden');
           $('bnSubmitResult').classList.add('bn-hidden');
           $('bnStepAuth').classList.remove('bn-hidden');
           renderStep1Triggers();
@@ -2205,14 +2209,6 @@
           renderCalendar();
         });
 
-        $('btnClearDraft').addEventListener('click', () => {
-          state.drafts = {};
-          renderCalendar();
-          renderBasket();
-        });
-
-        $('btnSubmitLeave').addEventListener('click', doSubmitLeave);
-
         // Day Picker Popup events
         $('btnDmClose').addEventListener('click', closeDayModal);
         $('bnDayModalBg').addEventListener('click', (e) => {
@@ -2269,34 +2265,15 @@
 
         $('btnDmCancelOrRemove').addEventListener('click', () => {
           const d = state.modalDraft;
-          if (d && d.isExisting) {
-            delete state.drafts[d.date];
-            renderCalendar();
-            renderBasket();
+          if (!d || d.submitting) return;
+          if (d.isExisting && d.existingId && !state.hideHistoryNoPhone) {
+            doDeleteDayFromModal();
+            return;
           }
           closeDayModal();
         });
 
-        $('btnDmConfirm').addEventListener('click', () => {
-          const d = state.modalDraft;
-          if (!d) return;
-          if (!isModalDraftValid(d)) {
-            $('bnDmErr').textContent = 'Vui lòng chọn buổi/tiết nghỉ và lý do (Công tác hoặc Lý do riêng).';
-            $('bnDmErr').classList.remove('bn-hidden');
-            return;
-          }
-          state.drafts[d.date] = {
-            date: d.date,
-            scope: d.scope,
-            morningPeriods: d.morningPeriods.slice(),
-            afternoonPeriods: d.afternoonPeriods.slice(),
-            priority: d.priority,
-            reasonType: d.reasonType
-          };
-          closeDayModal();
-          renderCalendar();
-          renderBasket();
-        });
+        $('btnDmConfirm').addEventListener('click', doSubmitSingleDayFromModal);
 
         const reloadBtn = $('btnReloadPage');
         if (reloadBtn) {
