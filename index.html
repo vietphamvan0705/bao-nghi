@@ -892,6 +892,77 @@
       flex-shrink: 0;
     }
     .bn-dm-foot .bn-btn { width: 100%; min-width: 0; white-space: nowrap; font-size: clamp(12px, 3.4vw, 13.5px); padding: 9px 6px; }
+    .bn-add-more-wrap {
+      margin-top: 2px;
+      width: 100%;
+    }
+    .bn-add-more-btn {
+      width: 100%;
+      min-height: 41px;
+      border: 1.5px solid #2563eb;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: #1d4ed8;
+      font-size: clamp(12.5px, 3.5vw, 13.5px);
+      font-weight: 700;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
+    }
+    .bn-add-more-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    }
+    .bn-sent-done-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.34);
+      display: flex;
+      flex-direction: column;
+    }
+    .bn-sent-done-head {
+      background: linear-gradient(135deg, #0f766e, #10b981);
+      color: #ffffff;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .bn-sent-done-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .bn-sent-done-summary {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #14532d;
+      line-height: 1.45;
+    }
+    .bn-sent-done-q {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+    }
+    .bn-sent-done-acts {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .bn-sent-done-acts .bn-btn {
+      width: 100%;
+      min-width: 0;
+      white-space: nowrap;
+      font-size: clamp(12px, 3.3vw, 13px);
+      padding: 9px 6px;
+    }
 
     /* Confirm Modal */
     .bn-modal-box {
@@ -1129,6 +1200,10 @@
           </div>
         </div>
 
+        <div id="bnDmAddMoreWrap" class="bn-add-more-wrap">
+          <button type="button" id="btnDmAddMore" class="bn-btn bn-add-more-btn" disabled>➕ Chọn thêm ngày khác</button>
+        </div>
+
         <div id="bnDmErr" class="bn-banner is-danger bn-hidden"></div>
       </div>
       <div class="bn-dm-foot">
@@ -1146,6 +1221,21 @@
       <div class="bn-row-2">
         <button type="button" id="bnConfirmCancel" class="bn-btn">Quay lại</button>
         <button type="button" id="bnConfirmOk" class="bn-btn bn-btn-danger-soft">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup thông báo đã gửi thành công + hỏi chọn thêm ngày khác -->
+  <div id="bnSentDoneBg" class="bn-modal-bg" role="dialog" aria-modal="true" aria-label="Đã gửi đăng ký thành công">
+    <div class="bn-sent-done-card">
+      <div class="bn-sent-done-head">✅ Đã gửi đăng ký thành công!</div>
+      <div class="bn-sent-done-body">
+        <div id="bnSentDoneSummary" class="bn-sent-done-summary"></div>
+        <div class="bn-sent-done-q">Thầy/Cô có muốn chọn thêm ngày nghỉ khác không?</div>
+        <div class="bn-sent-done-acts">
+          <button type="button" id="btnSentAddMore" class="bn-btn bn-btn-primary">＋ Chọn thêm ngày khác</button>
+          <button type="button" id="btnSentFinish" class="bn-btn bn-btn-teal">✓ Đã xong</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1961,20 +2051,42 @@
         const canDeleteInModal = !!(d.isExisting && d.existingId && !state.hideHistoryNoPhone);
         const btnCancel = $('btnDmCancelOrRemove');
         const btnOk = $('btnDmConfirm');
+        const addMoreWrap = $('bnDmAddMoreWrap');
+        const btnAddMore = $('btnDmAddMore');
+
+        if (addMoreWrap) addMoreWrap.classList.toggle('bn-hidden', !!d.isExisting);
+        if (btnAddMore) {
+          btnAddMore.disabled = !!d.submitting || !valid;
+          btnAddMore.textContent = (d.submitting && d.submitIntent === 'add_more')
+            ? '⏳ Đang lưu để chọn tiếp...'
+            : '➕ Chọn thêm ngày khác';
+        }
+
         btnCancel.disabled = !!d.submitting;
         btnCancel.className = canDeleteInModal ? 'bn-btn bn-btn-danger-soft' : 'bn-btn';
         btnCancel.textContent = canDeleteInModal ? '🗑️ Hủy ngày' : 'Đóng';
 
         if (d.submitting) {
           btnOk.disabled = true;
-          btnOk.textContent = d.isExisting ? '⏳ Đang cập nhật...' : '⏳ Đang gửi...';
+          btnOk.textContent = d.submitIntent === 'add_more'
+            ? '📨 Gửi đăng ký nghỉ'
+            : (d.isExisting ? '⏳ Đang cập nhật...' : '⏳ Đang gửi...');
         } else {
           btnOk.disabled = !valid;
           btnOk.textContent = d.isExisting ? '💾 Cập nhật lại' : '📨 Gửi đăng ký nghỉ';
         }
       }
 
-      async function doSubmitSingleDayFromModal() {
+      function openSentDoneModal(summaryHtml) {
+        $('bnSentDoneSummary').innerHTML = summaryHtml;
+        $('bnSentDoneBg').classList.add('open');
+      }
+
+      function closeSentDoneModal() {
+        $('bnSentDoneBg').classList.remove('open');
+      }
+
+      async function doSubmitSingleDayFromModal(intent) {
         const d = state.modalDraft;
         if (!d || d.submitting || !state.verifiedTeacher) return;
         if (!isModalDraftValid(d)) {
@@ -1982,7 +2094,9 @@
           $('bnDmErr').classList.remove('bn-hidden');
           return;
         }
+        const submitIntent = intent === 'add_more' ? 'add_more' : 'finish';
         d.submitting = true;
+        d.submitIntent = submitIntent;
         $('bnDmErr').classList.add('bn-hidden');
         renderDayModalState();
 
@@ -2009,6 +2123,7 @@
             $('bnDmErr').textContent = errMsg;
             $('bnDmErr').classList.remove('bn-hidden');
             d.submitting = false;
+            d.submitIntent = '';
             renderDayModalState();
             return;
           }
@@ -2025,23 +2140,42 @@
 
           const dayLabel = fmtDayFull(d.date);
           const scopeLabel = describeScope(d);
+          const prioLabel = d.priority === 'prefer' ? '🟡 Xin hạn chế xếp' : '🔴 Bắt buộc nghỉ';
+          const reasonLabel = formatEntryReason(d);
           const wasEdit = !!d.isExisting;
           const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
           d.submitting = false;
+          d.submitIntent = '';
           closeDayModal();
 
-          $('bnSubmitResult').textContent = wasEdit
-            ? `✅ Đã cập nhật ${dayLabel} (${scopeLabel}) thành công lúc ${nowStr}!`
-            : `✅ Đã gửi đăng ký ${dayLabel} (${scopeLabel}) thành công lúc ${nowStr}! (Muốn đăng ký thêm ngày khác, chạm tiếp vào lịch bên dưới)`;
+          if (wasEdit) {
+            $('bnSubmitResult').textContent = `✅ Đã cập nhật ${dayLabel} (${scopeLabel}) thành công lúc ${nowStr}!`;
+          } else if (submitIntent === 'add_more') {
+            $('bnSubmitResult').textContent = `✅ Đã lưu & gửi ${dayLabel} (${scopeLabel}) lúc ${nowStr}! Mời Thầy/Cô chạm chọn ngày nghỉ tiếp theo bên dưới.`;
+          } else {
+            $('bnSubmitResult').textContent = `✅ Đã gửi đăng ký ${dayLabel} (${scopeLabel}) thành công lúc ${nowStr}!`;
+          }
           $('bnSubmitResult').classList.remove('bn-hidden');
           renderMyEntries();
           renderCalendar();
-          $('bnSubmitResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+          if (submitIntent === 'add_more') {
+            $('bnStepPick').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (!wasEdit) {
+            openSentDoneModal(
+              `<div><strong>📅 ${escapeHtml(dayLabel)}</strong></div>` +
+              `<div>${escapeHtml(scopeLabel)} • ${prioLabel}</div>` +
+              `<div>Lý do: ${escapeHtml(reasonLabel)} • Đã lưu lúc ${escapeHtml(nowStr)}</div>`
+            );
+          } else {
+            $('bnSubmitResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         } catch (err) {
           $('bnDmErr').textContent = err.message || 'Lỗi kết nối máy chủ. Vui lòng thử lại.';
           $('bnDmErr').classList.remove('bn-hidden');
           if (state.modalDraft) {
             state.modalDraft.submitting = false;
+            state.modalDraft.submitIntent = '';
             renderDayModalState();
           }
         }
@@ -2216,10 +2350,24 @@
         });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            if ($('bnDayModalBg').classList.contains('open')) closeDayModal();
+            if ($('bnSentDoneBg').classList.contains('open')) closeSentDoneModal();
+            else if ($('bnDayModalBg').classList.contains('open')) closeDayModal();
             else if ($('bnTeaModalBg').classList.contains('open')) closeTeacherModal();
             else if ($('bnDeptModalBg').classList.contains('open')) closeDeptModal();
           }
+        });
+
+        $('bnSentDoneBg').addEventListener('click', (e) => {
+          if (e.target === $('bnSentDoneBg')) closeSentDoneModal();
+        });
+        $('btnSentAddMore').addEventListener('click', () => {
+          closeSentDoneModal();
+          $('bnStepPick').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        $('btnSentFinish').addEventListener('click', () => {
+          closeSentDoneModal();
+          const targetEl = !$('bnMyEntriesCard').classList.contains('bn-hidden') ? $('bnMyEntriesCard') : $('bnSubmitResult');
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
         document.querySelectorAll('#bnDayModalBg [data-dm-scope]').forEach((b) => {
@@ -2273,7 +2421,8 @@
           closeDayModal();
         });
 
-        $('btnDmConfirm').addEventListener('click', doSubmitSingleDayFromModal);
+        $('btnDmAddMore').addEventListener('click', () => doSubmitSingleDayFromModal('add_more'));
+        $('btnDmConfirm').addEventListener('click', () => doSubmitSingleDayFromModal('finish'));
 
         const reloadBtn = $('btnReloadPage');
         if (reloadBtn) {
