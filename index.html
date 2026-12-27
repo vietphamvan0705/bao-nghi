@@ -180,7 +180,8 @@
       text-overflow: ellipsis;
     }
     .bn-main {
-      display: block;
+      display: flex;
+      flex-direction: column;
       flex: 1 0 auto;
       width: 100%;
       max-width: 720px;
@@ -1379,6 +1380,7 @@
     }
     @keyframes bnSpin { to { transform: rotate(360deg); } }
     .bn-foot {
+      margin-top: auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1386,7 +1388,7 @@
       text-align: center;
       font-size: 11.5px;
       color: #64748b;
-      padding: 4px 0 8px;
+      padding: 16px 0 6px;
     }
     .bn-foot-logo {
       width: 20px;
