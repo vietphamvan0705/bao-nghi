@@ -333,7 +333,7 @@
       font-size: 10.2px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
       white-space: nowrap; flex-shrink: 0;
     }
-    .dt-sel-tag.is-need { background: #ffe4e6; color: #be123c; }
+    .dt-sel-tag.is-need { background: #ffe4e6; color: #be123c; white-space: normal; }
     .dt-sel-tag.is-swap { background: #f3efff; color: #5b21b6; }
     .dt-sel-tag.is-paid { background: #e6f7f5; color: #0f766e; }
     .dt-sel-top {
@@ -1464,7 +1464,7 @@
           const isSwap = !isMissing && it.category === 'swap_subject';
           const tagCls = isMissing ? 'is-need' : (isSwap ? 'is-swap' : 'is-paid');
           const tagTxt = isMissing
-            ? 'Chưa chọn môn'
+            ? (subRealSubjs.length ? `Chọn môn dạy thay (${subRealSubjs.join(' / ')}) hoặc môn khác` : 'Chọn môn dạy thay')
             : (isSwap ? 'Thay môn' : 'Cùng môn');
           const hasSubj = !!it.subSubject;
           const baseOpts = hasSubj ? [it.subSubject] : subRealSubjs.slice();
