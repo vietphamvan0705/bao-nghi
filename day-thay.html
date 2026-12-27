@@ -151,6 +151,14 @@
       box-shadow: 0 2px 6px rgba(225, 29, 72, 0.14);
     }
     #btnPickAbs.has-val .arr { background: #be123c; color: #ffffff; }
+    /* Riêng ô chọn môn ở khung Ngoài TKB: xanh ngọc nổi bật để nhắc GV kiểm tra/chọn môn */
+    #btnPickAbsSubj {
+      border-color: #0d9488; background: #f0fdfa; color: #0f766e;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.14);
+    }
+    #btnPickAbsSubj:active { background: #ccfbf1; border-color: #0f766e; }
+    #btnPickAbsSubj .txt.ph { color: #0f766e; opacity: 0.9; }
+    #btnPickAbsSubj .arr { background: #0f766e; color: #ffffff; }
 
     .dt-input {
       width: 100%; min-height: 44px; padding: 8px 12px;
@@ -1424,7 +1432,7 @@
         const addBtn = $('btnAddSlot');
         if (addBtn) addBtn.textContent = st.mSlots.size ? `+ Thêm (${st.mSlots.size})` : '+ Thêm';
         const effManualAbsSubj = st.mAbsSubj || priSubj(st.subTea) || priSubj(st.absTea);
-        $('dtAbsSubjTxt').textContent = effManualAbsSubj || 'Môn...';
+        $('dtAbsSubjTxt').textContent = effManualAbsSubj ? `Môn dạy thay: ${effManualAbsSubj}` : 'Chạm chọn môn dạy thay...';
         $('dtAbsSubjTxt').classList.toggle('ph', !effManualAbsSubj);
         $('btnPickAbsSubj').classList.toggle('has-val', !!effManualAbsSubj);
 
