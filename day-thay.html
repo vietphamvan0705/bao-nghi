@@ -1539,7 +1539,7 @@
           slEl.innerHTML = `Thay môn (${swapItems.length} tiết)<span class="dt-status-sub">Tính giờ cho GV dạy thay &amp; trừ tiến độ GV nghỉ</span>`;
         } else if (paidItems.length === items.length) {
           slEl.classList.add('is-paid');
-          slEl.innerHTML = `Cùng môn (${paidItems.length} tiết)<span class="dt-status-sub">Tính giờ nếu GV nghỉ công tác / chế độ</span>`;
+          slEl.innerHTML = `Cùng môn (${paidItems.length} tiết)<span class="dt-status-sub">Tính giờ nếu GV nghỉ công tác / nghỉ có chế độ</span>`;
         } else {
           slEl.classList.add('is-mix');
           slEl.innerHTML = `${paidItems.length} tiết cùng môn • ${swapItems.length} tiết Thay môn<span class="dt-status-sub">Kiểm tra lại trước khi bấm xác nhận gửi</span>`;
