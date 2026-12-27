@@ -544,16 +544,6 @@
 
             <div id="dtSelList" class="dt-sel-list"></div>
 
-            <!-- Lý do nghỉ (CHỈ hiện khi có tiết CÙNG MÔN) -->
-            <div id="dtReasonWrap" class="dt-reason-box dt-hidden">
-              <div class="dt-lbl">Lý do GV nghỉ dạy</div>
-              <div id="dtReasonAutoNote" class="dt-reason-note dt-hidden"></div>
-              <div class="dt-reason-btns">
-                <button type="button" id="btnRsnWork" class="dt-rsn-btn is-work">📌 Công tác / Chế độ</button>
-                <button type="button" id="btnRsnPers" class="dt-rsn-btn is-pers">👤 Việc riêng</button>
-              </div>
-            </div>
-
             <input type="text" id="inpNote" class="dt-input" maxlength="160" placeholder="Ghi chú thêm (không bắt buộc)..." />
             <div id="dtStatusLine" class="dt-status-line is-paid dt-hidden"></div>
             <button type="button" id="btnSend" class="dt-btn dt-btn-primary" disabled>✓ Xác nhận gửi</button>
@@ -657,8 +647,6 @@
         weekMon: '', absTea: '', subTea: '',
         selMap: new Map(), // key: "date|S/C|period|className" -> { date, dow, session, period, className, absentSubject, subSubjectOverride, manual }
         manualOpen: false, mDow: 2, mSess: 'Sáng', mPers: new Set(), mCls: '',
-        leaveReason: '', // '' | 'work' | 'personal'
-        leaveReasonAutoSrc: '',
         pickSections: [], pickCb: null
       };
 
@@ -1006,8 +994,6 @@
         st.subTea = st.me.name;
         st.absTea = '';
         st.selMap.clear();
-        st.leaveReason = '';
-        st.leaveReasonAutoSrc = '';
         st.mPers.clear(); st.manualOpen = false;
         const todayD = parseIso(st.todayIso || toIso(new Date()));
         st.mDow = (todayD && todayD.getDay() >= 1 && todayD.getDay() <= 6) ? (todayD.getDay() + 1) : 2;
@@ -1043,29 +1029,6 @@
         return `${dateIso}|${session === 'Chiều' ? 'C' : 'S'}|${Number(period)}|${String(className || '').trim().toUpperCase()}`;
       }
 
-      function autoDetectLeaveReasonFromSel() {
-        const list = Array.from(st.selMap.values());
-        let foundKind = '';
-        let foundNote = '';
-        for (let i = 0; i < list.length; i++) {
-          const it = list[i];
-          const lv = findLeaveForSlot(st.absTea, it.date, it.session, it.period);
-          if (lv && lv.k) {
-            if (lv.k === 'personal') {
-              foundKind = 'personal';
-              foundNote = `Theo đơn Báo nghỉ ngày ${fmtDm(lv.d)}: ${lv.r || 'Lý do riêng'}`;
-              break;
-            }
-            if (!foundKind) {
-              foundKind = lv.k;
-              foundNote = `Theo đơn Báo nghỉ ngày ${fmtDm(lv.d)}: ${lv.r || 'Công tác'}`;
-            }
-          }
-        }
-        st.leaveReasonAutoSrc = foundNote;
-        if (foundKind) st.leaveReason = foundKind;
-      }
-
       function buildTkbGridHtml(tea, wkMon, wkLocked, resolvedTkb) {
         if (wkLocked) {
           return '<div class="dt-wk-empty" style="color:#be123c;font-weight:700;">🔒 Tuần này nhà trường đã chốt sổ — hãy chuyển sang tuần khác.</div>';
@@ -1098,9 +1061,7 @@
           const dIso = addDays(wkMon, dow - 2);
           const isToday = dIso === st.todayIso;
           const lvDay = findLeaveForDay(tea, dIso);
-          const lvPill = lvDay
-            ? `<span class="dt-th-lv ${lvDay.k === 'personal' ? 'is-pers' : 'is-work'}">${lvDay.k === 'personal' ? 'Việc riêng' : 'Công tác'}</span>`
-            : '';
+          const lvPill = lvDay ? '<span class="dt-th-lv is-work">Báo nghỉ</span>' : '';
           html += `<th class="${isToday ? 'is-today' : ''}">T${dow}<span class="dt-th-date">${fmtDm(dIso)}</span>${lvPill}</th>`;
         }
         html += '</tr></thead><tbody>';
@@ -1121,7 +1082,7 @@
                 const claimed = st.claimedSlots && st.claimedSlots[k];
                 const isSel = st.selMap.has(k);
                 const lvSlot = findLeaveForSlot(tea, sl.date, sl.session, sl.period);
-                const lvCls = lvSlot ? (lvSlot.k === 'personal' ? ' is-lv-pers' : ' is-lv-work') : '';
+                const lvCls = lvSlot ? ' is-lv-work' : '';
                 if (claimed) {
                   html += `<button type="button" class="dt-cell-btn claimed" disabled title="Đã có ${esc(claimed.sub || 'GV')} kê khai">`
                     + `<span class="dt-cell-cls">${esc(sl.className)}</span>`
@@ -1172,7 +1133,7 @@
             subTeacher: st.subTea,
             subSubject: subSubj,
             category: cat,
-            leaveReasonType: cat === 'paid_sub' ? st.leaveReason : (st.leaveReason || ''),
+            leaveReasonType: '',
             note
           });
         });
@@ -1240,8 +1201,6 @@
                 manual: false
               });
             }
-            if (!st.selMap.size) { st.leaveReason = ''; st.leaveReasonAutoSrc = ''; }
-            else autoDetectLeaveReasonFromSel();
             renderForm();
           };
         });
@@ -1288,8 +1247,6 @@
         selBox.querySelectorAll('[data-rm-k]').forEach((b) => {
           b.onclick = () => {
             st.selMap.delete(b.dataset.rmK);
-            if (!st.selMap.size) { st.leaveReason = ''; st.leaveReasonAutoSrc = ''; }
-            else autoDetectLeaveReasonFromSel();
             renderForm();
           };
         });
@@ -1300,24 +1257,9 @@
           };
         });
 
-        // Lý do nghỉ (CHỈ hiện khi có tiết cùng môn)
+        // Dòng thông báo kết quả (không khóa nút Gửi theo lý do nghỉ — admin đối chiếu ở Sổ Dạy thay)
         const paidItems = items.filter((x) => x.category === 'paid_sub');
         const swapItems = items.filter((x) => x.category === 'swap_subject');
-        const needReason = paidItems.length > 0;
-        $('dtReasonWrap').classList.toggle('dt-hidden', !needReason);
-        if (needReason) {
-          $('btnRsnWork').classList.toggle('active', st.leaveReason === 'work');
-          $('btnRsnPers').classList.toggle('active', st.leaveReason === 'personal');
-          const autoNoteEl = $('dtReasonAutoNote');
-          if (st.leaveReasonAutoSrc) {
-            autoNoteEl.textContent = `✓ ${st.leaveReasonAutoSrc}`;
-            autoNoteEl.classList.remove('dt-hidden');
-          } else {
-            autoNoteEl.classList.add('dt-hidden');
-          }
-        }
-
-        // Dòng thông báo kết quả & khóa nút Gửi nếu cùng môn + Việc riêng
         const slEl = $('dtStatusLine');
         const teaOk = !!st.subTea && st.subTea !== st.absTea;
         let canSend = teaOk && items.length > 0;
@@ -1327,23 +1269,15 @@
           slEl.classList.add('is-block');
           slEl.textContent = '⚠️ Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.';
           canSend = false;
-        } else if (needReason && st.leaveReason === 'personal') {
-          slEl.classList.add('is-block');
-          slEl.textContent = '⚠️ Dạy thay GV nghỉ việc riêng không được tính giờ.';
-          canSend = false;
-        } else if (needReason && !st.leaveReason) {
-          slEl.classList.add('is-mix');
-          slEl.textContent = '👆 Vui lòng chọn lý do GV nghỉ dạy (Công tác hay Việc riêng).';
-          canSend = false;
         } else if (swapItems.length === items.length) {
           slEl.classList.add('is-swap');
           slEl.textContent = `🟣 Thay môn (${swapItems.length} tiết) — Tính giờ cho GV dạy thay & trừ tiến độ GV nghỉ`;
         } else if (paidItems.length === items.length) {
           slEl.classList.add('is-paid');
-          slEl.textContent = `🟢 Dạy thay cùng môn — Công tác / Chế độ (${paidItems.length} tiết tính giờ)`;
+          slEl.textContent = `🟢 Cùng môn (${paidItems.length} tiết) — Tính giờ nếu GV nghỉ công tác / chế độ`;
         } else {
           slEl.classList.add('is-mix');
-          slEl.textContent = `📋 ${paidItems.length} tiết cùng môn (tính giờ) • ${swapItems.length} tiết Thay môn`;
+          slEl.textContent = `📋 ${paidItems.length} tiết cùng môn • ${swapItems.length} tiết Thay môn`;
         }
 
         const btn = $('btnSend');
@@ -1369,7 +1303,7 @@
           saveLocalCache();
           updateBadge();
           if (+res.savedCount > 0) {
-            st.selMap.clear(); st.leaveReason = ''; st.leaveReasonAutoSrc = ''; $('inpNote').value = '';
+            st.selMap.clear(); $('inpNote').value = '';
             $('dtOkMsg').textContent = `✅ Đã gửi thành công ${res.savedCount} tiết!`;
             $('dtOkMsg').classList.remove('dt-hidden');
           }
@@ -1452,12 +1386,8 @@
           const lvs = lvByTea.get(t.name);
           const subj = priSubj(t.name);
           if (lvs && lvs.length) {
-            const hasWork = lvs.some((x) => x.k === 'work');
-            const hasPers = lvs.some((x) => x.k === 'personal');
-            const kind = hasWork ? 'work' : (hasPers ? 'personal' : '');
-            const tag = kind === 'work' ? '📌 Công tác' : (kind === 'personal' ? '👤 Việc riêng' : '📋 Báo nghỉ');
             const dates = Array.from(new Set(lvs.map((x) => fmtDm(x.d)))).slice(0, 2).join(', ');
-            pinned.push({ value: t.name, label: t.displayName || t.name, sub: `${tag} (${dates})`, pinKind: kind });
+            pinned.push({ value: t.name, label: t.displayName || t.name, sub: `📋 Báo nghỉ (${dates})`, pinKind: 'work' });
           } else {
             rest.push({ value: t.name, label: t.displayName || t.name, sub: subj });
           }
@@ -1485,16 +1415,14 @@
         $('btnPickAbs').onclick = () => openPick('👤 Chọn GV nghỉ dạy', buildAbsPickerSections(), st.absTea, false, (v) => {
           st.absTea = v;
           st.selMap.clear();
-          st.leaveReason = '';
-          st.leaveReasonAutoSrc = '';
           st.manualOpen = false;
           if (st.subTea === v) st.subTea = '';
           else if (!st.subTea && st.me && v !== st.me.name) st.subTea = st.me.name;
           renderForm();
         });
 
-        $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); st.leaveReason = ''; st.leaveReasonAutoSrc = ''; renderForm(); };
-        $('btnWkNext').onclick = () => { st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); st.leaveReason = ''; st.leaveReasonAutoSrc = ''; renderForm(); };
+        $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); renderForm(); };
+        $('btnWkNext').onclick = () => { st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); renderForm(); };
 
         $('btnPickSub').onclick = () => {
           const opts = st.teachers.filter((t) => t.name !== st.absTea).map((t) => ({
@@ -1506,9 +1434,6 @@
             renderForm();
           });
         };
-
-        $('btnRsnWork').onclick = () => { st.leaveReason = 'work'; renderForm(); };
-        $('btnRsnPers').onclick = () => { st.leaveReason = 'personal'; renderForm(); };
 
         $('btnToggleManual').onclick = () => { st.manualOpen = !st.manualOpen; renderForm(); };
         document.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { st.mDow = +b.dataset.md; renderForm(); }; });
@@ -1528,7 +1453,6 @@
             }
           });
           st.mPers.clear();
-          autoDetectLeaveReasonFromSel();
           renderForm();
         };
 
