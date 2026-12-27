@@ -730,7 +730,7 @@
       </button>
       <button type="button" id="btnNavRef" class="dt-bnav dt-hidden">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        <span id="dtRefLbl">Tải lại</span>
+        <span id="dtRefLbl">Làm mới</span>
       </button>
 
       <button type="button" id="btnShare" class="dt-bnav is-pill">
@@ -1803,12 +1803,12 @@
               $('dtRefLbl').textContent = 'Đã cập nhật';
               if (pillTxt) pillTxt.textContent = '✓ Đã cập nhật dữ liệu mới nhất';
               setTimeout(() => {
-                $('dtRefLbl').textContent = 'Tải lại';
+                $('dtRefLbl').textContent = 'Làm mới';
                 if (pill) pill.classList.add('dt-hidden');
                 if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
               }, 1400);
             } else {
-              $('dtRefLbl').textContent = 'Tải lại';
+              $('dtRefLbl').textContent = 'Làm mới';
               if (pill) pill.classList.add('dt-hidden');
               if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
             }

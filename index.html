@@ -1507,6 +1507,7 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .bn-bnav-btn.is-spin svg { animation: bnSpin 0.75s linear infinite; }
     .bn-bnav-btn {
       position: relative;
       flex: 1 1 0;
@@ -3102,11 +3103,17 @@
         $('btnNavRefreshStep2')?.addEventListener('click', async () => {
           if (!state.verifiedTeacher) return;
           const btn = $('btnNavRefreshStep2');
+          if (btn.disabled) return;
           const lbl = $('bnRefreshStep2Lbl');
           btn.disabled = true;
+          btn.classList.add('is-spin');
           if (lbl) lbl.textContent = 'Đang tải...';
           const myErrEl = $('bnMyEntriesErr');
           if (myErrEl) myErrEl.classList.add('bn-hidden');
+          const pill = $('bnSyncPill');
+          const pillTxt = pill ? pill.querySelector('span:last-child') : null;
+          if (pillTxt) pillTxt.textContent = 'Đang làm mới dữ liệu...';
+          if (pill) pill.classList.remove('bn-hidden');
           let okDone = false;
           try {
             const res = await callApi({
@@ -3132,9 +3139,19 @@
             }
           }
           btn.disabled = false;
-          if (lbl) {
-            lbl.textContent = okDone ? 'Đã mới!' : 'Làm mới';
-            if (okDone) setTimeout(() => { lbl.textContent = 'Làm mới'; }, 1600);
+          btn.classList.remove('is-spin');
+          if (okDone) {
+            if (lbl) lbl.textContent = 'Đã cập nhật';
+            if (pillTxt) pillTxt.textContent = '✓ Đã cập nhật dữ liệu mới nhất';
+            setTimeout(() => {
+              if (lbl) lbl.textContent = 'Làm mới';
+              if (pill) pill.classList.add('bn-hidden');
+              if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
+            }, 1400);
+          } else {
+            if (lbl) lbl.textContent = 'Làm mới';
+            if (pill) pill.classList.add('bn-hidden');
+            if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
           }
         });
 
