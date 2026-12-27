@@ -79,9 +79,9 @@
       background: rgba(15, 23, 42, 0.2); border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .dt-ps-btn {
-      min-height: 27px; padding: 2px 6px; border: none; border-radius: 7px;
+      min-height: 28px; padding: 2px 6px; border: none; border-radius: 7px;
       background: transparent; color: rgba(255, 255, 255, 0.92);
-      font-family: inherit; font-size: clamp(11px, 2.85vw, 12px); font-weight: 700;
+      font-family: inherit; font-size: clamp(11px, 2.85vw, 11.8px); font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       text-decoration: none; white-space: nowrap; transition: background 0.14s, color 0.14s;
     }
@@ -117,7 +117,7 @@
     .dt-lbl { font-size: 11.4px; font-weight: 700; color: #334155; line-height: 1.15; }
 
     .dt-picker {
-      width: 100%; min-height: 30px; padding: 3px 9px;
+      width: 100%; min-height: 32px; padding: 4px 10px;
       border: 1.5px solid #cbd5e1; border-radius: 9px;
       background: #ffffff; color: #0f172a; font-family: inherit; font-size: 13px; font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -146,8 +146,8 @@
       padding: 2px 4px; background: #e8f1ff; border-bottom: 1px solid #bfdbfe;
     }
     .dt-wk-btn {
-      min-height: 21px; padding: 1px 6px; border-radius: 6px; border: 1px solid #93c5fd;
-      background: #ffffff; color: #1e40af; font-family: inherit; font-size: 10.6px; font-weight: 700;
+      min-height: 24px; padding: 2px 8px; border-radius: 6px; border: 1px solid #93c5fd;
+      background: #ffffff; color: #1e40af; font-family: inherit; font-size: 11px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
     .dt-wk-btn:disabled { opacity: 0.38; cursor: not-allowed; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
@@ -383,14 +383,14 @@
     .dt-seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .dt-seg6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
     .dt-seg-btn {
-      min-height: 34px; padding: 4px 2px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #ffffff; color: #334155; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      min-height: 28px; padding: 3px 6px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-family: inherit; font-size: 11.8px; font-weight: 700; cursor: pointer;
     }
     .dt-seg-btn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
     .dt-per-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
     .dt-per-btn {
-      min-height: 35px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #ffffff;
-      color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      min-height: 28px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #ffffff;
+      color: #334155; font-family: inherit; font-size: 11.8px; font-weight: 700; cursor: pointer;
     }
     .dt-per-btn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
 
@@ -408,8 +408,8 @@
     .dt-status-line.is-mix { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
 
     .dt-btn {
-      min-height: 46px; padding: 10px 14px; border-radius: 11px; border: 1px solid #cbd5e1;
-      background: #ffffff; color: #1e293b; font-family: inherit; font-size: 15px; font-weight: 700;
+      min-height: 38px; padding: 7px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #1e293b; font-family: inherit; font-size: 13.8px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .dt-btn:disabled { opacity: 0.48; cursor: not-allowed; }
@@ -417,7 +417,7 @@
       width: 100%; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
       border-color: #1e40af; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.22);
     }
-    .dt-btn-sm { min-height: 25px; padding: 2px 8px; font-size: 11.4px; border-radius: 7px; }
+    .dt-btn-sm { min-height: 24px; padding: 2px 8px; font-size: 11px; border-radius: 6px; }
     .dt-btn-soft { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
     .dt-btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
 
@@ -619,7 +619,7 @@
                 <span class="txt ph" id="dtAbsSubjTxt">Môn nghỉ...</span>
                 <span class="arr">▾</span>
               </button>
-              <button type="button" id="btnAddSlot" class="dt-btn dt-btn-primary" style="min-height:38px;padding:6px 12px;font-size:13.5px;">+ Thêm</button>
+              <button type="button" id="btnAddSlot" class="dt-btn dt-btn-primary">+ Thêm</button>
             </div>
           </div>
 
@@ -632,7 +632,7 @@
 
             <div id="dtSelList" class="dt-sel-list"></div>
             <div id="dtStatusLine" class="dt-status-line is-paid dt-hidden"></div>
-            <button type="button" id="btnSend" class="dt-btn dt-btn-primary" style="min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:9px;" disabled>✓ Xác nhận gửi</button>
+            <button type="button" id="btnSend" class="dt-btn dt-btn-primary" disabled>✓ Xác nhận gửi</button>
           </div>
         </div>
       </section>
@@ -1288,7 +1288,7 @@
         const gridWrap = $('dtTkbGridWrap');
         if (noWeekTkb) {
           gridWrap.innerHTML = `<div style="padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;">`
-            + `<button type="button" id="btnOpenManualEmpty" class="dt-btn dt-btn-soft" style="min-height:40px;padding:7px 14px;font-size:13px;">${st.manualOpen ? '− Ẩn khung chọn tiết' : 'Bấm vào để chọn tiết và môn dạy thay'}</button>`
+            + `<button type="button" id="btnOpenManualEmpty" class="dt-btn dt-btn-soft" style="padding:7px 14px;font-size:13.5px;">${st.manualOpen ? '− Ẩn khung chọn tiết' : 'Bấm vào để chọn tiết và môn dạy thay'}</button>`
             + `</div>`;
           gridWrap.querySelector('#btnOpenManualEmpty')?.addEventListener('click', () => {
             st.manualOpen = !st.manualOpen;
