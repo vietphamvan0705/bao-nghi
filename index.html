@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Báo nghỉ GV</title>
@@ -45,7 +45,7 @@
       padding: 0;
       width: 100%;
       max-width: 100%;
-      background: #1e3a8a;
+      background: var(--bg);
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
       overscroll-behavior: none;
@@ -56,7 +56,7 @@
       padding: 0;
       width: 100%;
       max-width: 100%;
-      background: #1e3a8a;
+      background: var(--bg);
       color: var(--ink);
       font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
@@ -1402,17 +1402,17 @@
       display: block;
     }
 
-    /* Thanh tiện ích đáy cố định kiểu App di động — đồng bộ nền xanh đầu trang, khóa kín mép dưới iPhone */
+    /* Thanh tiện ích đáy cố định kiểu App iOS (khít sát mép dưới giống TKB All-in-One) */
     .bn-bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 9500;
-      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 60px 0 0 #1e3a8a, 0 -6px 20px rgba(15, 23, 42, 0.16);
-      padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(12px, calc(env(safe-area-inset-bottom, 0px) - 6px)) max(8px, env(safe-area-inset-left, 0px));
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
     }
     .bn-bottom-bar::after {
       content: "";
@@ -1421,7 +1421,7 @@
       right: 0;
       top: 100%;
       height: 80px;
-      background: #1e3a8a;
+      background: #ffffff;
       pointer-events: none;
     }
     .bn-bottom-inner {
@@ -1430,19 +1430,19 @@
       margin: 0 auto;
       display: flex;
       align-items: stretch;
-      justify-content: space-around;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
     }
     .bn-bnav-btn {
       position: relative;
       flex: 1 1 0;
       min-width: 0;
       min-height: 44px;
-      padding: 4px 6px;
-      border: none;
-      border-radius: 10px;
+      padding: 5px 6px;
+      border: 1px solid transparent;
+      border-radius: 11px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.9);
+      color: #475569;
       font-family: inherit;
       font-size: clamp(10.5px, 2.9vw, 11.5px);
       font-weight: 700;
@@ -1451,17 +1451,57 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       line-height: 1.15;
       white-space: nowrap;
-      transition: background 0.12s, color 0.12s;
+      transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
     }
-    .bn-bnav-btn:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
-    .bn-bnav-btn:active { background: rgba(255, 255, 255, 0.24); }
-    .bn-bnav-btn.is-active { color: #ffffff; background: rgba(255, 255, 255, 0.22); }
-    .bn-bnav-btn.is-share { color: #ffffff; }
+    .bn-bnav-btn:hover { background: #f1f5f9; color: #1e3a8a; }
+    .bn-bnav-btn:active { transform: scale(0.98); }
+    .bn-bnav-btn.is-active {
+      color: #1d4ed8;
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    /* Hai nút Bước 1: dạng nút viên thuốc ngang cân đều 50/50 sắc nét */
+    .bn-bnav-btn.is-pill {
+      flex-direction: row;
+      min-height: 42px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      gap: 7px;
+      font-size: 13.5px;
+    }
+    .bn-bnav-btn.is-share {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+    }
+    .bn-bnav-btn.is-share:hover { background: #ccfbf1; color: #115e59; }
+    .bn-bnav-btn.is-reload {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    .bn-bnav-btn.is-reload:hover { background: #dbeafe; color: #1e40af; }
     .bn-bnav-btn:disabled { opacity: 0.55; cursor: wait; }
-    .bn-bnav-ico { font-size: 16px; line-height: 1; }
+    .bn-bnav-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .bn-bnav-ico svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .bn-bnav-btn.is-pill .bn-bnav-ico svg {
+      width: 17px;
+      height: 17px;
+    }
     .bn-bnav-badge {
       position: absolute;
       top: 3px;
@@ -1638,28 +1678,40 @@
   <nav class="bn-bottom-bar" aria-label="Thanh tiện ích nhanh">
     <div class="bn-bottom-inner">
       <button type="button" id="btnNavBackStep1" class="bn-bnav-btn bn-hidden" title="Quay lại Bước 1 (giữ nguyên GV đã chọn)">
-        <span class="bn-bnav-ico">‹</span>
+        <span class="bn-bnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </span>
         <span>Quay lại</span>
       </button>
       <button type="button" id="btnNavPickDay" class="bn-bnav-btn is-active bn-hidden" title="Chuyển nhanh tới lịch chọn ngày nghỉ">
-        <span class="bn-bnav-ico">📅</span>
+        <span class="bn-bnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
         <span>Chọn ngày</span>
       </button>
       <button type="button" id="btnNavSentList" class="bn-bnav-btn bn-hidden" title="Xem danh sách ngày nghỉ đã đăng ký">
-        <span class="bn-bnav-ico">📋</span>
+        <span class="bn-bnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        </span>
         <span>Đã đăng ký</span>
         <span id="bnNavSentBadge" class="bn-bnav-badge bn-hidden">0</span>
       </button>
       <button type="button" id="btnNavRefreshStep2" class="bn-bnav-btn bn-hidden" title="Làm mới dữ liệu ngày nghỉ tại Bước 2">
-        <span class="bn-bnav-ico">↻</span>
+        <span class="bn-bnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </span>
         <span id="bnRefreshStep2Lbl">Làm mới</span>
       </button>
-      <button type="button" id="btnSharePage" class="bn-bnav-btn is-share" title="Chia sẻ hoặc sao chép đường link Cổng Báo nghỉ GV">
-        <span class="bn-bnav-ico">🔗</span>
+      <button type="button" id="btnSharePage" class="bn-bnav-btn is-pill is-share" title="Chia sẻ hoặc sao chép đường link Cổng Báo nghỉ GV">
+        <span class="bn-bnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </span>
         <span id="bnShareLbl">Chia sẻ link</span>
       </button>
-      <button type="button" id="btnReloadPage" class="bn-bnav-btn" title="Tải lại trang và cập nhật bản mới nhất">
-        <span class="bn-bnav-ico">↻</span>
+      <button type="button" id="btnReloadPage" class="bn-bnav-btn is-pill is-reload" title="Tải lại trang và cập nhật bản mới nhất">
+        <span class="bn-bnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </span>
         <span id="bnReloadLbl">Tải lại</span>
       </button>
     </div>
