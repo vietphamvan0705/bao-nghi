@@ -2,14 +2,14 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Báo nghỉ GV</title>
-  <link rel="manifest" href="manifest.json?v=5" />
+  <link rel="manifest" href="manifest.json?v=6" />
   <link rel="apple-touch-icon" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=5" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://vietphamvan0705.github.io/bao-nghi/icons/apple-touch-icon.png?v=5" />
   <link rel="apple-touch-icon-precomposed" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=5" />
@@ -1402,17 +1402,20 @@
       display: block;
     }
 
-    /* Thanh tiện ích đáy cố định kiểu App iOS (khít sát mép dưới giống TKB All-in-One) */
+    /* Thanh tiện ích đáy cố định — khớp 100% công thức .mobile-bottom-nav của TKB All-in-One */
     .bn-bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
+      height: calc(58px + env(safe-area-inset-bottom, 0px));
+      padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
       z-index: 9500;
       background: #ffffff;
       border-top: 1px solid #cbd5e1;
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
-      padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
     }
     .bn-bottom-bar::after {
       content: "";
