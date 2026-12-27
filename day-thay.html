@@ -337,8 +337,31 @@
       background: #1d4ed8; border-color: #1e3a8a; color: #ffffff;
     }
     .dt-manual {
-      padding: 6px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
-      display: flex; flex-direction: column; gap: 6px;
+      padding: 4px; border-radius: 9px; background: #f8fafc; border: 1px solid #cbd5e1;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .dt-mcls-wrap {
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 4px 5px; border-radius: 7px; background: #ffffff; border: 1px solid #cbd5e1;
+    }
+    .dt-mcls-row {
+      display: flex; align-items: flex-start; gap: 4px;
+    }
+    .dt-mcls-lbl {
+      flex-shrink: 0; width: 28px; padding-top: 3px;
+      font-size: 9.5px; font-weight: 700; color: #1e40af; text-align: left;
+    }
+    .dt-mcls-pills {
+      display: flex; flex-wrap: wrap; gap: 2.5px; flex: 1 1 auto; min-width: 0;
+    }
+    .dt-mcls-btn {
+      min-height: 21px; padding: 1px 5px; border-radius: 4px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b;
+      font-family: inherit; font-size: 9.8px; font-weight: 700; cursor: pointer;
+      line-height: 1.1; white-space: nowrap;
+    }
+    .dt-mcls-btn.active {
+      background: #1d4ed8; border-color: #1e3a8a; color: #ffffff;
     }
     .dt-seg2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .dt-seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -572,17 +595,14 @@
             <!-- Nhập tiết ngoài TKB / tuần không có TKB — chọn dọc kiểu lưới TKB siêu gọn -->
             <div id="dtManualBox" class="dt-manual dt-hidden">
               <div id="dtManualGridWrap" class="dt-mgrid-wrap"></div>
-              <div style="display:flex;flex-direction:column;gap:5px;">
-                <button type="button" id="btnPickCls" class="dt-picker" style="min-height:36px;font-size:13.5px;padding:4px 10px;">
-                  <span class="txt ph" id="dtClsTxt">Chọn Lớp...</span>
-                  <span class="arr">▾</span>
-                </button>
-                <button type="button" id="btnPickAbsSubj" class="dt-picker" style="min-height:36px;font-size:13.5px;padding:4px 10px;">
+              <div id="dtManualClsGrid" class="dt-mcls-wrap"></div>
+              <div style="display:grid;grid-template-columns:1fr auto;gap:4px;">
+                <button type="button" id="btnPickAbsSubj" class="dt-picker" style="min-height:30px;font-size:12.5px;padding:3px 9px;">
                   <span class="txt ph" id="dtAbsSubjTxt">Môn nghỉ...</span>
                   <span class="arr">▾</span>
                 </button>
+                <button type="button" id="btnAddSlot" class="dt-btn dt-btn-soft" style="min-height:30px;padding:3px 12px;font-size:12.5px;white-space:nowrap;">+ Thêm</button>
               </div>
-              <button type="button" id="btnAddSlot" class="dt-btn dt-btn-soft" style="min-height:36px;font-size:13px;">+ Thêm tiết này</button>
             </div>
           </div>
 
@@ -1324,11 +1344,28 @@
             };
           });
         }
+        const clsWrap = $('dtManualClsGrid');
+        if (!wkLocked && st.manualOpen && clsWrap) {
+          const g10 = [], g11 = [], g12 = [], gOther = [];
+          (st.classes || []).forEach((c) => {
+            const u = String(c || '').trim().toUpperCase();
+            if (!u) return;
+            if (/^10/.test(u)) g10.push(u);
+            else if (/^11/.test(u)) g11.push(u);
+            else if (/^12/.test(u)) g12.push(u);
+            else gOther.push(u);
+          });
+          const drawRow = (lbl, arr) => !arr.length ? ''
+            : `<div class="dt-mcls-row"><span class="dt-mcls-lbl">${lbl}</span><div class="dt-mcls-pills">`
+              + arr.map((c) => `<button type="button" class="dt-mcls-btn${st.mCls === c ? ' active' : ''}" data-mcls="${esc(c)}">${esc(c)}</button>`).join('')
+              + `</div></div>`;
+          clsWrap.innerHTML = drawRow('K10', g10) + drawRow('K11', g11) + drawRow('K12', g12) + drawRow('Khác', gOther);
+          clsWrap.querySelectorAll('[data-mcls]').forEach((b) => {
+            b.onclick = () => { st.mCls = b.dataset.mcls; renderForm(); };
+          });
+        }
         const addBtn = $('btnAddSlot');
-        if (addBtn) addBtn.textContent = st.mSlots.size ? `+ Thêm (${st.mSlots.size} tiết)` : '+ Thêm tiết đã chọn';
-        $('dtClsTxt').textContent = st.mCls || 'Chọn Lớp...';
-        $('dtClsTxt').classList.toggle('ph', !st.mCls);
-        $('btnPickCls').classList.toggle('has-val', !!st.mCls);
+        if (addBtn) addBtn.textContent = st.mSlots.size ? `+ Thêm (${st.mSlots.size})` : '+ Thêm';
         const effManualAbsSubj = st.mAbsSubj || priSubj(st.absTea);
         $('dtAbsSubjTxt').textContent = effManualAbsSubj || 'Môn nghỉ...';
         $('dtAbsSubjTxt').classList.toggle('ph', !effManualAbsSubj);
@@ -1584,7 +1621,6 @@
         };
 
         $('btnToggleManual').onclick = () => { st.manualOpen = !st.manualOpen; renderForm(); };
-        $('btnPickCls').onclick = () => openPick('🏫 Chọn Lớp', (st.classes || []).map((c) => ({ value: c, label: `Lớp ${c}` })), st.mCls, true, (v) => { st.mCls = String(v || '').trim().toUpperCase(); renderForm(); });
         $('btnPickAbsSubj').onclick = () => {
           const allSubjs = new Set(realSubjectsOf(st.absTea));
           ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Tin học', 'Công nghệ', 'GDTC', 'GDQPAN', 'HĐTN-HN', 'GDĐP'].forEach((s) => allSubjs.add(s));
