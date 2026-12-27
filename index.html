@@ -1593,14 +1593,14 @@
     </section>
 
     <button type="button" id="btnJumpSent" class="bn-sent-jump-bar bn-hidden">
-      <span id="bnJumpSentText">📋 Đã gửi 0 ngày nghỉ</span>
+      <span id="bnJumpSentText">📋 Đã đăng ký nghỉ 0 ngày</span>
       <span class="bn-sent-jump-pill">Xem ›</span>
     </button>
 
-    <!-- Lịch nghỉ sắp tới đã gửi -->
+    <!-- Lịch nghỉ sắp tới đã đăng ký -->
     <section id="bnMyEntriesCard" class="bn-card is-sent-card bn-hidden">
       <div class="bn-card-head">
-        <h2>📋 Lịch đã gửi (<span id="bnMyEntriesCount">0</span>)</h2>
+        <h2>📋 Lịch đã đăng ký (<span id="bnMyEntriesCount">0</span>)</h2>
       </div>
       <div class="bn-card-body">
         <div id="bnMyEntriesErr" class="bn-banner is-danger bn-hidden"></div>
@@ -1628,9 +1628,9 @@
         <span class="bn-bnav-ico">📅</span>
         <span>Chọn ngày</span>
       </button>
-      <button type="button" id="btnNavSentList" class="bn-bnav-btn bn-hidden" title="Xem danh sách ngày nghỉ đã gửi">
+      <button type="button" id="btnNavSentList" class="bn-bnav-btn bn-hidden" title="Xem danh sách ngày nghỉ đã đăng ký">
         <span class="bn-bnav-ico">📋</span>
-        <span>Đã gửi</span>
+        <span>Đã đăng ký</span>
         <span id="bnNavSentBadge" class="bn-bnav-badge bn-hidden">0</span>
       </button>
       <button type="button" id="btnNavRefreshStep2" class="bn-bnav-btn bn-hidden" title="Làm mới dữ liệu ngày nghỉ tại Bước 2">
@@ -2311,7 +2311,7 @@
         const jumpBtn = $('btnJumpSent');
         if (jumpBtn) {
           jumpBtn.classList.toggle('bn-hidden', list.length === 0 || state.step2Tab !== 'pick');
-          $('bnJumpSentText').textContent = `📋 Đã gửi ${list.length} ngày nghỉ sắp tới`;
+          $('bnJumpSentText').textContent = `📋 Đã đăng ký nghỉ ${list.length} ngày`;
         }
         const myErrEl = $('bnMyEntriesErr');
         if (myErrEl) myErrEl.classList.add('bn-hidden');
@@ -2319,7 +2319,7 @@
         if (!list.length) {
           box.innerHTML = `
             <div style="text-align:center;padding:18px 10px;color:#475569;display:flex;flex-direction:column;align-items:center;gap:10px;">
-              <div style="font-size:13.5px;font-weight:700;color:#0f766e;">Chưa có ngày nghỉ sắp tới nào đã gửi</div>
+              <div style="font-size:13.5px;font-weight:700;color:#0f766e;">Chưa có lịch đăng ký nghỉ sắp tới</div>
               ${state.accepting ? '<button type="button" class="bn-btn bn-btn-primary bn-btn-sm" id="btnEmptyGoPick">📅 Chuyển sang Chọn ngày</button>' : ''}
             </div>
           `;
@@ -3134,6 +3134,45 @@
         });
         $('btnNavPickDay')?.addEventListener('click', () => setStep2Tab('pick'));
         $('btnNavSentList')?.addEventListener('click', () => setStep2Tab('sent'));
+
+        // Cử chỉ vuốt từ trái sang phải (chuẩn iOS Back) để đóng popup hoặc lùi về mục trước
+        (function wireSwipeBack() {
+          let sx = 0, sy = 0, st = 0, active = false;
+          function isHorizScrollable(el) {
+            let cur = el;
+            while (cur && cur !== document.body && cur !== document.documentElement) {
+              if (cur.tagName === 'INPUT' || cur.tagName === 'TEXTAREA' || cur.tagName === 'SELECT') return true;
+              const cs = window.getComputedStyle(cur);
+              if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 4) return true;
+              cur = cur.parentElement;
+            }
+            return false;
+          }
+          document.addEventListener('touchstart', (e) => {
+            if (!e.touches || e.touches.length !== 1) { active = false; return; }
+            const t = e.touches[0];
+            if (t.clientX < 16 || isHorizScrollable(e.target)) { active = false; return; }
+            sx = t.clientX; sy = t.clientY; st = Date.now(); active = true;
+          }, { passive: true });
+          document.addEventListener('touchend', (e) => {
+            if (!active || !e.changedTouches || !e.changedTouches.length) return;
+            active = false;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - sx;
+            const dy = Math.abs(t.clientY - sy);
+            const dt = Date.now() - st;
+            if (dx < 75 || dy > 55 || dx < dy * 1.6 || dt > 650) return;
+
+            if ($('bnConfirmBg')?.classList.contains('open')) { $('btnConfirmNo')?.click(); return; }
+            if ($('bnSentDoneBg')?.classList.contains('open')) { closeSentDoneModal(); return; }
+            if ($('bnDayModalBg')?.classList.contains('open')) { closeDayModal(); return; }
+            if ($('bnTeaModalBg')?.classList.contains('open')) { closeTeaModal(); return; }
+            if ($('bnDeptModalBg')?.classList.contains('open')) { closeDeptModal(); return; }
+            if ($('bnInstallBg')?.classList.contains('open')) { closeInstallModal(); return; }
+            const backBtn = $('btnNavBackStep1');
+            if (backBtn && !backBtn.classList.contains('bn-hidden')) backBtn.click();
+          }, { passive: true });
+        })();
 
         const shareBtn = $('btnSharePage');
         if (shareBtn) {
