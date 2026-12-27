@@ -146,9 +146,14 @@
       padding: 2px 4px; background: #e8f1ff; border-bottom: 1px solid #bfdbfe;
     }
     .dt-wk-btn {
-      min-height: 24px; padding: 2px 8px; border-radius: 6px; border: 1px solid #93c5fd;
-      background: #ffffff; color: #1e40af; font-family: inherit; font-size: 11px; font-weight: 700;
+      min-height: 30px; padding: 3px 11px; border-radius: 7px; border: 1px solid #93c5fd;
+      background: #ffffff; color: #1e40af; font-family: inherit; font-size: 12px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
+      transition: background 0.12s, color 0.12s, transform 0.08s, box-shadow 0.12s;
+    }
+    .dt-wk-btn:active:not(:disabled) {
+      background: #1d4ed8; border-color: #1e3a8a; color: #ffffff;
+      transform: scale(0.95); box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.25);
     }
     .dt-wk-btn:disabled { opacity: 0.38; cursor: not-allowed; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
     .dt-wk-title {
@@ -1403,13 +1408,12 @@
           const tagTxt = isMissing
             ? 'Chưa chọn môn'
             : (isSwap ? 'Thay môn' : 'Cùng môn');
-          const baseOpts = needPickSubj ? subRealSubjs.slice() : (subRealSubjs.length ? [subRealSubjs[0]] : []);
-          if (it.subSubject && !baseOpts.some((s) => normSubj(s) === normSubj(it.subSubject))) {
-            baseOpts.push(it.subSubject);
-          }
+          const pickedOther = !!(it.subSubject && !subRealSubjs.some((s) => normSubj(s) === normSubj(it.subSubject)));
+          const baseOpts = pickedOther ? [it.subSubject] : subRealSubjs.slice();
+          const otherLbl = pickedOther ? 'Đổi môn ▾' : 'Môn khác ▾';
           const subjRowHtml = `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn:</span>`
             + baseOpts.map((s) => `<button type="button" class="dt-ms-pill${it.subSubject && normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')
-            + `<button type="button" class="dt-ms-pill" data-other-k="${esc(it.key)}">Môn khác ▾</button>`
+            + `<button type="button" class="dt-ms-pill" data-other-k="${esc(it.key)}">${otherLbl}</button>`
             + `</div>`;
           return `<div class="dt-sel-item${isMissing ? ' is-need-subj' : ''}" data-item-k="${esc(it.key)}">`
             + `<div class="dt-sel-top"><span class="dt-sel-top-l"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • ${esc(it.className)}</span><span class="dt-sel-tag ${tagCls}">${esc(tagTxt)}</span></span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
