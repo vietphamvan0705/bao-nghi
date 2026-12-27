@@ -594,7 +594,7 @@
               <div id="dtTkbGridWrap"></div>
               <div id="dtTkbFoot" class="dt-tkb-foot">
                 <span>Chạm trực tiếp vào ô tiết để chọn</span>
-                <button type="button" id="btnToggleManual" class="dt-text-link">+ Ngoài TKB</button>
+                <button type="button" id="btnToggleManual" class="dt-text-link">+ Chọn tiết ngoài TKB</button>
               </div>
             </div>
 
@@ -1316,7 +1316,7 @@
         // Manual fallback box (lưới chọn tiết siêu gọn kiểu TKB)
         $('btnToggleManual').classList.toggle('dt-hidden', wkLocked);
         $('dtManualBox').classList.toggle('dt-hidden', wkLocked || !st.manualOpen);
-        $('btnToggleManual').textContent = st.manualOpen ? '− Ẩn' : '+ Ngoài TKB';
+        $('btnToggleManual').textContent = st.manualOpen ? '− Ẩn' : '+ Chọn tiết ngoài TKB';
         if (!wkLocked && st.manualOpen) {
           const mgWrap = $('dtManualGridWrap');
           let mh = '<table class="dt-tkb-tbl"><thead><tr><th class="col-p">T</th>';
