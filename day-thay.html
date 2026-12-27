@@ -180,8 +180,8 @@
       color: #ffffff; padding: 2px 1px;
       border-color: rgba(255, 255, 255, 0.25);
       border-bottom: 1.5px solid #1e3a8a;
-      font-size: clamp(9.5px, 2.4vw, 10.8px); font-weight: 700; line-height: 1.05;
-      letter-spacing: 0.1px;
+      font-size: clamp(8.4px, 2.25vw, 10.4px); font-weight: 700; line-height: 1.05;
+      letter-spacing: 0px; white-space: nowrap;
     }
     .dt-tkb-tbl thead th.is-today {
       background: linear-gradient(180deg, #0f766e 0%, #14b8a6 100%);
@@ -724,7 +724,7 @@
       const SHARED_BN_CACHE_KEY = 'sg_baonghi_meta_cache_v1';
       const DEFAULT_SCRIPT_ID = 'AKfycbwP-_c3WjxQd6MQeqrg9PTYiMThgUXK20PXGMSDuY7crreNvj2euQUCtMdEUStU9mJw';
       const DEFAULT_FORM_KEY = 'bn6dac3d0db55844c5';
-      const DAY_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+      const DAY_SHORT = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 
       const st = {
         apiUrl: '', formKey: '', todayIso: '', accepting: true, lockedWeeks: {},
@@ -1129,7 +1129,7 @@
         const slotsMap = (resolvedTkb && resolvedTkb.slots) || getWeekSlotsMap(wkMon);
         const raw = slotsMap[tea] || [];
         if (!raw.length) {
-          return `<div class="dt-wk-empty">${esc(dispT(tea))} chưa có tiết trên TKB tuần này — bấm <strong>+ Ngoài TKB</strong> bên dưới để chọn thủ công.</div>`;
+          return `<div class="dt-wk-empty">${esc(dispT(tea))} chưa có tiết trên TKB tuần này — bấm <strong>+ Chọn tiết ngoài TKB</strong> bên dưới để chọn thủ công.</div>`;
         }
 
         // Map (sess 'S'|'C', period 1..5, dow 2..7) -> array of slots
@@ -1156,7 +1156,7 @@
           const isToday = dIso === st.todayIso;
           const lvDay = findLeaveForDay(tea, dIso);
           const lvPill = lvDay ? '<span class="dt-th-lv is-work">Báo nghỉ</span>' : '';
-          html += `<th class="${isToday ? 'is-today' : ''}">T${dow}<span class="dt-th-date">${fmtDm(dIso)}</span>${lvPill}</th>`;
+          html += `<th class="${isToday ? 'is-today' : ''}">Thứ ${dow}<span class="dt-th-date">${fmtDm(dIso)}</span>${lvPill}</th>`;
         }
         html += '</tr></thead><tbody>';
 
@@ -1317,7 +1317,7 @@
           let mh = '<table class="dt-tkb-tbl"><thead><tr><th class="col-p">T</th>';
           for (let dow = 2; dow <= 7; dow++) {
             const dIso = addDays(st.weekMon, dow - 2);
-            mh += `<th class="${dIso === st.todayIso ? 'is-today' : ''}">T${dow}<span class="dt-th-date">${fmtDm(dIso)}</span></th>`;
+            mh += `<th class="${dIso === st.todayIso ? 'is-today' : ''}">Thứ ${dow}<span class="dt-th-date">${fmtDm(dIso)}</span></th>`;
           }
           mh += '</tr></thead><tbody>';
           const drawManSess = (sc, lbl, cls, maxP) => {
@@ -1327,7 +1327,7 @@
               for (let dow = 2; dow <= 7; dow++) {
                 const mk = `${dow}|${sc}|${p}`;
                 const sel = st.mSlots.has(mk);
-                mh += `<td><button type="button" class="dt-mgrid-btn${sel ? ' sel' : ''}" data-mk="${mk}" aria-label="T${dow} ${sc === 'C' ? 'Chiều' : 'Sáng'} tiết ${p}">${sel ? '✓' : ''}</button></td>`;
+                mh += `<td><button type="button" class="dt-mgrid-btn${sel ? ' sel' : ''}" data-mk="${mk}" aria-label="Thứ ${dow} ${sc === 'C' ? 'Chiều' : 'Sáng'} tiết ${p}">${sel ? '✓' : ''}</button></td>`;
               }
               mh += '</tr>';
             }
