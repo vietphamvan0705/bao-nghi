@@ -2462,7 +2462,7 @@
         $('bnStepAuth').classList.add('bn-hidden');
         $('bnStepAuthActionCard')?.classList.add('bn-hidden');
         $('bnIdentityCard').classList.remove('bn-hidden');
-        $('bnIdName').textContent = `${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
+        $('bnIdName').textContent = `Xin chào ${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
         $('bnIdDept').textContent = t.dept ? (/^tổ\s/i.test(t.dept) ? t.dept : `Tổ ${t.dept}`) : 'Giáo viên nhà trường';
         $('btnSharePage')?.classList.add('bn-hidden');
         $('btnReloadPage')?.classList.add('bn-hidden');
