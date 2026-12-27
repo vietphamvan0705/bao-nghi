@@ -73,10 +73,8 @@
       margin: 2px 0 0; font-size: clamp(15.5px, 4.4vw, 19.5px);
       font-weight: 700; line-height: 1.35; letter-spacing: 0.15px;
     }
-    .dt-sub {
-      margin: 4px 0 0; font-size: clamp(11px, 3vw, 12.5px); opacity: 0.92;
-    }
-    /* Thanh chuyển cổng 1 chạm Báo nghỉ <-> Dạy thay */
+    .dt-sub { margin: 4px 0 0; font-size: clamp(11px, 3vw, 12.5px); opacity: 0.92; }
+
     .dt-portal-switch {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px; margin: 10px auto 0; max-width: 440px;
@@ -95,10 +93,11 @@
       background: #ffffff; color: #1e40af;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
     }
+
     .dt-main {
       width: 100%; max-width: 720px; margin: 0 auto; flex: 1 0 auto;
       padding: 12px max(12px, env(safe-area-inset-right, 0px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex; flex-direction: column; gap: 11px;
     }
     .dt-hidden { display: none !important; }
     .dt-card {
@@ -111,15 +110,11 @@
       color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .dt-card-head.is-teal { background: linear-gradient(135deg, #0f766e, #0d9488); }
-    .dt-card-head.is-violet { background: linear-gradient(135deg, #5b21b6, #6d28d9); }
-    .dt-card-head.is-soft {
-      background: #eff6ff; color: #1e3a8a; border-bottom: 1px solid #bfdbfe;
-    }
     .dt-card-head h2 { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
     .dt-card-body { padding: 12px 13px; display: flex; flex-direction: column; gap: 11px; }
 
     .dt-banner {
-      padding: 10px 12px; border-radius: 11px; font-size: 13px; line-height: 1.45;
+      padding: 9px 12px; border-radius: 11px; font-size: 13px; line-height: 1.45;
       border: 1px solid #cbd5e1; background: #ffffff; color: var(--ink);
     }
     .dt-banner.is-info { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
@@ -128,12 +123,21 @@
     .dt-banner.is-violet { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
 
     .dt-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .dt-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .dt-label { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .dt-mini-link {
+      border: 1px solid #bfdbfe; background: #eff6ff; color: #1e40af;
+      border-radius: 999px; padding: 2px 9px; font-family: inherit;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .dt-mini-link.is-rose { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+    .dt-mini-link.is-active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+
     .dt-picker-trigger {
-      width: 100%; min-height: 44px; padding: 9px 12px;
+      width: 100%; min-height: 43px; padding: 8px 11px;
       border: 1.5px solid #cbd5e1; border-radius: 11px;
-      background: #ffffff; color: #0f172a; font-family: inherit; font-size: 15px; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #ffffff; color: #0f172a; font-family: inherit; font-size: 14.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       cursor: pointer; text-align: left; transition: border-color 0.14s, background 0.14s;
     }
     .dt-picker-trigger.has-value { border-color: #93c5fd; background: #f8fbff; color: #1e3a8a; }
@@ -142,13 +146,13 @@
     .dt-trig-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dt-trig-txt.is-placeholder { color: #64748b; font-weight: 500; }
     .dt-trig-arr {
-      flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px;
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
       background: #eff6ff; color: #1e40af;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px;
     }
 
     .dt-input {
-      width: 100%; min-height: 44px; padding: 9px 12px;
+      width: 100%; min-height: 43px; padding: 8px 12px;
       border: 1.5px solid #cbd5e1; border-radius: 11px;
       background: #ffffff; color: #0f172a; font-family: inherit;
       font-size: 16px; font-weight: 500; outline: none;
@@ -177,13 +181,8 @@
       background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
       border-color: #1e40af; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.22);
     }
-    .dt-btn-teal {
-      background: linear-gradient(135deg, #0f766e, #0d9488); color: #ffffff;
-      border-color: #0f766e;
-    }
     .dt-btn-soft { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
     .dt-btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-
     .dt-continue-card { padding: 10px 12px; }
     .dt-continue-btn { width: 100%; min-height: 46px; font-size: 15px; }
 
@@ -194,7 +193,7 @@
     }
     .dt-identity-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .dt-identity-avatar {
-      width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 999px; flex-shrink: 0;
       background: #1e40af; color: #ffffff;
       display: inline-flex; align-items: center; justify-content: center;
     }
@@ -202,56 +201,30 @@
     .dt-identity-name { font-size: 14.5px; font-weight: 700; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dt-identity-dept { font-size: 12px; color: #475569; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Mode selector (3 loại) */
-    .dt-mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-    .dt-mode-btn {
-      padding: 9px 6px; border-radius: 11px; border: 1.5px solid #cbd5e1;
-      background: #f8fafc; color: #334155; font-family: inherit;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; text-align: center; transition: all 0.14s;
-    }
-    .dt-mode-btn .ico { font-size: 18px; line-height: 1.1; }
-    .dt-mode-btn .lbl { font-size: 12px; font-weight: 700; line-height: 1.25; }
-    .dt-mode-btn .sub { font-size: 10.5px; color: #64748b; line-height: 1.2; }
-    .dt-mode-btn.active.is-paid { background: #f0fdfa; border-color: #0f766e; color: #0f766e; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.14); }
-    .dt-mode-btn.active.is-swap { background: #f5f3ff; border-color: #6d28d9; color: #5b21b6; box-shadow: 0 2px 8px rgba(109, 40, 217, 0.14); }
-    .dt-mode-btn.active.is-abs { background: #fff1f2; border-color: #be123c; color: #9f1239; box-shadow: 0 2px 8px rgba(190, 18, 60, 0.12); }
-
-    /* Role pills */
+    /* Date bar */
+    .dt-date-bar { display: flex; flex-direction: column; gap: 6px; }
     .dt-seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .dt-seg-btn {
-      min-height: 36px; padding: 6px 6px; border-radius: 9px;
+      min-height: 36px; padding: 6px; border-radius: 9px;
       border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
-      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
       text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .dt-seg-btn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
-
-    /* 2-way toggle */
-    .dt-switch-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 11px; border-radius: 11px; background: #f5f3ff; border: 1px solid #ddd6fe;
-    }
-    .dt-switch-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700; color: #5b21b6; width: 100%; }
-    .dt-switch-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #6d28d9; flex-shrink: 0; }
-
-    /* Date bar */
-    .dt-date-bar { display: flex; flex-direction: column; gap: 7px; }
-    .dt-date-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .dt-date-picker-row { display: grid; grid-template-columns: 40px 1fr 40px; gap: 6px; align-items: center; }
     .dt-date-nav-btn {
-      height: 44px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+      height: 43px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc;
       color: #1e293b; font-size: 18px; font-weight: 700; cursor: pointer;
     }
     .dt-date-meta {
       font-size: 12.5px; font-weight: 700; color: #1e40af; background: #eff6ff;
-      border: 1px solid #bfdbfe; border-radius: 9px; padding: 6px 10px; text-align: center;
+      border: 1px solid #bfdbfe; border-radius: 9px; padding: 5px 10px; text-align: center;
     }
     .dt-date-meta.is-err { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
 
-    /* Teacher + Subject row */
-    .dt-two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; align-items: end; }
-    @media (max-width: 390px) { .dt-two-col { grid-template-columns: 1fr; } }
+    /* Teacher + Subject inline row */
+    .dt-two-col { display: grid; grid-template-columns: 1.45fr 1fr; gap: 7px; align-items: end; }
+    @media (max-width: 350px) { .dt-two-col { grid-template-columns: 1fr; } }
 
     /* TKB Slot suggestions */
     .dt-tkb-box {
@@ -265,8 +238,7 @@
     .dt-slot-chip {
       padding: 8px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff;
       color: #0f172a; font-family: inherit; cursor: pointer; text-align: left;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      transition: all 0.12s;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: all 0.12s;
     }
     .dt-slot-chip.selected {
       background: #e0edff; border-color: #2563eb; color: #1e3a8a;
@@ -281,50 +253,55 @@
     }
     .dt-slot-chip.selected .s-chk { background: #1e40af; border-color: #1e40af; color: #ffffff; }
 
-    /* Manual period selector */
+    /* Manual box (collapsible) */
+    .dt-manual-toggle {
+      width: 100%; padding: 8px 11px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    }
     .dt-manual-box {
       padding: 10px 11px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1;
-      display: flex; flex-direction: column; gap: 9px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .dt-sess-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .dt-per-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .dt-per-btn {
       min-height: 38px; border-radius: 9px; border: 1.5px solid #cbd5e1;
-      background: #ffffff; color: #334155; font-family: inherit; font-size: 13px; font-weight: 700;
-      cursor: pointer;
+      background: #ffffff; color: #334155; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .dt-per-btn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
 
-    /* Reason quick chips */
-    .dt-chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .dt-qchip {
-      padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc;
-      color: #334155; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    /* Auto classification badge */
+    .dt-auto-cat {
+      padding: 9px 11px; border-radius: 11px; border: 1px solid #cbd5e1;
+      display: flex; flex-direction: column; gap: 3px; font-size: 12.8px;
     }
-    .dt-qchip.active { background: #eff6ff; border-color: #93c5fd; color: #1e40af; font-weight: 700; }
+    .dt-auto-cat.is-paid { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
+    .dt-auto-cat.is-swap { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+    .dt-auto-cat.is-abs { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+    .dt-auto-cat strong { font-size: 13.2px; }
+    .dt-auto-cat span { font-size: 12px; opacity: 0.92; }
 
     /* Staged preview list */
-    .dt-preview-list { display: flex; flex-direction: column; gap: 7px; }
+    .dt-preview-list { display: flex; flex-direction: column; gap: 6px; }
     .dt-preview-item {
-      padding: 9px 10px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .dt-preview-item.is-paid { background: #f0fdfa; border-color: #99f6e4; }
     .dt-preview-item.is-swap { background: #f5f3ff; border-color: #ddd6fe; }
     .dt-preview-item.is-abs { background: #fff1f2; border-color: #fecdd3; }
-    .dt-pi-txt { min-width: 0; font-size: 12.8px; line-height: 1.4; }
+    .dt-pi-txt { min-width: 0; font-size: 12.6px; line-height: 1.38; }
     .dt-pi-title { font-weight: 700; color: #0f172a; }
-    .dt-pi-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .dt-pi-sub { font-size: 11.8px; color: #475569; margin-top: 1px; }
     .dt-pi-rm {
-      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
       border: 1px solid #fecdd3; background: #ffffff; color: #be123c; font-weight: 700; cursor: pointer;
     }
 
     /* History list cards */
     .dt-entry-list { display: flex; flex-direction: column; gap: 9px; }
-    .dt-entry-card {
-      border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; overflow: hidden;
-    }
+    .dt-entry-card { border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; overflow: hidden; }
     .dt-entry-head {
       padding: 7px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
       font-size: 12.5px; font-weight: 700;
@@ -332,7 +309,7 @@
     .dt-entry-head.is-paid { background: #e6f7f5; color: #0f766e; border-bottom: 1px solid #99f6e4; }
     .dt-entry-head.is-swap { background: #f3efff; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
     .dt-entry-head.is-abs { background: #fff1f2; color: #9f1239; border-bottom: 1px solid #fecdd3; }
-    .dt-entry-body { padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+    .dt-entry-body { padding: 9px 11px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
     .dt-entry-meta { font-size: 12px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .dt-tag {
       display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
@@ -343,7 +320,6 @@
     .dt-tag.is-abs { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
     .dt-tag.is-ok { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
 
-    /* Footer */
     .dt-foot {
       margin-top: auto; padding: 8px 6px 2px; text-align: center;
       font-size: 12px; color: #64748b;
@@ -375,9 +351,7 @@
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; line-height: 1.15; white-space: nowrap; transition: background 0.14s, color 0.14s, border-color 0.14s;
     }
-    .dt-bnav-btn.is-active {
-      color: #1e40af; background: #e0edff; border-color: #93c5fd;
-    }
+    .dt-bnav-btn.is-active { color: #1e40af; background: #e0edff; border-color: #93c5fd; }
     .dt-bnav-btn.is-pill {
       flex-direction: row; height: 44px; padding: 0 10px; border: none; border-radius: 10px;
       background: transparent; color: #1e40af; gap: 7px; font-size: 13.5px;
@@ -437,7 +411,7 @@
       <div class="dt-header-inner">
         <div class="dt-org" id="dtOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
         <h1 class="dt-title">KÊ KHAI DẠY THAY &amp; ĐỔI GIỜ</h1>
-        <p class="dt-sub" id="dtSubLabel">Nhập tiết dạy thay công tác, đổi giờ, nghỉ dạy</p>
+        <p class="dt-sub" id="dtSubLabel">Dạy thay công tác • Thay môn (đổi giờ) • Nghỉ dạy</p>
         <div class="dt-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
           <a id="linkSwitchBaoNghi" href="./" class="dt-ps-btn">📝 Báo nghỉ</a>
           <span class="dt-ps-btn active" aria-current="page">🔄 Dạy thay / Đổi giờ</span>
@@ -460,7 +434,7 @@
       </div>
 
       <div id="dtNoticeBox" class="dt-banner is-info dt-hidden"></div>
-      <div id="dtClosedBox" class="dt-banner is-danger dt-hidden">🔒 Nhà trường đang tạm khóa tiếp nhận kê khai Dạy thay / Đổi giờ. Thầy/Cô vẫn có thể xem lại lịch sử đã kê khai.</div>
+      <div id="dtClosedBox" class="dt-banner is-danger dt-hidden">🔒 Nhà trường đang tạm khóa tiếp nhận kê khai. Thầy/Cô vẫn xem được danh sách đã gửi.</div>
 
       <!-- BƯỚC 1: XÁC THỰC GV -->
       <section id="dtStepAuth" class="dt-card dt-hidden">
@@ -476,14 +450,14 @@
             </button>
           </div>
           <div class="dt-field">
-            <span class="dt-label">Họ và tên Giáo viên (người kê khai)</span>
+            <span class="dt-label">Họ và tên Giáo viên</span>
             <button type="button" id="btnPickSelf" class="dt-picker-trigger">
               <span class="dt-trig-txt is-placeholder" id="dtPickSelfTxt">Chạm để chọn Giáo viên...</span>
               <span class="dt-trig-arr">▾</span>
             </button>
           </div>
           <div id="dtPinWrap" class="dt-pin-box dt-hidden">
-            <div class="dt-label">🔐 Nhập 4 số cuối SĐT của Thầy/Cô để xác nhận:</div>
+            <div class="dt-label">🔐 Nhập 4 số cuối SĐT của Thầy/Cô:</div>
             <input id="inpPin4" type="tel" inputmode="numeric" maxlength="4" class="dt-input dt-pin-input" placeholder="• • • •" autocomplete="off" />
           </div>
           <div id="dtNoPinWrap" class="dt-banner is-ok dt-hidden">✅ Chưa có SĐT trong danh bạ — bấm <strong>Tiếp tục ›</strong> để mở biểu mẫu.</div>
@@ -500,7 +474,7 @@
         <div class="dt-identity-bar">
           <div class="dt-identity-left">
             <div class="dt-identity-avatar" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div class="dt-identity-info">
               <div class="dt-identity-name" id="dtIdName">—</div>
@@ -514,97 +488,17 @@
       <div id="dtSubmitResult" class="dt-banner is-ok dt-hidden"></div>
       <div id="dtSubmitErr" class="dt-banner is-danger dt-hidden"></div>
 
-      <!-- BƯỚC 2A: FORM NHẬP TIẾT -->
+      <!-- BƯỚC 2A: FORM NHẬP SIÊU GỌN 3 CHẠM -->
       <section id="dtStepForm" class="dt-card dt-hidden">
-        <div class="dt-card-head" id="dtFormCardHead">
-          <h2>✍️ Bước 2: Nhập tiết Dạy thay / Đổi giờ</h2>
+        <div class="dt-card-head">
+          <h2>✍️ Nhập tiết Dạy thay / Thay môn</h2>
         </div>
         <div class="dt-card-body">
-          <!-- 1. Loại biến động -->
+          <!-- 1. Chọn Ngày -->
           <div class="dt-field">
-            <span class="dt-label">1. Loại kê khai</span>
-            <div class="dt-mode-grid">
-              <button type="button" class="dt-mode-btn is-paid active" data-cat="paid_sub">
-                <span class="ico">👨‍🏫</span>
-                <span class="lbl">Dạy thay</span>
-                <span class="sub">Công tác / tính giờ</span>
-              </button>
-              <button type="button" class="dt-mode-btn is-swap" data-cat="swap_subject">
-                <span class="ico">🔁</span>
-                <span class="lbl">Đổi giờ</span>
-                <span class="sub">Thay môn / đổi tiết</span>
-              </button>
-              <button type="button" class="dt-mode-btn is-abs" data-cat="absent_only">
-                <span class="ico">🚫</span>
-                <span class="lbl">Nghỉ dạy</span>
-                <span class="sub">Không người thay</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="dtTwoWayWrap" class="dt-switch-row dt-hidden">
-            <label for="chkTwoWaySwap">
-              <input type="checkbox" id="chkTwoWaySwap" />
-              <span>⇄ Nhập 1 cặp Đổi giờ 2 chiều (tự sinh 2 dòng qua lại)</span>
-            </label>
-          </div>
-
-          <!-- 2. Vai trò -->
-          <div class="dt-field" id="dtRoleWrap">
-            <span class="dt-label">2. Vai trò của Thầy/Cô</span>
-            <div class="dt-seg3">
-              <button type="button" class="dt-seg-btn active" data-role="sub">Tôi dạy thay</button>
-              <button type="button" class="dt-seg-btn" data-role="absent">Tôi nghỉ dạy</button>
-              <button type="button" class="dt-seg-btn" data-role="other">Nhập giúp</button>
-            </div>
-          </div>
-
-          <!-- 3. GV nghỉ dạy & Môn nghỉ -->
-          <div class="dt-two-col">
-            <div class="dt-field">
-              <span class="dt-label">Giáo viên nghỉ dạy</span>
-              <button type="button" id="btnPickAbsentTea" class="dt-picker-trigger">
-                <span class="dt-trig-txt is-placeholder" id="dtAbsentTeaTxt">Chọn GV nghỉ dạy...</span>
-                <span class="dt-trig-arr">▾</span>
-              </button>
-            </div>
-            <div class="dt-field">
-              <span class="dt-label">Môn nghỉ dạy</span>
-              <button type="button" id="btnPickAbsentSubj" class="dt-picker-trigger">
-                <span class="dt-trig-txt is-placeholder" id="dtAbsentSubjTxt">Chọn môn...</span>
-                <span class="dt-trig-arr">▾</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 4. GV dạy thay & Môn dạy thay -->
-          <div class="dt-two-col" id="dtSubTeacherRow">
-            <div class="dt-field">
-              <span class="dt-label">Giáo viên dạy thay</span>
-              <button type="button" id="btnPickSubTea" class="dt-picker-trigger">
-                <span class="dt-trig-txt is-placeholder" id="dtSubTeaTxt">Chọn GV dạy thay...</span>
-                <span class="dt-trig-arr">▾</span>
-              </button>
-            </div>
-            <div class="dt-field">
-              <span class="dt-label">Môn dạy thay</span>
-              <button type="button" id="btnPickSubSubj" class="dt-picker-trigger">
-                <span class="dt-trig-txt is-placeholder" id="dtSubSubjTxt">Chọn môn...</span>
-                <span class="dt-trig-arr">▾</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="dtSubjMismatchHint" class="dt-banner is-violet dt-hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span>💡 Môn nghỉ và môn dạy thay khác nhau — thường là <strong>Đổi giờ / Thay môn</strong>.</span>
-            <button type="button" id="btnSwitchToSwap" class="dt-btn dt-btn-sm dt-btn-soft">Chuyển sang Đổi giờ</button>
-          </div>
-
-          <!-- 5. Chọn ngày -->
-          <div class="dt-field">
-            <span class="dt-label">3. Ngày dạy thay / nghỉ dạy</span>
+            <span class="dt-label">1. Ngày dạy thay</span>
             <div class="dt-date-bar">
-              <div class="dt-date-quick">
+              <div class="dt-seg3">
                 <button type="button" class="dt-seg-btn" id="btnDateYesterday">Hôm qua</button>
                 <button type="button" class="dt-seg-btn active" id="btnDateToday">Hôm nay</button>
                 <button type="button" class="dt-seg-btn" id="btnDateTomorrow">Ngày mai</button>
@@ -618,22 +512,62 @@
             </div>
           </div>
 
-          <!-- 6. Chọn tiết: Gợi ý TKB + Chọn thủ công -->
+          <!-- 2. Chọn GV nghỉ & GV dạy thay -->
           <div class="dt-field">
-            <span class="dt-label">4. Chọn tiết &amp; lớp</span>
+            <div class="dt-label-row">
+              <span class="dt-label">2. Giáo viên nghỉ dạy</span>
+              <button type="button" id="btnSwapPair" class="dt-mini-link" title="Đổi vai trò giữa GV nghỉ và GV dạy thay">⇄ Đổi vị trí</button>
+            </div>
+            <div class="dt-two-col">
+              <button type="button" id="btnPickAbsentTea" class="dt-picker-trigger">
+                <span class="dt-trig-txt is-placeholder" id="dtAbsentTeaTxt">Chọn GV nghỉ dạy...</span>
+                <span class="dt-trig-arr">▾</span>
+              </button>
+              <button type="button" id="btnPickAbsentSubj" class="dt-picker-trigger">
+                <span class="dt-trig-txt is-placeholder" id="dtAbsentSubjTxt">Môn nghỉ...</span>
+                <span class="dt-trig-arr">▾</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dt-field">
+            <div class="dt-label-row">
+              <span class="dt-label">Giáo viên dạy thay</span>
+              <button type="button" id="btnToggleNoSub" class="dt-mini-link is-rose">Không người thay</button>
+            </div>
+            <div class="dt-two-col" id="dtSubRow">
+              <button type="button" id="btnPickSubTea" class="dt-picker-trigger">
+                <span class="dt-trig-txt is-placeholder" id="dtSubTeaTxt">Chọn GV dạy thay...</span>
+                <span class="dt-trig-arr">▾</span>
+              </button>
+              <button type="button" id="btnPickSubSubj" class="dt-picker-trigger">
+                <span class="dt-trig-txt is-placeholder" id="dtSubSubjTxt">Môn thay...</span>
+                <span class="dt-trig-arr">▾</span>
+              </button>
+            </div>
+            <div id="dtNoSubBanner" class="dt-banner is-danger dt-hidden">🚫 Ghi nhận <strong>Nghỉ dạy</strong> (lớp không có GV dạy thay — trừ tiến độ của GV nghỉ).</div>
+          </div>
+
+          <!-- 3. Chọn tiết từ TKB (tự hiện) + mở rộng nhập ngoài TKB nếu cần -->
+          <div class="dt-field">
+            <span class="dt-label">3. Tích chọn tiết dạy</span>
 
             <div id="dtTkbSuggestBox" class="dt-tkb-box dt-hidden">
               <div class="dt-tkb-head">
-                <span class="dt-tkb-title" id="dtTkbSuggestTitle">⚡ Tiết theo TKB ngày này</span>
+                <span class="dt-tkb-title" id="dtTkbSuggestTitle">⚡ Tiết theo TKB</span>
                 <button type="button" id="btnTkbSelectAll" class="dt-btn dt-btn-sm dt-btn-soft">Chọn tất cả</button>
               </div>
               <div id="dtTkbSlotGrid" class="dt-slot-grid"></div>
             </div>
 
-            <div class="dt-manual-box" id="dtManualBox">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span class="dt-label" style="color:#1e293b;">✍️ Chọn tiết thủ công (nếu khác TKB)</span>
-              </div>
+            <div id="dtNoTkbHint" class="dt-banner is-info dt-hidden" style="font-size:12.5px;"></div>
+
+            <button type="button" id="btnToggleManual" class="dt-manual-toggle">
+              <span>+ Chọn tiết thủ công (ngoài TKB)</span>
+              <span id="dtManualArrow">▾</span>
+            </button>
+
+            <div class="dt-manual-box dt-hidden" id="dtManualBox">
               <div class="dt-sess-row">
                 <button type="button" class="dt-seg-btn active" data-msess="Sáng">Buổi Sáng</button>
                 <button type="button" class="dt-seg-btn" data-msess="Chiều">Buổi Chiều</button>
@@ -645,64 +579,29 @@
                 <button type="button" class="dt-per-btn" data-mper="4">T4</button>
                 <button type="button" class="dt-per-btn" data-mper="5">T5</button>
               </div>
-              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
-                <button type="button" id="btnPickManualClass" class="dt-picker-trigger" style="min-height:42px;">
+              <div style="display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;">
+                <button type="button" id="btnPickManualClass" class="dt-picker-trigger" style="min-height:41px;">
                   <span class="dt-trig-txt is-placeholder" id="dtManualClassTxt">Chọn Lớp...</span>
                   <span class="dt-trig-arr">▾</span>
                 </button>
-                <button type="button" id="btnAddManualSlot" class="dt-btn dt-btn-soft" style="min-height:42px;white-space:nowrap;">+ Thêm tiết</button>
+                <button type="button" id="btnAddManualSlot" class="dt-btn dt-btn-soft" style="min-height:41px;white-space:nowrap;">+ Thêm</button>
               </div>
             </div>
           </div>
 
-          <!-- 6B. Tiết đối ứng (khi bật Đổi giờ 2 chiều) -->
-          <div id="dtReturnSwapBox" class="dt-card dt-hidden" style="border-color:#ddd6fe;background:#faf8ff;">
-            <div class="dt-card-head is-violet">
-              <h2 id="dtReturnSwapTitle">⇄ Tiết đổi trả lại (Chiều ngược lại)</h2>
-            </div>
-            <div class="dt-card-body">
-              <div class="dt-field">
-                <span class="dt-label">Ngày của tiết đổi trả lại</span>
-                <input type="date" id="inpReturnDate" class="dt-input" style="text-align:center;font-weight:700;" />
-                <div id="dtReturnDateMeta" class="dt-date-meta" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6;">—</div>
-              </div>
-              <div id="dtReturnTkbBox" class="dt-tkb-box dt-hidden" style="background:#ffffff;border-color:#ddd6fe;">
-                <div class="dt-tkb-title" id="dtReturnTkbTitle" style="color:#5b21b6;">⚡ Chọn nhanh từ TKB của GV dạy thay</div>
-                <div id="dtReturnSlotGrid" class="dt-slot-grid"></div>
-              </div>
-              <div class="dt-sess-row">
-                <button type="button" class="dt-seg-btn active" data-rsess="Sáng">Buổi Sáng</button>
-                <button type="button" class="dt-seg-btn" data-rsess="Chiều">Buổi Chiều</button>
-              </div>
-              <div class="dt-per-row">
-                <button type="button" class="dt-per-btn" data-rper="1">T1</button>
-                <button type="button" class="dt-per-btn" data-rper="2">T2</button>
-                <button type="button" class="dt-per-btn" data-rper="3">T3</button>
-                <button type="button" class="dt-per-btn" data-rper="4">T4</button>
-                <button type="button" class="dt-per-btn" data-rper="5">T5</button>
-              </div>
-              <button type="button" id="btnPickReturnClass" class="dt-picker-trigger" style="min-height:42px;">
-                <span class="dt-trig-txt is-placeholder" id="dtReturnClassTxt">Chọn Lớp tiết trả lại...</span>
-                <span class="dt-trig-arr">▾</span>
-              </button>
-            </div>
+          <!-- Phân loại tự động (không phải chọn tay) -->
+          <div id="dtAutoCatBox" class="dt-auto-cat is-paid dt-hidden"></div>
+
+          <div style="font-size:12px;color:#64748b;line-height:1.4;">
+            💡 Chỉ nhập <strong>dạy thay công tác/chế độ (cùng môn)</strong> hoặc <strong>Thay môn (khác môn)</strong>. Nghỉ việc riêng nhờ dạy cùng môn không tính giờ thì không cần nhập.
           </div>
 
-          <!-- 7. Lý do / Ghi chú thêm -->
-          <div class="dt-field">
-            <span class="dt-label">5. Lý do / Ghi chú thêm (tùy chọn)</span>
-            <div class="dt-chip-wrap" id="dtReasonChips">
-              <button type="button" class="dt-qchip" data-rsn="Đi công tác / tập huấn">Đi công tác / tập huấn</button>
-              <button type="button" class="dt-qchip" data-rsn="Nghỉ ốm / khám bệnh">Nghỉ ốm / khám bệnh</button>
-              <button type="button" class="dt-qchip" data-rsn="Việc gia đình">Việc gia đình</button>
-              <button type="button" class="dt-qchip" data-rsn="Đổi giờ dạy">Đổi giờ dạy</button>
-            </div>
-            <input type="text" id="inpNote" class="dt-input" maxlength="180" placeholder="Ghi thêm lý do ngắn nếu cần..." />
-          </div>
+          <!-- Ghi chú ngắn (tùy chọn) -->
+          <input type="text" id="inpNote" class="dt-input" maxlength="160" placeholder="Ghi chú thêm nếu có (VD: Đi tập huấn Sở)..." />
 
-          <!-- 8. Xem trước & Gửi -->
+          <!-- Tóm tắt tiết sắp gửi -->
           <div id="dtPreviewWrap" class="dt-field dt-hidden">
-            <span class="dt-label" id="dtPreviewLabel">📋 Danh sách tiết sắp gửi (0)</span>
+            <span class="dt-label" id="dtPreviewLabel">📋 Sẽ gửi (0 tiết):</span>
             <div id="dtPreviewList" class="dt-preview-list"></div>
           </div>
 
@@ -823,35 +722,27 @@
         classes: [],
         subjects: DEFAULT_SUBJECTS.slice(),
         tkbSlots: {},
-        tkbSessionName: '',
         selectedDept: '',
         selectedSelfName: '',
         verifiedTeacher: null,
         verifiedPin: '',
         hideHistoryNoPhone: false,
         myEntries: [],
-        activeTab: 'form', // 'form' | 'history'
-        histScope: 'this', // 'this' | 'prev' | 'all'
-        // Form state
-        category: 'paid_sub', // 'paid_sub' | 'swap_subject' | 'absent_only'
-        twoWay: false,
-        role: 'sub', // 'sub' | 'absent' | 'other'
+        activeTab: 'form',
+        histScope: 'this',
+        // Simplified form state
+        noSub: false,
         absentTeacher: '',
         absentSubject: '',
         subTeacher: '',
         subSubject: '',
         workDate: '',
         selectedTkbKeys: new Set(),
+        manualOpen: false,
         manualSess: 'Sáng',
         manualPeriods: new Set(),
         manualClass: '',
-        manualAdded: [], // [{ session, period, className }]
-        // 2-way return slot
-        returnDate: '',
-        returnSess: 'Sáng',
-        returnPeriod: 0,
-        returnClass: '',
-        // Active picker
+        manualAdded: [],
         pickerCb: null,
         pickerItems: []
       };
@@ -900,7 +791,7 @@
         const d = parseIso(iso);
         if (!d) return 0;
         const g = d.getDay();
-        return g === 0 ? 8 : g + 1; // 2..7, CN=8
+        return g === 0 ? 8 : g + 1;
       }
 
       function fmtDdMm(iso) {
@@ -978,34 +869,51 @@
 
       function teaDisplay(name) {
         const t = findTeacher(name);
-        if (!t) return name || '';
-        return t.displayName || t.name;
+        return t ? (t.displayName || t.name) : (name || '');
       }
 
       function primarySubjectOf(name) {
         const t = findTeacher(name);
-        if (t && Array.isArray(t.subjects) && t.subjects.length) return t.subjects[0];
-        return '';
+        return (t && Array.isArray(t.subjects) && t.subjects.length) ? t.subjects[0] : '';
       }
 
-      function saveSessionAuth(name, pin, dept) {
-        try {
-          sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify({ name, pin, dept: dept || '', at: Date.now() }));
-        } catch (_) {}
+      // Chuẩn hóa so sánh môn (để Công nghệ Nông nghiệp vs Công nghệ hoặc Ngữ văn vs Văn không lệch oan nếu giống nhau)
+      function normSubjCompare(s) {
+        let k = stripVi(s).replace(/\(.*?\)/g, '').trim();
+        if (k === 'van' || k === 'ngu van') return 'ngu van';
+        if (k === 'anh' || k === 'tieng anh' || k === 'ngngu' || k === 'ngoai ngu') return 'tieng anh';
+        if (k === 'li' || k === 'ly' || k === 'vat li' || k === 'vat ly') return 'vat ly';
+        if (k === 'hoa' || k === 'hoa hoc') return 'hoa hoc';
+        if (k === 'sinh' || k === 'sinh hoc') return 'sinh hoc';
+        if (k === 'su' || k === 'lich su') return 'lich su';
+        if (k === 'dia' || k === 'dia li' || k === 'dia ly') return 'dia ly';
+        if (k === 'tin' || k === 'tin hoc') return 'tin hoc';
+        if (k === 'cnghe' || k === 'cong nghe' || k.startsWith('cong nghe') || k.startsWith('ky thuat cong nghiep')) return 'cong nghe';
+        if (k === 'gdtc' || k === 'the duc') return 'gdtc';
+        if (k === 'gdqpan' || k === 'gdqp' || k.startsWith('giao duc quoc phong')) return 'gdqpan';
+        if (k === 'ktpl' || k.includes('kinh te') || k === 'gdcd') return 'ktpl';
+        return k;
       }
 
-      function clearSessionAuth() {
-        try { sessionStorage.removeItem(SESSION_AUTH_KEY); } catch (_) {}
+      function inferCategory(absSubj, subTeacher, subSubj) {
+        if (state.noSub || !subTeacher) return 'absent_only';
+        const a = normSubjCompare(absSubj);
+        const b = normSubjCompare(subSubj);
+        if (a && b && a !== b) return 'swap_subject';
+        return 'paid_sub';
       }
 
-      // ==================== POPUP PICKER DÙNG CHUNG ====================
+      function catLabelText(cat) {
+        if (cat === 'absent_only') return 'Nghỉ dạy';
+        if (cat === 'swap_subject') return 'Thay môn';
+        return 'Công tác, nghỉ có chế độ tính giờ dạy';
+      }
+
+      // ==================== PICKER ====================
       function openPicker(title, items, currentVal, allowCustom, onSelect) {
         $('dtPickModalTitle').textContent = title;
         state.pickerItems = items || [];
-        state.pickerCb = (val) => {
-          closePicker();
-          onSelect(val);
-        };
+        state.pickerCb = (val) => { closePicker(); onSelect(val); };
         const inp = $('inpPickSearch');
         inp.value = '';
         $('dtPickModalTools').classList.toggle('dt-hidden', items.length <= 6 && !allowCustom);
@@ -1044,7 +952,7 @@
         });
       }
 
-      // ==================== BƯỚC 1: XÁC THỰC GV ====================
+      // ==================== BƯỚC 1 ====================
       function renderStep1() {
         const deptCounts = new Map();
         state.teachers.forEach((t) => {
@@ -1070,13 +978,8 @@
           selfTxt.textContent = t.displayName || t.name;
           selfTxt.classList.remove('is-placeholder');
           selfBtn.classList.add('has-value');
-          if (t.hasPhone) {
-            $('dtPinWrap').classList.remove('dt-hidden');
-            $('dtNoPinWrap').classList.add('dt-hidden');
-          } else {
-            $('dtPinWrap').classList.add('dt-hidden');
-            $('dtNoPinWrap').classList.remove('dt-hidden');
-          }
+          $('dtPinWrap').classList.toggle('dt-hidden', !t.hasPhone);
+          $('dtNoPinWrap').classList.toggle('dt-hidden', !!t.hasPhone);
         } else {
           selfTxt.textContent = 'Chạm để chọn Giáo viên...';
           selfTxt.classList.add('is-placeholder');
@@ -1108,11 +1011,7 @@
         btn.textContent = 'Đang xác nhận...';
         $('dtAuthErr').classList.add('dt-hidden');
         try {
-          const res = await callApi({
-            action: 'subLogPublicLookup',
-            teacherName: t.name,
-            phoneLast4: pin
-          });
+          const res = await callApi({ action: 'subLogPublicLookup', teacherName: t.name, phoneLast4: pin });
           if (!res || !res.ok) {
             if (!autoName) {
               $('dtAuthErr').textContent = (res && res.error) || 'Không thể xác nhận thông tin.';
@@ -1127,7 +1026,7 @@
           if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
           if (res.today) state.todayIso = res.today;
           try { localStorage.setItem(PREF_KEY, JSON.stringify({ name: t.name, dept: t.dept || '' })); } catch (_) {}
-          saveSessionAuth(t.name, pin, t.dept || '');
+          try { sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify({ name: t.name, pin, dept: t.dept || '', at: Date.now() })); } catch (_) {}
           enterWorkspace();
           return true;
         } catch (err) {
@@ -1158,15 +1057,22 @@
         $('btnNavHist').classList.remove('dt-hidden');
         $('btnNavRefresh').classList.remove('dt-hidden');
 
-        // Khởi tạo ngày mặc định: hôm nay (nếu CN thì lùi Thứ 7)
+        // Ngày mặc định: hôm nay (nếu CN thì Thứ 7)
         let defDate = state.todayIso || toIso(new Date());
         if (dowNum(defDate) === 8) defDate = addDays(defDate, -1);
         state.workDate = defDate;
-        state.returnDate = defDate;
-        $('inpWorkDate').value = state.workDate;
-        $('inpReturnDate').value = state.returnDate;
+        $('inpWorkDate').value = defDate;
 
-        applyRoleDefaults();
+        // Mặc định người mở form là GV dạy thay (điền sẵn mình ở ô Dạy thay)
+        state.noSub = false;
+        state.subTeacher = t.name;
+        state.subSubject = primarySubjectOf(t.name);
+        state.absentTeacher = '';
+        state.absentSubject = '';
+        state.selectedTkbKeys.clear();
+        state.manualAdded = [];
+        state.manualOpen = false;
+
         updateHistBadge();
         setStep2Tab(state.accepting ? 'form' : 'history');
       }
@@ -1178,14 +1084,12 @@
         $('dtStepHistory').classList.add('dt-hidden');
         $('dtSubmitResult').classList.add('dt-hidden');
         $('dtSubmitErr').classList.add('dt-hidden');
-
         $('btnNavBack').classList.add('dt-hidden');
         $('btnNavForm').classList.add('dt-hidden');
         $('btnNavHist').classList.add('dt-hidden');
         $('btnNavRefresh').classList.add('dt-hidden');
         $('btnShareLink').classList.remove('dt-hidden');
         $('btnReloadPage').classList.remove('dt-hidden');
-
         $('dtStepAuth').classList.remove('dt-hidden');
         $('dtStepAuthAction').classList.remove('dt-hidden');
         renderStep1();
@@ -1199,40 +1103,12 @@
         $('btnNavHist').classList.toggle('is-active', !isForm);
         $('dtStepForm').classList.toggle('dt-hidden', !isForm || !state.accepting);
         $('dtStepHistory').classList.toggle('dt-hidden', isForm);
-        if (isForm) renderFormAll();
+        if (isForm) renderForm();
         else renderHistory();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ==================== BƯỚC 2: LOGIC FORM NHẬP TIẾT ====================
-      function applyRoleDefaults() {
-        const me = state.verifiedTeacher;
-        if (!me) return;
-        if (state.category === 'absent_only') {
-          state.absentTeacher = me.name;
-          state.absentSubject = primarySubjectOf(me.name) || state.absentSubject;
-          state.subTeacher = '';
-          state.subSubject = '';
-        } else if (state.role === 'sub') {
-          state.subTeacher = me.name;
-          state.subSubject = primarySubjectOf(me.name) || state.subSubject;
-          if (state.absentTeacher === me.name) {
-            state.absentTeacher = '';
-            state.absentSubject = '';
-          }
-        } else if (state.role === 'absent') {
-          state.absentTeacher = me.name;
-          state.absentSubject = primarySubjectOf(me.name) || state.absentSubject;
-          if (state.subTeacher === me.name) {
-            state.subTeacher = '';
-            state.subSubject = '';
-          }
-        }
-        state.selectedTkbKeys.clear();
-        state.manualAdded = [];
-        renderFormAll();
-      }
-
+      // ==================== BƯỚC 2: FORM SIÊU GỌN ====================
       function getTkbSlotsFor(teacherName, dateIso) {
         if (!teacherName || !dateIso) return [];
         const d = dowNum(dateIso);
@@ -1251,8 +1127,9 @@
         return `${sl.session}|${sl.period}|${sl.className}|${sl.subject || ''}`;
       }
 
-      function renderDateMeta(iso, elId) {
-        const el = $(elId);
+      function renderDateMeta() {
+        const iso = state.workDate;
+        const el = $('dtDateMeta');
         if (!iso) { el.textContent = 'Chọn ngày'; el.classList.add('is-err'); return false; }
         const d = dowNum(iso);
         const wkMon = mondayIso(iso);
@@ -1263,7 +1140,7 @@
           return false;
         }
         if (state.lockedWeeks && state.lockedWeeks[wkMon]) {
-          el.textContent = `🔒 ${DAY_NAMES[d - 1]}, ${fmtDdMmYyyy(iso)} — Tuần ${fmtDdMm(wkMon)}–${fmtDdMm(wkSat)} đã chốt sổ`;
+          el.textContent = `🔒 ${DAY_NAMES[d - 1]}, ${fmtDdMmYyyy(iso)} — Tuần này đã chốt sổ`;
           el.classList.add('is-err');
           return false;
         }
@@ -1277,14 +1154,10 @@
         const seen = new Set();
         const absT = state.absentTeacher;
         const absSubjDef = state.absentSubject;
-        const subT = state.category === 'absent_only' ? '' : state.subTeacher;
-        const subSubj = state.category === 'absent_only' ? '' : state.subSubject;
+        const subT = state.noSub ? '' : state.subTeacher;
+        const subSubj = state.noSub ? '' : state.subSubject;
         const note = ($('inpNote').value || '').trim();
-        const pairId = (state.category === 'swap_subject' && state.twoWay)
-          ? ('pr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5))
-          : '';
 
-        // 1. Tiết chọn từ TKB
         const tkbSlots = getTkbSlotsFor(absT, state.workDate);
         tkbSlots.forEach((sl) => {
           const k = slotKey(sl);
@@ -1292,24 +1165,23 @@
           const dupK = `${state.workDate}|${sl.session}|${sl.period}|${sl.className}`;
           if (seen.has(dupK)) return;
           seen.add(dupK);
+          const aSubj = sl.subject || absSubjDef;
           items.push({
             date: state.workDate,
             session: sl.session,
             period: sl.period,
             className: sl.className,
             absentTeacher: absT,
-            absentSubject: sl.subject || absSubjDef,
+            absentSubject: aSubj,
             subTeacher: subT,
             subSubject: subSubj,
-            category: state.category,
+            category: inferCategory(aSubj, subT, subSubj),
             note,
-            pairId,
             _src: 'tkb',
             _key: k
           });
         });
 
-        // 2. Tiết thêm thủ công
         state.manualAdded.forEach((m, idx) => {
           const dupK = `${state.workDate}|${m.session}|${m.period}|${m.className}`;
           if (seen.has(dupK)) return;
@@ -1323,15 +1195,13 @@
             absentSubject: absSubjDef,
             subTeacher: subT,
             subSubject: subSubj,
-            category: state.category,
+            category: inferCategory(absSubjDef, subT, subSubj),
             note,
-            pairId,
             _src: 'manual',
             _idx: idx
           });
         });
 
-        // Nếu chưa bấm "+ Thêm tiết" nhưng đang tích tiết + đã chọn lớp thủ công -> tính luôn cho tiện!
         if (!items.length && state.manualPeriods.size > 0 && state.manualClass) {
           Array.from(state.manualPeriods).sort((a, b) => a - b).forEach((p) => {
             const dupK = `${state.workDate}|${state.manualSess}|${p}|${state.manualClass}`;
@@ -1346,96 +1216,57 @@
               absentSubject: absSubjDef,
               subTeacher: subT,
               subSubject: subSubj,
-              category: state.category,
+              category: inferCategory(absSubjDef, subT, subSubj),
               note,
-              pairId,
               _src: 'manual_live'
             });
           });
         }
-
-        // 3. Nếu bật Đổi giờ 2 chiều -> thêm dòng trả lại đối ứng (GV dạy thay nghỉ, GV nghỉ dạy thay)
-        if (state.category === 'swap_subject' && state.twoWay && state.returnDate && state.returnPeriod && state.returnClass && absT && subT) {
-          const retDup = `${state.returnDate}|${state.returnSess}|${state.returnPeriod}|${state.returnClass}`;
-          if (!seen.has(retDup)) {
-            items.push({
-              date: state.returnDate,
-              session: state.returnSess,
-              period: state.returnPeriod,
-              className: state.returnClass,
-              absentTeacher: subT,
-              absentSubject: subSubj,
-              subTeacher: absT,
-              subSubject: absSubjDef,
-              category: 'swap_subject',
-              note: note ? (note + ' (Đổi 2 chiều)') : 'Đổi giờ 2 chiều',
-              pairId,
-              _src: 'return'
-            });
-          }
-        }
         return items;
       }
 
-      function renderFormAll() {
-        // Mode buttons
-        document.querySelectorAll('.dt-mode-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.cat === state.category);
-        });
-        const isAbs = state.category === 'absent_only';
-        const isSwap = state.category === 'swap_subject';
-        $('dtTwoWayWrap').classList.toggle('dt-hidden', !isSwap);
-        $('chkTwoWaySwap').checked = state.twoWay && isSwap;
-        $('dtRoleWrap').classList.toggle('dt-hidden', isAbs);
-        $('dtSubTeacherRow').classList.toggle('dt-hidden', isAbs);
-        $('dtReturnSwapBox').classList.toggle('dt-hidden', !(isSwap && state.twoWay));
+      function renderForm() {
+        const today = state.todayIso || toIso(new Date());
+        $('btnDateYesterday').classList.toggle('active', state.workDate === addDays(today, -1));
+        $('btnDateToday').classList.toggle('active', state.workDate === today);
+        $('btnDateTomorrow').classList.toggle('active', state.workDate === addDays(today, 1));
+        const dateOk = renderDateMeta();
 
-        const head = $('dtFormCardHead');
-        head.className = 'dt-card-head' + (state.category === 'paid_sub' ? ' is-teal' : (isSwap ? ' is-violet' : ''));
-
-        document.querySelectorAll('[data-role]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.role === state.role);
-        });
-
-        // Triggers
+        // GV nghỉ + môn
         const absT = findTeacher(state.absentTeacher);
         $('dtAbsentTeaTxt').textContent = absT ? (absT.displayName || absT.name) : 'Chọn GV nghỉ dạy...';
         $('dtAbsentTeaTxt').classList.toggle('is-placeholder', !absT);
         $('btnPickAbsentTea').classList.toggle('has-value', !!absT);
 
-        $('dtAbsentSubjTxt').textContent = state.absentSubject || 'Chọn môn...';
+        $('dtAbsentSubjTxt').textContent = state.absentSubject || 'Môn nghỉ...';
         $('dtAbsentSubjTxt').classList.toggle('is-placeholder', !state.absentSubject);
         $('btnPickAbsentSubj').classList.toggle('has-value', !!state.absentSubject);
+
+        // GV dạy thay + môn
+        $('btnToggleNoSub').classList.toggle('is-active', state.noSub);
+        $('btnToggleNoSub').textContent = state.noSub ? '✓ Không người thay' : 'Không người thay';
+        $('dtSubRow').classList.toggle('dt-hidden', state.noSub);
+        $('dtNoSubBanner').classList.toggle('dt-hidden', !state.noSub);
 
         const subT = findTeacher(state.subTeacher);
         $('dtSubTeaTxt').textContent = subT ? (subT.displayName || subT.name) : 'Chọn GV dạy thay...';
         $('dtSubTeaTxt').classList.toggle('is-placeholder', !subT);
         $('btnPickSubTea').classList.toggle('has-value', !!subT);
 
-        $('dtSubSubjTxt').textContent = state.subSubject || 'Chọn môn...';
+        $('dtSubSubjTxt').textContent = state.subSubject || 'Môn thay...';
         $('dtSubSubjTxt').classList.toggle('is-placeholder', !state.subSubject);
         $('btnPickSubSubj').classList.toggle('has-value', !!state.subSubject);
 
-        // Nhắc nhẹ nếu chọn Dạy thay tính giờ nhưng 2 môn khác nhau
-        const mismatch = state.category === 'paid_sub' && state.absentSubject && state.subSubject
-          && stripVi(state.absentSubject) !== stripVi(state.subSubject);
-        $('dtSubjMismatchHint').classList.toggle('dt-hidden', !mismatch);
-
-        // Date quick buttons
-        const today = state.todayIso || toIso(new Date());
-        $('btnDateYesterday').classList.toggle('active', state.workDate === addDays(today, -1));
-        $('btnDateToday').classList.toggle('active', state.workDate === today);
-        $('btnDateTomorrow').classList.toggle('active', state.workDate === addDays(today, 1));
-        const dateOk = renderDateMeta(state.workDate, 'dtDateMeta');
-
-        // TKB Suggestions for absentTeacher on workDate
-        const tkbBox = $('dtTkbSuggestBox');
+        // TKB suggestions
         const tkbSlots = (dateOk && state.absentTeacher) ? getTkbSlotsFor(state.absentTeacher, state.workDate) : [];
+        const tkbBox = $('dtTkbSuggestBox');
+        const noTkbHint = $('dtNoTkbHint');
         if (tkbSlots.length) {
           tkbBox.classList.remove('dt-hidden');
+          noTkbHint.classList.add('dt-hidden');
           $('dtTkbSuggestTitle').textContent = `⚡ TKB của ${teaDisplay(state.absentTeacher)} (${DAY_SHORT[dowNum(state.workDate) - 1]} ${fmtDdMm(state.workDate)})`;
-          const allSelected = tkbSlots.every((sl) => state.selectedTkbKeys.has(slotKey(sl)));
-          $('btnTkbSelectAll').textContent = allSelected ? 'Bỏ chọn hết' : 'Chọn tất cả';
+          const allSel = tkbSlots.every((sl) => state.selectedTkbKeys.has(slotKey(sl)));
+          $('btnTkbSelectAll').textContent = allSel ? 'Bỏ chọn hết' : 'Chọn tất cả';
           $('dtTkbSlotGrid').innerHTML = tkbSlots.map((sl) => {
             const k = slotKey(sl);
             const sel = state.selectedTkbKeys.has(k) ? ' selected' : '';
@@ -1449,56 +1280,47 @@
               const k = btn.dataset.tkbkey;
               if (state.selectedTkbKeys.has(k)) state.selectedTkbKeys.delete(k);
               else state.selectedTkbKeys.add(k);
-              renderFormAll();
+              renderForm();
             };
           });
         } else {
           tkbBox.classList.add('dt-hidden');
+          if (state.absentTeacher && dateOk) {
+            noTkbHint.textContent = `ℹ️ ${teaDisplay(state.absentTeacher)} không có tiết trên TKB ngày này — hãy chọn tiết thủ công bên dưới.`;
+            noTkbHint.classList.remove('dt-hidden');
+            state.manualOpen = true;
+          } else {
+            noTkbHint.classList.add('dt-hidden');
+          }
         }
 
-        // Manual selector UI
-        document.querySelectorAll('[data-msess]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.msess === state.manualSess);
-        });
-        document.querySelectorAll('[data-mper]').forEach((b) => {
-          b.classList.toggle('active', state.manualPeriods.has(Number(b.dataset.mper)));
-        });
+        // Manual section
+        $('dtManualBox').classList.toggle('dt-hidden', !state.manualOpen);
+        $('dtManualArrow').textContent = state.manualOpen ? '▴' : '▾';
+        document.querySelectorAll('[data-msess]').forEach((b) => b.classList.toggle('active', b.dataset.msess === state.manualSess));
+        document.querySelectorAll('[data-mper]').forEach((b) => b.classList.toggle('active', state.manualPeriods.has(Number(b.dataset.mper))));
         $('dtManualClassTxt').textContent = state.manualClass || 'Chọn Lớp...';
         $('dtManualClassTxt').classList.toggle('is-placeholder', !state.manualClass);
         $('btnPickManualClass').classList.toggle('has-value', !!state.manualClass);
 
-        // 2-way return box
-        let retDateOk = true;
-        if (isSwap && state.twoWay) {
-          retDateOk = renderDateMeta(state.returnDate, 'dtReturnDateMeta');
-          $('dtReturnSwapTitle').textContent = state.subTeacher
-            ? `⇄ Tiết đổi trả của ${teaDisplay(state.subTeacher)}`
-            : '⇄ Tiết đổi trả lại (Chiều ngược lại)';
-          const rSlots = (retDateOk && state.subTeacher) ? getTkbSlotsFor(state.subTeacher, state.returnDate) : [];
-          if (rSlots.length) {
-            $('dtReturnTkbBox').classList.remove('dt-hidden');
-            $('dtReturnSlotGrid').innerHTML = rSlots.map((sl) => {
-              const active = state.returnSess === sl.session && state.returnPeriod === sl.period && state.returnClass === sl.className;
-              return `<button type="button" class="dt-slot-chip${active ? ' selected' : ''}" data-rs="${esc(sl.session)}" data-rp="${sl.period}" data-rc="${esc(sl.className)}">`
-                + `<div><div class="s-main">${esc(sl.session)} T${sl.period} • ${esc(sl.className)}</div><div class="s-sub">${esc(sl.subject || '')}</div></div>`
-                + `<span class="s-chk">✓</span></button>`;
-            }).join('');
-            $('dtReturnSlotGrid').querySelectorAll('.dt-slot-chip').forEach((btn) => {
-              btn.onclick = () => {
-                state.returnSess = btn.dataset.rs;
-                state.returnPeriod = Number(btn.dataset.rp);
-                state.returnClass = btn.dataset.rc;
-                renderFormAll();
-              };
-            });
+        // Auto classification preview
+        const autoBox = $('dtAutoCatBox');
+        const teachersValid = !!state.absentTeacher && (state.noSub || (!!state.subTeacher && state.subTeacher !== state.absentTeacher));
+        if (teachersValid) {
+          const cat = inferCategory(state.absentSubject, state.noSub ? '' : state.subTeacher, state.subSubject);
+          autoBox.classList.remove('dt-hidden', 'is-paid', 'is-swap', 'is-abs');
+          if (cat === 'absent_only') {
+            autoBox.classList.add('is-abs');
+            autoBox.innerHTML = `<strong>🏷️ Tự phân loại: Nghỉ dạy</strong><span>Trừ tiến độ / tiết dạy của ${esc(teaDisplay(state.absentTeacher))}</span>`;
+          } else if (cat === 'swap_subject') {
+            autoBox.classList.add('is-swap');
+            autoBox.innerHTML = `<strong>🏷️ Tự phân loại: Thay môn (${esc(state.subSubject || 'Môn thay')} thay ${esc(state.absentSubject || 'Môn nghỉ')})</strong><span>+ Tính giờ cho ${esc(teaDisplay(state.subTeacher))} • Trừ tiến độ của ${esc(teaDisplay(state.absentTeacher))}</span>`;
           } else {
-            $('dtReturnTkbBox').classList.add('dt-hidden');
+            autoBox.classList.add('is-paid');
+            autoBox.innerHTML = `<strong>🏷️ Tự phân loại: Công tác, nghỉ có chế độ tính giờ dạy</strong><span>+ Tính giờ dạy thay cùng môn cho ${esc(teaDisplay(state.subTeacher))}</span>`;
           }
-          document.querySelectorAll('[data-rsess]').forEach((b) => b.classList.toggle('active', b.dataset.rsess === state.returnSess));
-          document.querySelectorAll('[data-rper]').forEach((b) => b.classList.toggle('active', Number(b.dataset.rper) === state.returnPeriod));
-          $('dtReturnClassTxt').textContent = state.returnClass || 'Chọn Lớp tiết trả lại...';
-          $('dtReturnClassTxt').classList.toggle('is-placeholder', !state.returnClass);
-          $('btnPickReturnClass').classList.toggle('has-value', !!state.returnClass);
+        } else {
+          autoBox.classList.add('dt-hidden');
         }
 
         // Preview & Submit button
@@ -1506,15 +1328,14 @@
         const prevWrap = $('dtPreviewWrap');
         if (pending.length) {
           prevWrap.classList.remove('dt-hidden');
-          $('dtPreviewLabel').textContent = `📋 Sẽ gửi ${pending.length} tiết kê khai:`;
+          $('dtPreviewLabel').textContent = `📋 Sẽ gửi ${pending.length} tiết:`;
           $('dtPreviewList').innerHTML = pending.map((it, idx) => {
             const clsCat = it.category === 'paid_sub' ? 'is-paid' : (it.category === 'swap_subject' ? 'is-swap' : 'is-abs');
             const pairTxt = it.category === 'absent_only'
               ? `${esc(teaDisplay(it.absentTeacher))} (${esc(it.absentSubject || '—')}) — Nghỉ dạy`
-              : `${esc(teaDisplay(it.absentTeacher))} (${esc(it.absentSubject || '—')}) → ${esc(teaDisplay(it.subTeacher))} (${esc(it.subSubject || '—')})`;
+              : `${esc(teaDisplay(it.absentTeacher))} (${esc(it.absentSubject || '—')}) → ${esc(teaDisplay(it.subTeacher))} (${esc(it.subSubject || '—')}) • ${esc(catLabelText(it.category))}`;
             const rmBtn = (it._src === 'tkb' || it._src === 'manual')
-              ? `<button type="button" class="dt-pi-rm" data-rm-idx="${idx}" title="Bỏ tiết này">✕</button>`
-              : '';
+              ? `<button type="button" class="dt-pi-rm" data-rm-idx="${idx}" title="Bỏ tiết này">✕</button>` : '';
             return `<div class="dt-preview-item ${clsCat}">`
               + `<div class="dt-pi-txt"><div class="dt-pi-title">${DAY_SHORT[dowNum(it.date) - 1]} ${fmtDdMm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</div>`
               + `<div class="dt-pi-sub">${pairTxt}</div></div>${rmBtn}</div>`;
@@ -1525,15 +1346,14 @@
               if (!it) return;
               if (it._src === 'tkb') state.selectedTkbKeys.delete(it._key);
               else if (it._src === 'manual') state.manualAdded.splice(it._idx, 1);
-              renderFormAll();
+              renderForm();
             };
           });
         } else {
           prevWrap.classList.add('dt-hidden');
         }
 
-        const teachersValid = !!state.absentTeacher && (isAbs || (!!state.subTeacher && state.subTeacher !== state.absentTeacher));
-        const canSubmit = dateOk && retDateOk && teachersValid && pending.length > 0;
+        const canSubmit = dateOk && teachersValid && pending.length > 0;
         const subBtn = $('btnSubmitEntries');
         subBtn.disabled = !canSubmit;
         subBtn.textContent = pending.length > 0 ? `✓ Gửi kê khai (${pending.length} tiết)` : '✓ Gửi kê khai';
@@ -1548,24 +1368,22 @@
         $('dtSubmitResult').classList.add('dt-hidden');
         $('dtSubmitErr').classList.add('dt-hidden');
         try {
-          const payloadItems = items.map((it) => ({
-            date: it.date,
-            session: it.session,
-            period: it.period,
-            className: it.className,
-            absentTeacher: it.absentTeacher,
-            absentSubject: it.absentSubject,
-            subTeacher: it.subTeacher,
-            subSubject: it.subSubject,
-            category: it.category,
-            note: it.note,
-            pairId: it.pairId
-          }));
           const res = await callApi({
             action: 'subLogPublicSubmit',
             teacherName: state.verifiedTeacher.name,
             phoneLast4: state.verifiedPin,
-            items: payloadItems
+            items: items.map((it) => ({
+              date: it.date,
+              session: it.session,
+              period: it.period,
+              className: it.className,
+              absentTeacher: it.absentTeacher,
+              absentSubject: it.absentSubject,
+              subTeacher: it.subTeacher,
+              subSubject: it.subSubject,
+              category: it.category,
+              note: it.note
+            }))
           });
           if (Array.isArray(res.entries)) state.myEntries = res.entries;
           updateHistBadge();
@@ -1576,33 +1394,29 @@
             state.selectedTkbKeys.clear();
             state.manualAdded = [];
             state.manualPeriods.clear();
-            state.returnPeriod = 0;
             $('inpNote').value = '';
-            document.querySelectorAll('.dt-qchip').forEach((c) => c.classList.remove('active'));
-            $('dtSubmitResult').textContent = `✅ Đã lưu thành công ${saved} tiết vào sổ Dạy thay / Đổi giờ!`;
+            $('dtSubmitResult').textContent = `✅ Đã lưu thành công ${saved} tiết vào sổ Dạy thay!`;
             $('dtSubmitResult').classList.remove('dt-hidden');
           }
           if (rej.length > 0) {
-            $('dtSubmitErr').innerHTML = '⚠️ Một số tiết chưa được lưu:<br>' + rej.map((r) => '• ' + esc(r.reason)).join('<br>');
+            $('dtSubmitErr').innerHTML = '⚠️ Một số tiết chưa lưu được:<br>' + rej.map((r) => '• ' + esc(r.reason)).join('<br>');
             $('dtSubmitErr').classList.remove('dt-hidden');
           } else if (!res.ok && saved === 0) {
             $('dtSubmitErr').textContent = res.error || 'Không thể gửi kê khai.';
             $('dtSubmitErr').classList.remove('dt-hidden');
           }
-          renderFormAll();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (err) {
           $('dtSubmitErr').textContent = 'Lỗi kết nối: ' + (err.message || err);
           $('dtSubmitErr').classList.remove('dt-hidden');
         } finally {
-          renderFormAll();
+          renderForm();
         }
       }
 
-      // ==================== BƯỚC 2B: LỊCH SỬ ĐÃ KÊ KHAI ====================
+      // ==================== LỊCH SỬ ====================
       function updateHistBadge() {
-        const today = state.todayIso || toIso(new Date());
-        const thisMon = mondayIso(today);
+        const thisMon = mondayIso(state.todayIso || toIso(new Date()));
         const cnt = (state.myEntries || []).filter((e) => e && e.date >= thisMon).length;
         const b = $('dtNavHistBadge');
         b.textContent = String(cnt);
@@ -1610,15 +1424,11 @@
       }
 
       function renderHistory() {
-        document.querySelectorAll('[data-hscope]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.hscope === state.histScope);
-        });
+        document.querySelectorAll('[data-hscope]').forEach((b) => b.classList.toggle('active', b.dataset.hscope === state.histScope));
         $('dtNoPhoneNotice').classList.toggle('dt-hidden', !state.hideHistoryNoPhone);
-        const today = state.todayIso || toIso(new Date());
-        const thisMon = mondayIso(today);
+        const thisMon = mondayIso(state.todayIso || toIso(new Date()));
         const prevMon = addDays(thisMon, -7);
         const prevSat = addDays(thisMon, -2);
-
         const list = (state.myEntries || []).filter((e) => {
           if (!e) return false;
           if (state.histScope === 'this') return e.date >= thisMon;
@@ -1628,7 +1438,7 @@
         $('dtHistCount').textContent = String(list.length);
         const box = $('dtHistList');
         if (!list.length) {
-          box.innerHTML = '<div style="padding:20px;text-align:center;color:#64748b;">Chưa có tiết kê khai nào trong khoảng thời gian này.</div>';
+          box.innerHTML = '<div style="padding:20px;text-align:center;color:#64748b;">Chưa có tiết kê khai nào trong khoảng này.</div>';
           return;
         }
         box.innerHTML = list.map((e) => {
@@ -1637,7 +1447,7 @@
           const canDel = !state.hideHistoryNoPhone && !locked && e.status !== 'verified';
           const stBadge = e.status === 'verified'
             ? '<span class="dt-tag is-ok">✓ BGH đã duyệt</span>'
-            : (locked ? '<span class="dt-tag">🔒 Đã chốt tuần</span>' : '<span class="dt-tag">Đã ghi nhận</span>');
+            : (locked ? '<span class="dt-tag">🔒 Đã chốt tuần</span>' : '<span class="dt-tag">Đã ghi</span>');
           const pairHtml = e.category === 'absent_only'
             ? `<div><strong>GV nghỉ:</strong> ${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')})</div>`
             : `<div><strong>Nghỉ:</strong> ${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')})</div>`
@@ -1648,16 +1458,15 @@
             + (canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del-id="${esc(e.id)}" style="min-height:26px;padding:2px 8px;font-size:11.5px;">Xóa</button>` : '')
             + `</div>`
             + `<div class="dt-entry-body">${pairHtml}`
-            + `<div class="dt-entry-meta"><span class="dt-tag ${catCls}">${esc(e.categoryLabel || '')}</span>${stBadge}</div>`
+            + `<div class="dt-entry-meta"><span class="dt-tag ${catCls}">${esc(catLabelText(e.category))}</span>${stBadge}</div>`
             + (e.note ? `<div class="dt-entry-meta">📝 ${esc(e.note)}</div>` : '')
-            + `<div class="dt-entry-meta">👤 Kê khai bởi: ${esc(e.submittedByDisplay || e.submittedBy)}</div>`
+            + `<div class="dt-entry-meta">👤 Kê khai: ${esc(e.submittedByDisplay || e.submittedBy)}</div>`
             + `</div></div>`;
         }).join('');
 
         box.querySelectorAll('[data-del-id]').forEach((btn) => {
           btn.onclick = async () => {
-            const id = btn.dataset.delId;
-            const ok = await showConfirm('Xóa tiết đã kê khai?', 'Thầy/Cô có chắc chắn muốn xóa mục kê khai này khỏi sổ?');
+            const ok = await showConfirm('Xóa tiết đã kê khai?', 'Thầy/Cô có chắc muốn xóa mục này khỏi sổ?');
             if (!ok) return;
             btn.disabled = true;
             $('dtHistErr').classList.add('dt-hidden');
@@ -1666,7 +1475,7 @@
                 action: 'subLogPublicDelete',
                 teacherName: state.verifiedTeacher.name,
                 phoneLast4: state.verifiedPin,
-                entryId: id
+                entryId: btn.dataset.delId
               });
               if (!res || !res.ok) {
                 $('dtHistErr').textContent = (res && res.error) || 'Không xóa được mục này.';
@@ -1686,24 +1495,16 @@
 
       // ==================== EVENTS ====================
       function wireEvents() {
-        // Giữ nguyên query ?s=...&k=... khi chuyển sang Báo nghỉ
-        const qStr = window.location.search || '';
-        $('linkSwitchBaoNghi').href = './' + qStr;
-
+        $('linkSwitchBaoNghi').href = './' + (window.location.search || '');
         $('btnPickModalClose').onclick = closePicker;
         $('dtPickModalBg').onclick = (e) => { if (e.target === $('dtPickModalBg')) closePicker(); };
 
-        // Bước 1 pickers
+        // Step 1
         $('btnPickDept').onclick = () => {
           const map = new Map();
-          state.teachers.forEach((t) => {
-            const d = t.dept || 'Khác';
-            map.set(d, (map.get(d) || 0) + 1);
-          });
+          state.teachers.forEach((t) => { const d = t.dept || 'Khác'; map.set(d, (map.get(d) || 0) + 1); });
           const items = [{ value: '', label: 'Tất cả Tổ CM', sub: `${state.teachers.length} GV` }]
-            .concat(Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], 'vi')).map(([d, c]) => ({
-              value: d, label: d, sub: `${c} GV`
-            })));
+            .concat(Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], 'vi')).map(([d, c]) => ({ value: d, label: d, sub: `${c} GV` })));
           openPicker('📁 Chọn Tổ chuyên môn', items, state.selectedDept, false, (val) => {
             state.selectedDept = val;
             if (val && state.selectedSelfName) {
@@ -1715,15 +1516,10 @@
         };
 
         $('btnPickSelf').onclick = () => {
-          const pool = state.selectedDept
-            ? state.teachers.filter((t) => (t.dept || 'Khác') === state.selectedDept)
-            : state.teachers;
-          const items = pool.map((t) => ({
-            value: t.name,
-            label: t.displayName || t.name,
-            sub: (t.subjects && t.subjects[0]) || t.dept || ''
-          }));
-          openPicker('👤 Chọn Giáo viên', items, state.selectedSelfName, false, (val) => {
+          const pool = state.selectedDept ? state.teachers.filter((t) => (t.dept || 'Khác') === state.selectedDept) : state.teachers;
+          openPicker('👤 Chọn Giáo viên', pool.map((t) => ({
+            value: t.name, label: t.displayName || t.name, sub: (t.subjects && t.subjects[0]) || t.dept || ''
+          })), state.selectedSelfName, false, (val) => {
             state.selectedSelfName = val;
             $('inpPin4').value = '';
             $('dtAuthErr').classList.add('dt-hidden');
@@ -1740,78 +1536,69 @@
         };
         $('inpPin4').onkeydown = (e) => { if (e.key === 'Enter' && !$('btnContinueAuth').disabled) verifyAndEnter(); };
         $('btnContinueAuth').onclick = () => verifyAndEnter();
-        $('btnChangeSelf').onclick = () => { clearSessionAuth(); backToStep1(); };
+        $('btnChangeSelf').onclick = () => { try { sessionStorage.removeItem(SESSION_AUTH_KEY); } catch (_) {} backToStep1(); };
 
-        // Bước 2 mode / role
-        document.querySelectorAll('.dt-mode-btn').forEach((btn) => {
-          btn.onclick = () => {
-            state.category = btn.dataset.cat;
-            if (state.category !== 'swap_subject') state.twoWay = false;
-            applyRoleDefaults();
-          };
-        });
-        $('chkTwoWaySwap').onchange = () => {
-          state.twoWay = $('chkTwoWaySwap').checked;
-          renderFormAll();
-        };
-        document.querySelectorAll('[data-role]').forEach((btn) => {
-          btn.onclick = () => {
-            state.role = btn.dataset.role;
-            applyRoleDefaults();
-          };
-        });
-        $('btnSwitchToSwap').onclick = () => {
-          state.category = 'swap_subject';
-          renderFormAll();
-        };
-
-        // Pick GV nghỉ / dạy thay / môn
+        // Step 2 pickers
         const openTeaPicker = (title, curVal, excludeName, onSel) => {
-          const items = state.teachers.filter((t) => t.name !== excludeName).map((t) => ({
-            value: t.name,
-            label: t.displayName || t.name,
-            sub: (t.subjects && t.subjects.join(', ')) || t.dept || ''
-          }));
-          openPicker(title, items, curVal, false, onSel);
+          openPicker(title, state.teachers.filter((t) => t.name !== excludeName).map((t) => ({
+            value: t.name, label: t.displayName || t.name, sub: (t.subjects && t.subjects.join(', ')) || t.dept || ''
+          })), curVal, false, onSel);
         };
         const openSubjPicker = (title, teaName, curVal, onSel) => {
           const t = findTeacher(teaName);
           const pri = (t && Array.isArray(t.subjects)) ? t.subjects : [];
           const all = Array.from(new Set(pri.concat(state.subjects).concat(DEFAULT_SUBJECTS)));
-          const items = all.map((s) => ({ value: s, label: s, sub: pri.includes(s) ? 'Môn dạy' : '' }));
-          openPicker(title, items, curVal, true, onSel);
+          openPicker(title, all.map((s) => ({ value: s, label: s, sub: pri.includes(s) ? 'Môn dạy' : '' })), curVal, true, onSel);
         };
-        const openClassPicker = (title, curVal, onSel) => {
-          const items = (state.classes || []).map((c) => ({ value: c, label: `Lớp ${c}`, sub: '' }));
-          openPicker(title, items, curVal, true, (v) => onSel(String(v || '').trim().toUpperCase()));
+        const openClassPicker = (curVal, onSel) => {
+          openPicker('🏫 Chọn Lớp', (state.classes || []).map((c) => ({ value: c, label: `Lớp ${c}`, sub: '' })), curVal, true, (v) => onSel(String(v || '').trim().toUpperCase()));
         };
 
-        $('btnPickAbsentTea').onclick = () => openTeaPicker('👤 Chọn GV nghỉ dạy', state.absentTeacher, state.subTeacher, (val) => {
+        $('btnPickAbsentTea').onclick = () => openTeaPicker('👤 Chọn GV nghỉ dạy', state.absentTeacher, state.noSub ? '' : state.subTeacher, (val) => {
           state.absentTeacher = val;
           state.absentSubject = primarySubjectOf(val) || state.absentSubject;
           state.selectedTkbKeys.clear();
-          renderFormAll();
+          state.manualOpen = false;
+          renderForm();
         });
-        $('btnPickAbsentSubj').onclick = () => openSubjPicker('📚 Chọn Môn nghỉ dạy', state.absentTeacher, state.absentSubject, (val) => {
-          state.absentSubject = val;
-          renderFormAll();
+        $('btnPickAbsentSubj').onclick = () => openSubjPicker('📚 Môn nghỉ dạy', state.absentTeacher, state.absentSubject, (val) => {
+          state.absentSubject = val; renderForm();
         });
         $('btnPickSubTea').onclick = () => openTeaPicker('👤 Chọn GV dạy thay', state.subTeacher, state.absentTeacher, (val) => {
           state.subTeacher = val;
           state.subSubject = primarySubjectOf(val) || state.subSubject;
-          renderFormAll();
+          renderForm();
         });
-        $('btnPickSubSubj').onclick = () => openSubjPicker('📚 Chọn Môn dạy thay', state.subTeacher, state.subSubject, (val) => {
-          state.subSubject = val;
-          renderFormAll();
+        $('btnPickSubSubj').onclick = () => openSubjPicker('📚 Môn dạy thay', state.subTeacher, state.subSubject, (val) => {
+          state.subSubject = val; renderForm();
         });
 
-        // Date controls
+        $('btnSwapPair').onclick = () => {
+          state.noSub = false;
+          const tmpT = state.absentTeacher, tmpS = state.absentSubject;
+          state.absentTeacher = state.subTeacher; state.absentSubject = state.subSubject;
+          state.subTeacher = tmpT; state.subSubject = tmpS;
+          state.selectedTkbKeys.clear();
+          state.manualOpen = false;
+          renderForm();
+        };
+
+        $('btnToggleNoSub').onclick = () => {
+          state.noSub = !state.noSub;
+          if (state.noSub && !state.absentTeacher && state.verifiedTeacher) {
+            state.absentTeacher = state.verifiedTeacher.name;
+            state.absentSubject = primarySubjectOf(state.verifiedTeacher.name);
+          }
+          renderForm();
+        };
+
+        // Date
         const setWorkDate = (iso) => {
           state.workDate = iso;
           $('inpWorkDate').value = iso;
           state.selectedTkbKeys.clear();
-          renderFormAll();
+          state.manualOpen = false;
+          renderForm();
         };
         $('btnDateYesterday').onclick = () => setWorkDate(addDays(state.todayIso || toIso(new Date()), -1));
         $('btnDateToday').onclick = () => setWorkDate(state.todayIso || toIso(new Date()));
@@ -1825,70 +1612,35 @@
           const allSel = slots.every((sl) => state.selectedTkbKeys.has(slotKey(sl)));
           if (allSel) state.selectedTkbKeys.clear();
           else slots.forEach((sl) => state.selectedTkbKeys.add(slotKey(sl)));
-          renderFormAll();
+          renderForm();
         };
 
-        // Manual controls
-        document.querySelectorAll('[data-msess]').forEach((b) => {
-          b.onclick = () => { state.manualSess = b.dataset.msess; renderFormAll(); };
-        });
+        $('btnToggleManual').onclick = () => { state.manualOpen = !state.manualOpen; renderForm(); };
+        document.querySelectorAll('[data-msess]').forEach((b) => { b.onclick = () => { state.manualSess = b.dataset.msess; renderForm(); }; });
         document.querySelectorAll('[data-mper]').forEach((b) => {
           b.onclick = () => {
             const p = Number(b.dataset.mper);
             if (state.manualPeriods.has(p)) state.manualPeriods.delete(p);
             else state.manualPeriods.add(p);
-            renderFormAll();
+            renderForm();
           };
         });
-        $('btnPickManualClass').onclick = () => openClassPicker('🏫 Chọn Lớp', state.manualClass, (val) => {
-          state.manualClass = val;
-          renderFormAll();
-        });
+        $('btnPickManualClass').onclick = () => openClassPicker(state.manualClass, (val) => { state.manualClass = val; renderForm(); });
         $('btnAddManualSlot').onclick = () => {
-          if (!state.manualClass || state.manualPeriods.size === 0) return;
+          if (!state.manualClass || !state.manualPeriods.size) return;
           Array.from(state.manualPeriods).sort((a, b) => a - b).forEach((p) => {
-            const exists = state.manualAdded.some((x) => x.session === state.manualSess && x.period === p && x.className === state.manualClass);
-            if (!exists) state.manualAdded.push({ session: state.manualSess, period: p, className: state.manualClass });
+            if (!state.manualAdded.some((x) => x.session === state.manualSess && x.period === p && x.className === state.manualClass)) {
+              state.manualAdded.push({ session: state.manualSess, period: p, className: state.manualClass });
+            }
           });
           state.manualPeriods.clear();
-          renderFormAll();
+          renderForm();
         };
-
-        // Return 2-way controls
-        $('inpReturnDate').onchange = () => { state.returnDate = $('inpReturnDate').value; renderFormAll(); };
-        document.querySelectorAll('[data-rsess]').forEach((b) => {
-          b.onclick = () => { state.returnSess = b.dataset.rsess; renderFormAll(); };
-        });
-        document.querySelectorAll('[data-rper]').forEach((b) => {
-          b.onclick = () => { state.returnPeriod = Number(b.dataset.rper); renderFormAll(); };
-        });
-        $('btnPickReturnClass').onclick = () => openClassPicker('🏫 Chọn Lớp tiết trả lại', state.returnClass, (val) => {
-          state.returnClass = val;
-          renderFormAll();
-        });
-
-        // Reason chips
-        document.querySelectorAll('.dt-qchip').forEach((chip) => {
-          chip.onclick = () => {
-            const active = chip.classList.contains('active');
-            document.querySelectorAll('.dt-qchip').forEach((c) => c.classList.remove('active'));
-            if (!active) {
-              chip.classList.add('active');
-              $('inpNote').value = chip.dataset.rsn || '';
-            } else {
-              $('inpNote').value = '';
-            }
-          };
-        });
 
         $('btnSubmitEntries').onclick = handleSubmit;
 
-        // History scope
-        document.querySelectorAll('[data-hscope]').forEach((b) => {
-          b.onclick = () => { state.histScope = b.dataset.hscope; renderHistory(); };
-        });
-
-        // Bottom nav
+        // History & Bottom nav
+        document.querySelectorAll('[data-hscope]').forEach((b) => { b.onclick = () => { state.histScope = b.dataset.hscope; renderHistory(); }; });
         $('btnNavBack').onclick = backToStep1;
         $('btnNavForm').onclick = () => setStep2Tab('form');
         $('btnNavHist').onclick = () => setStep2Tab('history');
@@ -1896,21 +1648,15 @@
           const lbl = $('dtNavRefLbl');
           lbl.textContent = 'Đang tải...';
           try {
-            const res = await callApi({
-              action: 'subLogPublicLookup',
-              teacherName: state.verifiedTeacher.name,
-              phoneLast4: state.verifiedPin
-            });
+            const res = await callApi({ action: 'subLogPublicLookup', teacherName: state.verifiedTeacher.name, phoneLast4: state.verifiedPin });
             if (res && res.ok) {
               state.myEntries = Array.isArray(res.entries) ? res.entries : [];
               if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
               updateHistBadge();
               if (state.activeTab === 'history') renderHistory();
-              else renderFormAll();
+              else renderForm();
             }
-          } finally {
-            lbl.textContent = 'Làm mới';
-          }
+          } finally { lbl.textContent = 'Làm mới'; }
         };
 
         $('btnShareLink').onclick = async () => {
@@ -1923,9 +1669,7 @@
             await navigator.clipboard.writeText(url);
             lbl.textContent = 'Đã copy link!';
             setTimeout(() => { lbl.textContent = 'Chia sẻ link'; }, 1800);
-          } catch (_) {
-            prompt('Sao chép đường link:', url);
-          }
+          } catch (_) { prompt('Sao chép link:', url); }
         };
 
         $('btnReloadPage').onclick = () => {
@@ -1935,7 +1679,7 @@
           window.location.replace(u.toString());
         };
 
-        // Vuốt từ mép trái để quay lại Bước 1 (giống iPhone)
+        // Vuốt từ mép trái để quay lại (chuẩn iPhone)
         let sx = 0, sy = 0;
         document.addEventListener('touchstart', (e) => {
           if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
@@ -1964,11 +1708,7 @@
         try {
           const meta = await callApi({ action: 'subLogPublicMeta' });
           if (!meta || !meta.ok) {
-            if (meta && /Action không hợp lệ/i.test(String(meta.error || ''))) {
-              showFatal('Máy chủ Google Apps Script chưa được cập nhật mã mới hỗ trợ Dạy thay / Đổi giờ. Vui lòng báo quản trị cập nhật Code.gs.');
-            } else {
-              showFatal((meta && meta.error) || 'Không tải được dữ liệu biểu mẫu.');
-            }
+            showFatal((meta && meta.error) || 'Không tải được dữ liệu biểu mẫu.');
             return;
           }
           state.todayIso = meta.today || toIso(new Date());
@@ -1978,7 +1718,6 @@
           state.classes = Array.isArray(meta.classes) ? meta.classes : [];
           state.subjects = Array.isArray(meta.subjects) && meta.subjects.length ? meta.subjects : DEFAULT_SUBJECTS.slice();
           state.tkbSlots = (meta.tkbSlots && typeof meta.tkbSlots === 'object') ? meta.tkbSlots : {};
-          state.tkbSessionName = meta.tkbSessionName || '';
 
           if (meta.schoolName) $('dtOrgLabel').textContent = meta.schoolName.toUpperCase();
           const wkMon = mondayIso(state.todayIso);
@@ -1996,7 +1735,6 @@
             return;
           }
 
-          // Tự động đăng nhập lại nếu vừa chuyển từ trang Báo nghỉ trong cùng phiên
           let autoLogged = false;
           try {
             const sa = JSON.parse(sessionStorage.getItem(SESSION_AUTH_KEY) || 'null');
