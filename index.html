@@ -8,10 +8,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Đăng ký Báo nghỉ GV — Trường THPT Sáng Sơn</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <title>Báo nghỉ GV</title>
+  <link rel="manifest" href="manifest.json?v=3" />
+  <link rel="apple-touch-icon" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://vietphamvan0705.github.io/bao-nghi/icons/apple-touch-icon.png?v=3" />
+  <link rel="apple-touch-icon-precomposed" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=3" />
+  <link rel="shortcut icon" type="image/png" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
@@ -2845,7 +2848,7 @@
 
           if (meta.schoolName) {
             $('bnOrgLabel').textContent = meta.schoolName.toUpperCase();
-            document.title = `Đăng ký Báo nghỉ GV — ${meta.schoolName}`;
+            document.title = 'Báo nghỉ GV';
           }
           const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
           const bootNextSat = addDaysIso(bootNextMon, 5);
