@@ -508,6 +508,7 @@
     .dt-modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
       z-index: 9800; display: none; align-items: center; justify-content: center; padding: 12px;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .dt-modal-bg.open { display: flex; }
     .dt-modal-card {
@@ -515,6 +516,7 @@
       background: #ffffff; border-radius: 15px; border: 1px solid #cbd5e1;
       box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
       display: flex; flex-direction: column; overflow: hidden;
+      cursor: default;
     }
     .dt-modal-head {
       padding: 10px 13px; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
@@ -1066,7 +1068,7 @@
           const done = (v) => { bg.classList.remove('open'); $('btnConfYes').onclick = $('btnConfNo').onclick = bg.onclick = null; res(v); };
           $('btnConfYes').onclick = () => done(true);
           $('btnConfNo').onclick = () => done(false);
-          bg.onclick = (e) => { if (e.target === bg) done(false); };
+          bg.onclick = (e) => { if (e.target === bg || !e.target.closest('.dt-modal-card')) done(false); };
         });
       }
 
@@ -1078,7 +1080,7 @@
           bg.classList.add('open');
           const done = () => { bg.classList.remove('open'); $('btnAlertOk').onclick = bg.onclick = null; res(); };
           $('btnAlertOk').onclick = done;
-          bg.onclick = (e) => { if (e.target === bg) done(); };
+          bg.onclick = (e) => { if (e.target === bg || !e.target.closest('.dt-modal-card')) done(); };
         });
       }
 
@@ -1640,7 +1642,17 @@
       function wire() {
         $('linkSwitchBaoNghi').href = './' + (location.search || '');
         $('btnModalClose').onclick = () => $('dtModalBg').classList.remove('open');
-        $('dtModalBg').onclick = (e) => { if (e.target === $('dtModalBg')) $('dtModalBg').classList.remove('open'); };
+        $('dtModalBg').addEventListener('click', (e) => {
+          if (e.target === $('dtModalBg') || !e.target.closest('.dt-modal-card')) {
+            $('dtModalBg').classList.remove('open');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if ($('dtConfirmBg').classList.contains('open')) $('btnConfNo').click();
+          else if ($('dtAlertBg').classList.contains('open')) $('btnAlertOk').click();
+          else if ($('dtModalBg').classList.contains('open')) $('dtModalBg').classList.remove('open');
+        });
 
         $('btnPickSelf').onclick = () => openPick('👤 Chọn tên Thầy/Cô', st.teachers.map((t) => ({ value: t.name, label: t.displayName || t.name, sub: priSubj(t.name) || t.dept || '' })), st.selSelf, false, (v) => {
           st.selSelf = v; $('inpPin4').value = ''; $('dtAuthErr').classList.add('dt-hidden'); renderAuth();
