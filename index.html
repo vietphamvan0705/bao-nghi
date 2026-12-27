@@ -743,48 +743,92 @@
     }
 
     /* Step 2: Visual 6-Column Calendar (T2 -> T7) */
-    .bn-quick-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; min-width: 0; }
-    .bn-qjmp-btn {
-      min-height: 44px;
+    .bn-card.is-step2 .bn-card-body { gap: 8px; }
+    .bn-cal-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
       min-width: 0;
-      padding: 5px 2px;
-      border-radius: 9px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
+    }
+    .bn-quick-jumps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+      min-width: 0;
+      padding: 3px;
+      border-radius: 11px;
+      background: #e8f0fe;
+      border: 1px solid #bfdbfe;
+    }
+    .bn-qjmp-btn {
+      min-height: 33px;
+      min-width: 0;
+      padding: 5px 4px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
       color: #334155;
-      font-size: clamp(11px, 3.3vw, 12.5px);
+      font-size: clamp(11.5px, 3.3vw, 13px);
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 1px;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.14s, color 0.14s, box-shadow 0.14s;
     }
-    .bn-qjmp-sub {
-      font-size: clamp(9px, 2.65vw, 10px);
-      font-weight: 600;
-      color: #64748b;
+    .bn-qjmp-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.72);
+      color: #1e3a8a;
     }
-    .bn-qjmp-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
-    .bn-qjmp-btn.active .bn-qjmp-sub { color: rgba(255, 255, 255, 0.9); }
-    .bn-cal-nav { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: stretch; gap: 4px; width: 100%; min-width: 0; }
-    .bn-cal-nav .bn-btn { width: 100%; min-width: 0; min-height: 36px; padding: 4px 2px; font-size: clamp(10.5px, 3vw, 12px); white-space: nowrap; }
+    .bn-qjmp-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .bn-cal-nav {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) 56px;
+      align-items: center;
+      gap: 3px;
+      width: 100%;
+      min-width: 0;
+      padding: 3px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+    }
+    .bn-cal-nav .bn-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 32px;
+      padding: 4px 2px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #1e40af;
+      font-size: clamp(10.5px, 3vw, 12px);
+      white-space: nowrap;
+    }
+    .bn-cal-nav .bn-btn:hover:not(:disabled) { background: #e2e8f0; }
+    .bn-cal-nav .bn-btn:disabled { opacity: 0.4; }
     .bn-cal-month-title {
       min-width: 0;
       text-align: center;
-      font-size: clamp(10px, 2.85vw, 13px);
+      font-size: clamp(10.5px, 3vw, 13px);
       font-weight: 700;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.15px;
       color: #0f172a;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 6px 3px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 7px;
+      padding: 5px 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -793,11 +837,10 @@
       justify-content: center;
     }
     @media (min-width: 360px) {
-      .bn-quick-jumps { gap: 6px; }
-      .bn-cal-nav { grid-template-columns: 62px minmax(0, 1fr) 62px; gap: 5px; }
+      .bn-cal-nav { grid-template-columns: 62px minmax(0, 1fr) 62px; }
     }
     @media (min-width: 440px) {
-      .bn-cal-nav { grid-template-columns: 80px minmax(0, 1fr) 80px; gap: 6px; }
+      .bn-cal-nav { grid-template-columns: 76px minmax(0, 1fr) 76px; }
     }
     .bn-cal-legend {
       display: flex;
@@ -900,6 +943,7 @@
     .bn-cal-cell.is-selected { background: #1d4ed8 !important; color: #ffffff !important; }
     .bn-cal-cell.is-selected.is-prefer { background: #d97706 !important; color: #ffffff !important; }
     .bn-cal-cell.is-selected .bn-c-num { color: #ffffff !important; }
+    .bn-cal-cell.has-chk { padding-top: 17px; justify-content: center; }
     .bn-cal-cell.is-sent-cell { background: #ecfdf5 !important; box-shadow: inset 0 0 0 1.5px #16a34a; }
     .bn-cal-cell.is-sent-cell .bn-c-num { color: #065f46; }
     .bn-cal-cell.is-sent-cell.is-sent-prefer { background: #fffbeb !important; box-shadow: inset 0 0 0 1.5px #d97706; }
@@ -1362,16 +1406,18 @@
         <h2>📅 Bước 2: Chọn ngày nghỉ</h2>
       </div>
       <div class="bn-card-body">
-        <div class="bn-quick-jumps">
-          <button type="button" class="bn-qjmp-btn" data-jump="this"><span>Tuần này</span><span class="bn-qjmp-sub" id="bnQjmpThisSub">—</span></button>
-          <button type="button" class="bn-qjmp-btn active" data-jump="next"><span>Tuần tới</span><span class="bn-qjmp-sub" id="bnQjmpNextSub">—</span></button>
-          <button type="button" class="bn-qjmp-btn" data-jump="month"><span>Xem tháng</span><span class="bn-qjmp-sub" id="bnQjmpMonthSub">—</span></button>
-        </div>
+        <div class="bn-cal-toolbar">
+          <div class="bn-quick-jumps" role="tablist" aria-label="Chế độ xem lịch">
+            <button type="button" class="bn-qjmp-btn" data-jump="this">Tuần này</button>
+            <button type="button" class="bn-qjmp-btn active" data-jump="next">Tuần tới</button>
+            <button type="button" class="bn-qjmp-btn" data-jump="month">Theo tháng</button>
+          </div>
 
-        <div class="bn-cal-nav">
-          <button type="button" id="btnPrevMonth" class="bn-btn bn-btn-sm" title="Lùi lại">‹ Trước</button>
-          <div class="bn-cal-month-title" id="bnMonthTitle">—</div>
-          <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
+          <div class="bn-cal-nav">
+            <button type="button" id="btnPrevMonth" class="bn-btn bn-btn-sm" title="Lùi lại">‹ Trước</button>
+            <div class="bn-cal-month-title" id="bnMonthTitle">—</div>
+            <button type="button" id="btnNextMonth" class="bn-btn bn-btn-sm" title="Tiến tới">Sau ›</button>
+          </div>
         </div>
 
         <div class="bn-cal-hint">👇 Chạm ngày trên lịch → chọn buổi &amp; lý do → bấm Gửi</div>
@@ -2178,18 +2224,10 @@
       function renderCalendar() {
         const todayDate = parseIso(state.todayIso) || new Date();
         const thisMon = getMondayIso(state.todayIso);
-        const thisSat = addDaysIso(thisMon, 5);
         const nextMon = addDaysIso(thisMon, 7);
-        const nextSat = addDaysIso(nextMon, 5);
-        const defM = getDefaultMonthTarget(state.todayIso);
         const isWeekMode = state.viewMode !== 'month';
 
         if (!state.viewWeekMon || state.viewWeekMon < thisMon) state.viewWeekMon = nextMon;
-
-        $('bnQjmpThisSub').textContent = `${fmtDdMm(thisMon)} – ${fmtDdMm(thisSat)}`;
-        $('bnQjmpNextSub').textContent = `${fmtDdMm(nextMon)} – ${fmtDdMm(nextSat)}`;
-        const showMY = isWeekMode ? defM : { year: state.viewYear, month: state.viewMonth };
-        $('bnQjmpMonthSub').textContent = `Tháng ${showMY.month + 1}/${showMY.year}`;
 
         const minYm = todayDate.getFullYear() * 12 + todayDate.getMonth();
         const curYm = state.viewYear * 12 + state.viewMonth;
@@ -2266,6 +2304,7 @@
               isPast ? 'is-past' : '',
               (wkLocked || entryLocked) && !isPast ? 'is-locked' : '',
               isToday ? 'is-today' : '',
+              existing ? 'has-chk' : '',
               existing && !entryLocked ? 'is-sent-cell' : '',
               existing && !entryLocked && isSentPrefer ? 'is-sent-prefer' : ''
             ].filter(Boolean).join(' ');
