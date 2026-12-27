@@ -43,25 +43,49 @@
       display: flex; flex-direction: column; overflow-x: clip;
     }
     .dt-header {
-      width: 100%; background: linear-gradient(180deg, #1e40af 0%, #2563eb 100%); color: #ffffff;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 10px max(10px, env(safe-area-inset-left, 0px));
-      box-shadow: 0 3px 12px rgba(30, 64, 175, 0.16);
+      width: 100%; max-width: 100%; overflow: hidden;
+      background: linear-gradient(180deg, #1e40af 0%, #2563eb 100%); color: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 13px max(12px, env(safe-area-inset-left, 0px));
+      box-shadow: 0 4px 14px rgba(30, 64, 175, 0.18);
     }
-    .dt-header-inner { width: 100%; max-width: 680px; margin: 0 auto; text-align: center; }
-    .dt-title { margin: 0; font-size: clamp(14.5px, 4.1vw, 17.5px); font-weight: 700; letter-spacing: 0.1px; }
+    .dt-header-inner { width: 100%; max-width: 720px; margin: 0 auto; display: block; min-width: 0; }
+    .dt-header-brand {
+      width: 100%; min-width: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .dt-header-text {
+      width: 100%; min-width: 0; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+    }
+    .dt-org {
+      display: block; width: 100%; min-width: 0;
+      font-size: clamp(12.5px, 3.6vw, 15px); font-weight: 700; line-height: 1.38;
+      padding-top: 2px; letter-spacing: 0.25px; opacity: 0.97;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .dt-title {
+      margin: 0; padding: 3px 0 1px;
+      font-size: clamp(15px, 4.5vw, 19.5px); font-weight: 700; line-height: 1.38;
+      letter-spacing: 0.15px; white-space: nowrap;
+    }
+    .dt-sub {
+      margin: 5px 0 0; text-align: center;
+      font-size: clamp(10.8px, 3vw, 12.5px); line-height: 1.3; opacity: 0.94;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .dt-portal-switch {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
-      margin: 8px auto 0; max-width: 400px; padding: 3px; border-radius: 10px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      margin: 10px auto 0; max-width: 440px; padding: 4px; border-radius: 11px;
       background: rgba(15, 23, 42, 0.2); border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .dt-ps-btn {
-      min-height: 32px; padding: 4px 8px; border: none; border-radius: 8px;
+      min-height: 34px; padding: 5px 8px; border: none; border-radius: 8px;
       background: transparent; color: rgba(255, 255, 255, 0.92);
-      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      font-family: inherit; font-size: clamp(12px, 3.2vw, 13px); font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      text-decoration: none; white-space: nowrap;
+      text-decoration: none; white-space: nowrap; transition: background 0.14s, color 0.14s;
     }
-    .dt-ps-btn.active { background: #ffffff; color: #1e40af; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+    .dt-ps-btn.active { background: #ffffff; color: #1e40af; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16); }
 
     .dt-main {
       width: 100%; max-width: 680px; margin: 0 auto; flex: 1 0 auto;
@@ -429,10 +453,16 @@
   <div class="dt-page">
     <header class="dt-header">
       <div class="dt-header-inner">
-        <h1 class="dt-title" id="dtOrgTitle">THPT SÁNG SƠN • DẠY THAY &amp; ĐỔI GIỜ</h1>
-        <div class="dt-portal-switch" role="navigation">
+        <div class="dt-header-brand">
+          <div class="dt-header-text">
+            <div class="dt-org" id="dtOrgTitle">TRƯỜNG THPT SÁNG SƠN</div>
+            <h1 class="dt-title">DẠY THAY &amp; ĐỔI GIỜ</h1>
+          </div>
+        </div>
+        <p class="dt-sub" id="dtSubLabel">Kê khai tiết dạy thay &amp; đổi giờ theo TKB tuần</p>
+        <div class="dt-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
           <a id="linkSwitchBaoNghi" href="./" class="dt-ps-btn">📝 Báo nghỉ</a>
-          <span class="dt-ps-btn active" aria-current="page">🔄 Dạy thay</span>
+          <span class="dt-ps-btn active" aria-current="page">🔄 Dạy thay / Đổi giờ</span>
         </div>
       </div>
     </header>
@@ -1515,7 +1545,13 @@
         if (Array.isArray(meta.tkbHistory)) st.tkbHistory = meta.tkbHistory;
         if (Array.isArray(meta.recentLeaves)) st.recentLeaves = meta.recentLeaves;
         if (meta.claimedSlots && typeof meta.claimedSlots === 'object') st.claimedSlots = meta.claimedSlots;
-        if (meta.schoolName) $('dtOrgTitle').textContent = `${meta.schoolName.replace(/^Trường\s+/i, '').toUpperCase()} • DẠY THAY & ĐỔI GIỜ`;
+        if (meta.schoolName) $('dtOrgTitle').textContent = String(meta.schoolName).toUpperCase();
+        const subEl = $('dtSubLabel');
+        if (subEl && st.todayIso) {
+          const defWk = defaultWeekMon(st.todayIso, st.tkbSessionName);
+          const defSat = addDays(defWk, 5);
+          subEl.textContent = `Tuần: ${fmtDm(defWk)}/${defWk.slice(0,4)} – ${fmtDm(defSat)}/${defSat.slice(0,4)}`;
+        }
         $('dtClosed').classList.toggle('dt-hidden', st.accepting);
         // Nếu có ô đang chọn mà vừa bị đồng nghiệp khác nhận trên server thì tự bỏ chọn an toàn
         if (st.selMap.size && st.claimedSlots) {
@@ -1531,7 +1567,7 @@
             savedAt: Date.now(),
             meta: {
               today: st.todayIso,
-              schoolName: ($('dtOrgTitle').textContent || '').split('•')[0].trim(),
+              schoolName: ($('dtOrgTitle').textContent || 'TRƯỜNG THPT SÁNG SƠN').trim(),
               accepting: st.accepting,
               lockedWeeks: st.lockedWeeks,
               teachers: st.teachers,
