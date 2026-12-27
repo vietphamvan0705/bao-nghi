@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Báo nghỉ GV</title>
-  <link rel="manifest" href="manifest.json?v=3" />
-  <link rel="apple-touch-icon" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=3" />
-  <link rel="apple-touch-icon" sizes="180x180" href="https://vietphamvan0705.github.io/bao-nghi/icons/apple-touch-icon.png?v=3" />
-  <link rel="apple-touch-icon-precomposed" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=3" />
-  <link rel="icon" type="image/png" sizes="192x192" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=3" />
-  <link rel="shortcut icon" type="image/png" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=3" />
+  <link rel="manifest" href="manifest.json?v=4" />
+  <link rel="apple-touch-icon" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://vietphamvan0705.github.io/bao-nghi/icons/apple-touch-icon.png?v=4" />
+  <link rel="apple-touch-icon-precomposed" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=4" />
+  <link rel="shortcut icon" type="image/png" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
@@ -88,14 +88,46 @@
       display: block;
       min-width: 0;
     }
+    .bn-header-brand {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bn-school-logo-wrap {
+      flex: 0 0 auto;
+      width: clamp(42px, 11.5vw, 50px);
+      height: clamp(42px, 11.5vw, 50px);
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .bn-school-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 50%;
+    }
+    .bn-header-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
     .bn-header-row {
       width: 100%;
       min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 3px;
+      gap: 6px;
+      margin-top: 2px;
     }
     .bn-reload-btn {
       flex: 0 0 auto;
@@ -144,9 +176,9 @@
       text-overflow: ellipsis;
     }
     .bn-sub {
-      margin: 3px 0 0;
+      margin: 6px 0 0;
       font-size: clamp(11px, 3.1vw, 12.5px);
-      opacity: 0.92;
+      opacity: 0.94;
       word-break: break-word;
     }
     .bn-main {
@@ -1235,10 +1267,17 @@
   <div class="bn-page">
   <header class="bn-header">
     <div class="bn-header-inner">
-      <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
-      <div class="bn-header-row">
-        <h1 class="bn-title">📝 ĐĂNG KÝ BÁO NGHỈ</h1>
-        <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
+      <div class="bn-header-brand">
+        <div class="bn-school-logo-wrap" title="Trường THPT Sáng Sơn">
+          <img src="./icons/school-logo.png?v=4" onerror="this.onerror=null;this.src='./bao-nghi-assets/icons/school-logo.png';" alt="Logo Trường THPT Sáng Sơn" class="bn-school-logo" />
+        </div>
+        <div class="bn-header-text">
+          <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
+          <div class="bn-header-row">
+            <h1 class="bn-title">ĐĂNG KÝ BÁO NGHỈ</h1>
+            <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
+          </div>
+        </div>
       </div>
       <p class="bn-sub" id="bnSubLabel">Chọn ngày trực tiếp trên lịch tuần tới hoặc các tháng sắp tới</p>
     </div>
@@ -1466,7 +1505,7 @@
       </div>
       <div class="bn-sent-done-body">
         <div style="display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:11px;padding:8px 10px;">
-          <img src="./icons/icon-192.png" alt="Báo nghỉ GV" style="width:44px;height:44px;border-radius:10px;flex-shrink:0;" />
+          <img src="./icons/icon-192.png?v=4" onerror="this.onerror=null;this.src='./bao-nghi-assets/icons/icon-192.png';" alt="Báo nghỉ GV" style="width:48px;height:48px;border-radius:11px;flex-shrink:0;border:1px solid #cbd5e1;" />
           <div style="font-size:12.5px;color:#334155;line-height:1.35;">
             <strong style="color:#0f172a;font-size:13.5px;">Báo nghỉ GV</strong><br />
             Mở nhanh 1 chạm như ứng dụng, không cần tìm lại link Zalo.
