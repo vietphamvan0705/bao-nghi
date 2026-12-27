@@ -583,7 +583,7 @@
 
           <!-- Bước 2: Lưới TKB cả tuần của GV nghỉ (CHỈ hiện sau khi chọn GV nghỉ) -->
           <div id="dtTkbWrap" class="dt-row dt-hidden">
-            <span class="dt-lbl" id="dtTkbStepLbl">2. Chạm chọn tiết trên TKB tuần</span>
+            <span class="dt-lbl" id="dtTkbStepLbl">2. Chọn tiết dạy thay trên TKB tuần</span>
             <div class="dt-tkb-panel">
               <div class="dt-wk-nav">
                 <button type="button" id="btnWkPrev" class="dt-wk-btn">‹ Trước</button>
@@ -1257,7 +1257,7 @@
         const wt = $('dtWkTitle');
         wt.textContent = wkLocked ? `🔒 ${fmtDm(st.weekMon)}–${fmtDm(wkSat)} (Chốt)` : `Tuần ${fmtDm(st.weekMon)}–${fmtDm(wkSat)}`;
         wt.classList.toggle('is-lock', wkLocked);
-        $('dtTkbStepLbl').textContent = `2. TKB tuần của ${dispT(st.absTea)}`;
+        $('dtTkbStepLbl').textContent = `2. Chọn tiết dạy thay trên TKB tuần của ${dispT(st.absTea)}`;
 
         const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
         const btnNext = $('btnWkNext');
