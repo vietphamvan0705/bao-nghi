@@ -409,13 +409,20 @@
       background: #1d4ed8; border-color: #1e3a8a; color: #ffffff;
     }
     .dt-seg2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .dt-seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .dt-seg3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+      padding: 3px; border-radius: 9px; background: #e8f0fe; border: 1px solid #93c5fd;
+    }
     .dt-seg6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
     .dt-seg-btn {
-      min-height: 28px; padding: 3px 6px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #ffffff; color: #334155; font-family: inherit; font-size: 11.8px; font-weight: 700; cursor: pointer;
+      min-height: 26px; padding: 2px 4px; border-radius: 6px; border: 1px solid #93c5fd;
+      background: #ffffff; color: #1e3a8a; font-family: inherit; font-size: 11.4px; font-weight: 700; cursor: pointer;
+      transition: background 0.14s, color 0.14s, box-shadow 0.14s;
     }
-    .dt-seg-btn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+    .dt-seg-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #1e3a8a; color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
     .dt-per-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
     .dt-per-btn {
       min-height: 28px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #ffffff;
@@ -644,7 +651,7 @@
             <div id="dtManualBox" class="dt-manual dt-hidden">
               <div id="dtManualGridWrap" class="dt-mgrid-wrap"></div>
               <div id="dtManualClsGrid" class="dt-mcls-wrap"></div>
-              <button type="button" id="btnPickAbsSubj" class="dt-picker" style="min-height:30px;font-size:12.5px;padding:3px 9px;">
+              <button type="button" id="btnPickAbsSubj" class="dt-picker">
                 <span class="txt ph" id="dtAbsSubjTxt">Môn nghỉ...</span>
                 <span class="arr">▾</span>
               </button>
@@ -656,7 +663,10 @@
           <div id="dtConfirmWrap" class="dt-confirm-box dt-hidden">
             <div class="dt-sub-inline">
               <span>👤 GV dạy thay: <strong id="dtSubNameInline">—</strong></span>
-              <button type="button" id="btnPickSub" class="dt-text-link">Đổi GV</button>
+              <span style="display:inline-flex;align-items:center;gap:10px;flex-shrink:0;">
+                <button type="button" id="btnClearSel" class="dt-text-link dt-hidden" style="color:#be123c;">Bỏ chọn hết</button>
+                <button type="button" id="btnPickSub" class="dt-text-link">Đổi GV</button>
+              </span>
             </div>
 
             <div id="dtSelList" class="dt-sel-list"></div>
@@ -669,7 +679,8 @@
       <!-- TAB ĐÃ GỬI -->
       <section id="dtHistCard" class="dt-card dt-hidden">
         <div class="dt-card-head is-teal">
-          <strong>📋 Đã gửi (<span id="dtHistCnt">0</span>)</strong>
+          <strong>📋 Đã gửi (<span id="dtHistCnt">0</span> tiết)</strong>
+          <span id="dtHistSubSum" style="font-size:11px;font-weight:700;color:#0f766e;opacity:0.9;"></span>
         </div>
         <div class="dt-card-body">
           <div class="dt-seg3">
@@ -1420,6 +1431,7 @@
           ? `${dispT(st.subTea)}${subRealSubjs.length === 1 ? ' (' + subRealSubjs[0] + ')' : ''}`
           : 'Chưa chọn (chạm để chọn)';
         $('btnPickSub').textContent = 'Đổi GV';
+        $('btnClearSel')?.classList.toggle('dt-hidden', items.length < 2);
 
         // Danh sách tiết đã chọn (luôn bắt buộc tự chọn môn dạy, không mặc định sẵn)
         const selBox = $('dtSelList');
@@ -1577,6 +1589,15 @@
           return true;
         });
         $('dtHistCnt').textContent = String(list.length);
+        const subSumEl = $('dtHistSubSum');
+        if (subSumEl) {
+          const paidN = list.filter((x) => x.category === 'paid_sub').length;
+          const swapN = list.filter((x) => x.category === 'swap_subject').length;
+          const parts = [];
+          if (paidN) parts.push(`${paidN} cùng môn`);
+          if (swapN) parts.push(`${swapN} thay môn`);
+          subSumEl.textContent = parts.join(' • ');
+        }
         const box = $('dtHistList');
         if (!list.length) { box.innerHTML = '<div style="padding:18px;text-align:center;color:#64748b;">Chưa có tiết nào.</div>'; return; }
         box.innerHTML = list.map((e) => {
@@ -1646,6 +1667,11 @@
           const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
           if (maxWk && st.weekMon >= maxWk) return;
           st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); st.mSlots.clear(); st.manualOpen = false; renderForm();
+        };
+
+        $('btnClearSel').onclick = () => {
+          st.selMap.clear();
+          renderForm();
         };
 
         $('btnPickSub').onclick = () => {
