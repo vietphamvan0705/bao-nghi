@@ -3618,10 +3618,24 @@
             reqBody.phoneLast4 = String(savedAuth.pin || '');
           }
           const meta = await callApi(reqBody);
-          $('bnSyncPill')?.classList.add('bn-hidden');
           if (!meta || !meta.ok) {
+            $('bnSyncPill')?.classList.add('bn-hidden');
             if (!renderedFromCache) showFatal((meta && meta.error) || 'Không tải được dữ liệu biểu mẫu báo nghỉ.');
             return;
+          }
+          {
+            const pill = $('bnSyncPill');
+            const pTxt = pill ? pill.querySelector('span:last-child') : null;
+            if (pill && renderedFromCache) {
+              if (pTxt) pTxt.textContent = '✓ Đã cập nhật dữ liệu mới nhất';
+              pill.classList.remove('bn-hidden');
+              setTimeout(() => {
+                pill.classList.add('bn-hidden');
+                if (pTxt) pTxt.textContent = 'Đang cập nhật dữ liệu mới...';
+              }, 1500);
+            } else if (pill) {
+              pill.classList.add('bn-hidden');
+            }
           }
 
           applyBnMeta(meta);
