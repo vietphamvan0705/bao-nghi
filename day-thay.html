@@ -700,6 +700,10 @@
   <!-- Thanh chân trang cố định (khít 100% iOS) -->
   <nav class="dt-bottom-bar" aria-label="Thanh tiện ích">
     <div class="dt-bottom-inner">
+      <button type="button" id="btnNavBack" class="dt-bnav dt-hidden" title="Quay lại">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Quay lại</span>
+      </button>
       <button type="button" id="btnNavForm" class="dt-bnav is-active dt-hidden">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         <span>Nhập tiết</span>
@@ -1132,6 +1136,7 @@
         $('dtMeTitle').textContent = `👤 Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
         $('btnShare').classList.add('dt-hidden');
         $('btnReload').classList.add('dt-hidden');
+        $('btnNavBack').classList.remove('dt-hidden');
         $('btnNavForm').classList.toggle('dt-hidden', !st.accepting);
         $('btnNavHist').classList.remove('dt-hidden');
         $('btnNavRef').classList.remove('dt-hidden');
@@ -1150,7 +1155,7 @@
         try { localStorage.removeItem(SAVED_AUTH_KEY); sessionStorage.removeItem(SESSION_AUTH_KEY); } catch (_) {}
         $('dtFormCard').classList.add('dt-hidden'); $('dtHistCard').classList.add('dt-hidden');
         $('dtOkMsg').classList.add('dt-hidden'); $('dtErrMsg').classList.add('dt-hidden');
-        $('btnNavForm').classList.add('dt-hidden'); $('btnNavHist').classList.add('dt-hidden'); $('btnNavRef').classList.add('dt-hidden');
+        $('btnNavBack').classList.add('dt-hidden'); $('btnNavForm').classList.add('dt-hidden'); $('btnNavHist').classList.add('dt-hidden'); $('btnNavRef').classList.add('dt-hidden');
         $('btnShare').classList.remove('dt-hidden'); $('btnReload').classList.remove('dt-hidden');
         $('inpPin4').value = '';
         $('dtAuthCard').classList.remove('dt-hidden');
@@ -1731,6 +1736,15 @@
 
         $('btnSend').onclick = sendEntries;
         document.querySelectorAll('[data-hs]').forEach((b) => { b.onclick = () => { st.histScope = b.dataset.hs; renderHist(); }; });
+        $('btnNavBack').onclick = () => {
+          if (st.tab === 'hist' && st.accepting) {
+            switchTab('form');
+            return;
+          }
+          if (st.me && st.me.name) st.selSelf = st.me.name;
+          logoutToAuth();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
         $('btnNavForm').onclick = () => switchTab('form');
         $('btnNavHist').onclick = () => switchTab('hist');
         $('btnNavRef').onclick = async () => {
