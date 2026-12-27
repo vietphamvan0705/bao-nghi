@@ -779,20 +779,21 @@
     .bn-identity-dept { width: 100%; font-size: 12.5px; color: #1e40af; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bn-sent-jump-bar {
       width: 100%;
-      border: none;
-      border-top: 1px solid #99f6e4;
+      border: 1px solid #5eead4;
+      border-radius: 13px;
       background: linear-gradient(90deg, #f0fdfa 0%, #ccfbf1 100%);
       color: #0f766e;
-      padding: 7px 12px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
       font-family: inherit;
-      font-size: clamp(12px, 3.3vw, 13px);
+      font-size: clamp(12.5px, 3.4vw, 13.5px);
       font-weight: 700;
       text-align: left;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.1);
     }
     .bn-sent-jump-bar:hover { background: #ccfbf1; }
     .bn-sent-jump-pill {
@@ -1549,10 +1550,6 @@
         </div>
         <button type="button" id="btnChangeTeacher" class="bn-btn bn-btn-sm">Đổi GV</button>
       </div>
-      <button type="button" id="btnJumpSent" class="bn-sent-jump-bar bn-hidden">
-        <span id="bnJumpSentText">📋 Đã gửi 0 ngày nghỉ</span>
-        <span class="bn-sent-jump-pill">Xem ↓</span>
-      </button>
     </section>
 
     <div id="bnNoPhonePrivacyBox" class="bn-banner is-info bn-hidden">🔒 Để bảo mật, lịch sử đăng ký cũ chỉ hiển thị khi đã xác thực 4 số cuối SĐT trong danh bạ trường. Thầy/Cô vẫn có thể đăng ký ngày nghỉ mới bên dưới.</div>
@@ -1595,6 +1592,11 @@
       </div>
     </section>
 
+    <button type="button" id="btnJumpSent" class="bn-sent-jump-bar bn-hidden">
+      <span id="bnJumpSentText">📋 Đã gửi 0 ngày nghỉ</span>
+      <span class="bn-sent-jump-pill">Xem ›</span>
+    </button>
+
     <!-- Lịch nghỉ sắp tới đã gửi -->
     <section id="bnMyEntriesCard" class="bn-card is-sent-card bn-hidden">
       <div class="bn-card-head">
@@ -1619,6 +1621,10 @@
 
   <nav class="bn-bottom-bar" aria-label="Thanh tiện ích nhanh">
     <div class="bn-bottom-inner">
+      <button type="button" id="btnNavBackStep1" class="bn-bnav-btn bn-hidden" title="Quay lại Bước 1 (giữ nguyên GV đã chọn)">
+        <span class="bn-bnav-ico">‹</span>
+        <span>Quay lại</span>
+      </button>
       <button type="button" id="btnNavPickDay" class="bn-bnav-btn is-active bn-hidden" title="Chuyển nhanh tới lịch chọn ngày nghỉ">
         <span class="bn-bnav-ico">📅</span>
         <span>Chọn ngày</span>
@@ -2273,6 +2279,7 @@
         $('bnIdDept').textContent = t.dept ? (/^tổ\s/i.test(t.dept) ? t.dept : `Tổ ${t.dept}`) : 'Giáo viên nhà trường';
         $('btnSharePage')?.classList.add('bn-hidden');
         $('btnReloadPage')?.classList.add('bn-hidden');
+        $('btnNavBackStep1')?.classList.remove('bn-hidden');
         $('btnNavPickDay')?.classList.toggle('bn-hidden', !state.accepting);
         $('btnNavSentList')?.classList.remove('bn-hidden');
         $('bnNoPhonePrivacyBox').classList.toggle('bn-hidden', !state.hideHistoryNoPhone);
@@ -2863,6 +2870,7 @@
           state.selectedDept = '';
           state.myEntries = [];
           $('bnIdentityCard').classList.add('bn-hidden');
+          $('btnNavBackStep1')?.classList.add('bn-hidden');
           $('btnNavPickDay')?.classList.add('bn-hidden');
           $('btnNavSentList')?.classList.add('bn-hidden');
           $('bnNavSentBadge')?.classList.add('bn-hidden');
@@ -3086,6 +3094,25 @@
         $('btnInstallOk')?.addEventListener('click', closeInstallModal);
         installBg?.addEventListener('click', (e) => { if (e.target === installBg) closeInstallModal(); });
 
+        $('btnNavBackStep1')?.addEventListener('click', () => {
+          $('bnIdentityCard').classList.add('bn-hidden');
+          $('btnNavBackStep1')?.classList.add('bn-hidden');
+          $('btnNavPickDay')?.classList.add('bn-hidden');
+          $('btnNavSentList')?.classList.add('bn-hidden');
+          $('btnNavSentBadge')?.classList.add('bn-hidden');
+          $('btnSharePage')?.classList.remove('bn-hidden');
+          $('btnReloadPage')?.classList.remove('bn-hidden');
+          $('btnJumpSent')?.classList.add('bn-hidden');
+          $('bnNoPhonePrivacyBox').classList.add('bn-hidden');
+          $('bnMyEntriesCard').classList.add('bn-hidden');
+          $('bnStepPick').classList.add('bn-hidden');
+          $('bnSubmitResult').classList.add('bn-hidden');
+          $('bnStepAuth').classList.remove('bn-hidden');
+          $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
+          renderStep1Triggers();
+          updateAuthStepForSelection(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
         $('btnNavPickDay')?.addEventListener('click', () => setStep2Tab('pick'));
         $('btnNavSentList')?.addEventListener('click', () => setStep2Tab('sent'));
 
