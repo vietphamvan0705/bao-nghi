@@ -1585,30 +1585,11 @@
 
       // ==================== EVENTS ====================
       function buildAbsPickerSections() {
-        const wkSat = addDays(st.weekMon, 5);
-        const lvByTea = new Map();
-        (st.recentLeaves || []).forEach((lv) => {
-          if (!lv || !lv.t || lv.d < st.weekMon || lv.d > wkSat) return;
-          if (!lvByTea.has(lv.t)) lvByTea.set(lv.t, []);
-          lvByTea.get(lv.t).push(lv);
-        });
-
-        const pinned = [];
-        const rest = [];
-        st.teachers.forEach((t) => {
-          const lvs = lvByTea.get(t.name);
-          const subj = priSubj(t.name);
-          if (lvs && lvs.length) {
-            const dates = Array.from(new Set(lvs.map((x) => fmtDm(x.d)))).slice(0, 2).join(', ');
-            pinned.push({ value: t.name, label: t.displayName || t.name, sub: `📋 Báo nghỉ (${dates})`, pinKind: 'work' });
-          } else {
-            rest.push({ value: t.name, label: t.displayName || t.name, sub: subj });
-          }
-        });
-        const sections = [];
-        if (pinned.length) sections.push({ title: '📌 Có đơn Báo nghỉ tuần này', items: pinned });
-        sections.push({ title: pinned.length ? 'Danh sách Giáo viên khác' : '', items: rest });
-        return sections;
+        return st.teachers.map((t) => ({
+          value: t.name,
+          label: t.displayName || t.name,
+          sub: priSubj(t.name)
+        }));
       }
 
       function wire() {
