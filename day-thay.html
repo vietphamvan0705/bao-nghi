@@ -275,41 +275,50 @@
       color: #1e40af; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
-    /* Confirm / Selection box (chỉ hiện khi đã chọn >= 1 tiết) */
+    /* Confirm / Selection box (siêu gọn, chỉ hiện khi đã chọn >= 1 tiết) */
     .dt-confirm-box {
-      padding: 10px; border-radius: 12px; background: #f8fbff; border: 1px solid #bfdbfe;
-      display: flex; flex-direction: column; gap: 9px;
+      padding: 5px; border-radius: 10px; background: #f8fbff; border: 1px solid #bfdbfe;
+      display: flex; flex-direction: column; gap: 4px;
     }
-    .dt-sel-list { display: flex; flex-direction: column; gap: 6px; }
+    .dt-sel-list { display: flex; flex-direction: column; gap: 4px; }
     .dt-sel-item {
-      padding: 7px 9px; border-radius: 9px; background: #ffffff; border: 1px solid #cbd5e1;
-      display: flex; flex-direction: column; gap: 5px;
+      padding: 4px 6px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1;
+      display: flex; flex-direction: column; gap: 3px;
     }
     .dt-sel-item.is-need-subj {
       border-color: #fda4af; background: #fff5f7;
     }
-    .dt-sel-meta.is-need-subj { color: #be123c; font-weight: 700; }
+    .dt-sel-tag {
+      font-size: 10.2px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .dt-sel-tag.is-need { background: #ffe4e6; color: #be123c; }
+    .dt-sel-tag.is-swap { background: #f3efff; color: #5b21b6; }
+    .dt-sel-tag.is-paid { background: #e6f7f5; color: #0f766e; }
     .dt-sel-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 12.6px; font-weight: 700; color: #0f172a;
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      font-size: 11.6px; font-weight: 700; color: #0f172a; line-height: 1.15;
     }
-    .dt-sel-meta { font-size: 11.6px; color: #475569; font-weight: 500; }
+    .dt-sel-top-l {
+      display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; flex-wrap: wrap;
+    }
     .dt-sel-rm {
-      border: none; background: #fff1f2; color: #be123c; width: 22px; height: 22px;
-      border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      border: none; background: #fff1f2; color: #be123c; width: 20px; height: 20px;
+      border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .dt-multi-subj { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-    .dt-ms-lbl { font-size: 11.2px; color: #475569; font-weight: 600; }
+    .dt-multi-subj { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .dt-ms-lbl { font-size: 10.8px; color: #475569; font-weight: 600; }
     .dt-ms-pill {
-      padding: 3px 9px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc;
-      color: #334155; font-family: inherit; font-size: 11.8px; font-weight: 700; cursor: pointer;
+      padding: 1.5px 7px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc;
+      color: #334155; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1.25;
     }
     .dt-ms-pill.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
 
     .dt-sub-inline {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 9px; border-radius: 9px; background: #ffffff; border: 1px solid #cbd5e1;
-      font-size: 12.5px; color: #334155;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 3px 7px; border-radius: 7px; background: #ffffff; border: 1px solid #cbd5e1;
+      font-size: 11.6px; color: #334155; line-height: 1.2;
     }
     .dt-sub-inline strong { color: #1e3a8a; }
 
@@ -387,11 +396,11 @@
 
     /* Status line */
     .dt-status-line {
-      padding: 7px 10px; border-radius: 9px; font-size: 12.6px; font-weight: 700;
-      border: 1px solid #cbd5e1; text-align: center; line-height: 1.35;
+      padding: 4px 7px; border-radius: 8px; font-size: 11.4px; font-weight: 700;
+      border: 1px solid #cbd5e1; text-align: center; line-height: 1.18;
     }
     .dt-status-sub {
-      display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; opacity: 0.92;
+      display: block; margin-top: 1px; font-size: 10.4px; font-weight: 500; opacity: 0.92;
     }
     .dt-status-line.is-paid { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
     .dt-status-line.is-swap { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
@@ -623,7 +632,7 @@
 
             <div id="dtSelList" class="dt-sel-list"></div>
             <div id="dtStatusLine" class="dt-status-line is-paid dt-hidden"></div>
-            <button type="button" id="btnSend" class="dt-btn dt-btn-primary" disabled>✓ Xác nhận gửi</button>
+            <button type="button" id="btnSend" class="dt-btn dt-btn-primary" style="min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:9px;" disabled>✓ Xác nhận gửi</button>
           </div>
         </div>
       </section>
@@ -1389,22 +1398,20 @@
         selBox.innerHTML = items.map((it) => {
           const isMissing = needPickSubj && !it.subSubject;
           const isSwap = !isMissing && it.category === 'swap_subject';
+          const tagCls = isMissing ? 'is-need' : (isSwap ? 'is-swap' : 'is-paid');
           const tagTxt = isMissing
-            ? 'Chưa chọn môn dạy — chạm chọn bên dưới'
-            : (isSwap
-              ? `Thay môn (${it.subSubject || '—'} thay ${it.absentSubject || '—'})`
-              : `Cùng môn (${it.absentSubject || it.subSubject || '—'})`);
+            ? 'Chưa chọn môn'
+            : (isSwap ? 'Thay môn' : 'Cùng môn');
           const baseOpts = needPickSubj ? subRealSubjs.slice() : (subRealSubjs.length ? [subRealSubjs[0]] : []);
           if (it.subSubject && !baseOpts.some((s) => normSubj(s) === normSubj(it.subSubject))) {
             baseOpts.push(it.subSubject);
           }
-          const subjRowHtml = `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn dạy:</span>`
+          const subjRowHtml = `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn:</span>`
             + baseOpts.map((s) => `<button type="button" class="dt-ms-pill${it.subSubject && normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')
             + `<button type="button" class="dt-ms-pill" data-other-k="${esc(it.key)}">Môn khác ▾</button>`
             + `</div>`;
           return `<div class="dt-sel-item${isMissing ? ' is-need-subj' : ''}" data-item-k="${esc(it.key)}">`
-            + `<div class="dt-sel-top"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
-            + `<div class="dt-sel-meta${isMissing ? ' is-need-subj' : ''}">${esc(tagTxt)}</div>`
+            + `<div class="dt-sel-top"><span class="dt-sel-top-l"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • ${esc(it.className)}</span><span class="dt-sel-tag ${tagCls}">${esc(tagTxt)}</span></span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
             + subjRowHtml
             + `</div>`;
         }).join('');
