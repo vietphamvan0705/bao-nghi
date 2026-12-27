@@ -93,12 +93,12 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: clamp(9px, 2.8vw, 13px);
     }
     .bn-school-logo-wrap {
       flex: 0 0 auto;
-      width: clamp(42px, 11.5vw, 50px);
-      height: clamp(42px, 11.5vw, 50px);
+      width: clamp(48px, 13.5vw, 58px);
+      height: clamp(48px, 13.5vw, 58px);
       border-radius: 50%;
       background: #ffffff;
       padding: 2px;
@@ -119,6 +119,9 @@
     .bn-header-text {
       flex: 1 1 auto;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .bn-header-row {
       width: 100%;
@@ -127,18 +130,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-top: 2px;
     }
     .bn-reload-btn {
       flex: 0 0 auto;
-      min-height: 30px;
-      padding: 4px 10px;
+      min-height: 26px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.55);
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -151,11 +153,9 @@
     .bn-reload-btn:active { transform: scale(0.96); }
     .bn-reload-btn:disabled { opacity: 0.65; cursor: wait; }
     .bn-org {
-      display: block;
-      width: 100%;
-      max-width: 100%;
+      flex: 1 1 auto;
       min-width: 0;
-      font-size: clamp(9.5px, 2.75vw, 11px);
+      font-size: clamp(9.5px, 2.75vw, 11.5px);
       font-weight: 700;
       letter-spacing: 0.3px;
       opacity: 0.92;
@@ -165,21 +165,23 @@
       text-overflow: ellipsis;
     }
     .bn-title {
-      flex: 1 1 auto;
-      min-width: 0;
-      margin: 0;
-      font-size: clamp(13.5px, 4.1vw, 18.5px);
+      margin: 2px 0 0;
+      font-size: clamp(14.5px, 4.3vw, 19px);
       font-weight: 700;
-      letter-spacing: 0.1px;
+      line-height: 1.2;
+      letter-spacing: 0.15px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .bn-sub {
-      margin: 6px 0 0;
-      font-size: clamp(11px, 3.1vw, 12.5px);
+      margin: 3px 0 0;
+      font-size: clamp(10.8px, 3vw, 12.5px);
+      line-height: 1.3;
       opacity: 0.94;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .bn-main {
       display: block;
@@ -1272,14 +1274,14 @@
           <img src="./icons/school-logo.png?v=4" onerror="this.onerror=null;this.src='./bao-nghi-assets/icons/school-logo.png';" alt="Logo Trường THPT Sáng Sơn" class="bn-school-logo" />
         </div>
         <div class="bn-header-text">
-          <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
           <div class="bn-header-row">
-            <h1 class="bn-title">ĐĂNG KÝ BÁO NGHỈ</h1>
+            <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
             <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
           </div>
+          <h1 class="bn-title">ĐĂNG KÝ BÁO NGHỈ</h1>
+          <p class="bn-sub" id="bnSubLabel">Đăng ký ngày nghỉ dự kiến trên lịch tuần / tháng</p>
         </div>
       </div>
-      <p class="bn-sub" id="bnSubLabel">Chọn ngày trực tiếp trên lịch tuần tới hoặc các tháng sắp tới</p>
     </div>
   </header>
 
