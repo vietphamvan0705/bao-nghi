@@ -45,7 +45,7 @@
       padding: 0;
       width: 100%;
       max-width: 100%;
-      background: var(--bg);
+      background: #1e3a8a;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
       overscroll-behavior: none;
@@ -72,6 +72,7 @@
       max-width: 100%;
       min-height: 100vh;
       min-height: -webkit-fill-available;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
@@ -1410,8 +1411,8 @@
       z-index: 9500;
       background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
       border-top: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.16);
-      padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(12px, calc(env(safe-area-inset-bottom, 0px) - 10px)) max(8px, env(safe-area-inset-left, 0px));
+      box-shadow: 0 60px 0 0 #1e3a8a, 0 -6px 20px rgba(15, 23, 42, 0.16);
+      padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(12px, calc(env(safe-area-inset-bottom, 0px) - 6px)) max(8px, env(safe-area-inset-left, 0px));
     }
     .bn-bottom-bar::after {
       content: "";
