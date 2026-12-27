@@ -618,7 +618,7 @@
           <div class="dt-row">
             <span class="dt-lbl">1. Chọn Giáo viên nghỉ dạy</span>
             <button type="button" id="btnPickAbs" class="dt-picker">
-              <span class="txt ph" id="dtAbsTxt">Chạm chọn GV nghỉ để hiện TKB tuần...</span>
+              <span class="txt ph" id="dtAbsTxt">Chạm chọn GV nghỉ dạy để hiện TKB tuần...</span>
               <span class="arr">▾</span>
             </button>
           </div>
@@ -1278,7 +1278,7 @@
         const absSubj = priSubj(st.absTea);
         $('dtAbsTxt').textContent = hasAbs
           ? `${dispT(st.absTea)}${absSubj ? ' (' + absSubj + ')' : ''}`
-          : 'Chạm chọn GV nghỉ để hiện TKB tuần...';
+          : 'Chạm chọn GV nghỉ dạy để hiện TKB tuần...';
         $('dtAbsTxt').classList.toggle('ph', !hasAbs);
         $('btnPickAbs').classList.toggle('has-val', hasAbs);
 
