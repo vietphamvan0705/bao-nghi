@@ -1466,28 +1466,40 @@
       background: #eff6ff;
       border-color: #bfdbfe;
     }
-    /* Hai nút Bước 1: dạng nút viên thuốc ngang cân đều 50/50 sắc nét */
+    /* Hai nút Bước 1: tối giản chuẩn iOS — không khung hộp, chung tông xanh dương đồng bộ đầu trang, có vạch chia dọc mảnh giữa */
     .bn-bnav-btn.is-pill {
       flex-direction: row;
-      min-height: 42px;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
+      min-height: 44px;
+      height: 44px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #1e40af;
       gap: 7px;
       font-size: 13.5px;
     }
-    .bn-bnav-btn.is-share {
-      background: #f0fdfa;
-      border-color: #99f6e4;
-      color: #0f766e;
-    }
-    .bn-bnav-btn.is-share:hover { background: #ccfbf1; color: #115e59; }
+    .bn-bnav-btn.is-share,
     .bn-bnav-btn.is-reload {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: #1d4ed8;
+      background: transparent;
+      border: none;
+      color: #1e40af;
     }
-    .bn-bnav-btn.is-reload:hover { background: #dbeafe; color: #1e40af; }
+    .bn-bnav-btn.is-share:hover,
+    .bn-bnav-btn.is-reload:hover {
+      background: #f1f5f9;
+      color: #1e3a8a;
+    }
+    .bn-bnav-btn.is-reload::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 22%;
+      bottom: 22%;
+      width: 1px;
+      background: #e2e8f0;
+      pointer-events: none;
+    }
     .bn-bnav-btn:disabled { opacity: 0.55; cursor: wait; }
     .bn-bnav-ico {
       display: inline-flex;
