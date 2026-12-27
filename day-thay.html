@@ -266,6 +266,10 @@
       padding: 7px 9px; border-radius: 9px; background: #ffffff; border: 1px solid #cbd5e1;
       display: flex; flex-direction: column; gap: 5px;
     }
+    .dt-sel-item.is-need-subj {
+      border-color: #fda4af; background: #fff5f7;
+    }
+    .dt-sel-meta.is-need-subj { color: #be123c; font-weight: 700; }
     .dt-sel-top {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 12.6px; font-weight: 700; color: #0f172a;
@@ -569,8 +573,8 @@
           <!-- Khối xác nhận (CHỈ hiện sau khi đã chạm ít nhất 1 tiết) -->
           <div id="dtConfirmWrap" class="dt-confirm-box dt-hidden">
             <div class="dt-sub-inline">
-              <span>👤 Dạy thay: <strong id="dtSubNameInline">—</strong></span>
-              <button type="button" id="btnPickSub" class="dt-text-link">Nhập hộ?</button>
+              <span>👤 GV dạy thay: <strong id="dtSubNameInline">—</strong></span>
+              <button type="button" id="btnPickSub" class="dt-text-link">Đổi GV</button>
             </div>
 
             <div id="dtSelList" class="dt-sel-list"></div>
@@ -637,6 +641,17 @@
         <input type="text" id="inpModalSearch" class="dt-input" placeholder="🔍 Gõ tên không dấu để tìm..." autocomplete="off" />
       </div>
       <div id="dtModalList" class="dt-pick-list"></div>
+    </div>
+  </div>
+
+  <!-- Popup Thông báo (nhắc chọn môn cho GV dạy nhiều môn) -->
+  <div id="dtAlertBg" class="dt-modal-bg" role="dialog" aria-modal="true">
+    <div class="dt-modal-card" style="max-width:360px;">
+      <div class="dt-modal-head"><strong id="dtAlertTitle">Thông báo</strong></div>
+      <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
+        <div id="dtAlertTxt" style="font-size:13.5px;color:#1e293b;line-height:1.45;"></div>
+        <button type="button" id="btnAlertOk" class="dt-btn dt-btn-primary" style="min-height:42px;font-size:14.5px;">Đã hiểu</button>
+      </div>
     </div>
   </div>
 
@@ -967,6 +982,18 @@
         });
       }
 
+      function alertBox(title, htmlBody) {
+        return new Promise((res) => {
+          $('dtAlertTitle').textContent = title || 'Thông báo';
+          $('dtAlertTxt').innerHTML = htmlBody || '';
+          const bg = $('dtAlertBg');
+          bg.classList.add('open');
+          const done = () => { bg.classList.remove('open'); $('btnAlertOk').onclick = bg.onclick = null; res(); };
+          $('btnAlertOk').onclick = done;
+          bg.onclick = (e) => { if (e.target === bg) done(); };
+        });
+      }
+
       // ==================== AUTH ====================
       function renderAuth() {
         const t = findT(st.selSelf);
@@ -1146,9 +1173,13 @@
           String(a.date).localeCompare(String(b.date)) ||
           (a.session === b.session ? a.period - b.period : (a.session === 'Sáng' ? -1 : 1))
         );
+        const subRealSubjs = realSubjectsOf(st.subTea);
+        const needPickSubj = subRealSubjs.length >= 2;
         list.forEach((it) => {
           const absSubj = it.absentSubject || priSubj(st.absTea);
-          const subSubj = it.subSubjectOverride || guessSubSubject(st.subTea, it.className, absSubj);
+          const subSubj = needPickSubj
+            ? (it.subSubjectOverride || '')
+            : (it.subSubjectOverride || subRealSubjs[0] || '');
           const cat = inferCat(absSubj, st.subTea, subSubj);
           out.push({
             key: slotKey(it.date, it.session, it.period, it.className),
@@ -1258,21 +1289,26 @@
         $('dtSubNameInline').textContent = st.subTea
           ? `${dispT(st.subTea)}${subRealSubjs.length === 1 ? ' (' + subRealSubjs[0] + ')' : ''}`
           : 'Chưa chọn (chạm để chọn)';
-        $('btnPickSub').textContent = (st.me && st.subTea === st.me.name) ? 'Nhập hộ?' : 'Đổi GV';
+        $('btnPickSub').textContent = 'Đổi GV';
 
-        // Danh sách tiết đã chọn (nếu GV thay dạy >= 2 môn thật -> hiện nút đổi nhanh môn ngay trên tiết)
+        // Danh sách tiết đã chọn (nếu GV thay dạy >= 2 môn -> bắt buộc tự chọn môn, không mặc định sẵn)
         const selBox = $('dtSelList');
+        const needPickSubj = subRealSubjs.length >= 2;
+        const missingSubjItems = needPickSubj ? items.filter((it) => !it.subSubject) : [];
         selBox.innerHTML = items.map((it) => {
-          const isSwap = it.category === 'swap_subject';
-          const tagTxt = isSwap
-            ? `Thay môn (${it.subSubject || '—'} thay ${it.absentSubject || '—'})`
-            : `Cùng môn (${it.absentSubject || it.subSubject || '—'})`;
-          const multiHtml = (subRealSubjs.length >= 2)
-            ? `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn dạy:</span>${subRealSubjs.map((s) => `<button type="button" class="dt-ms-pill${normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
+          const isMissing = needPickSubj && !it.subSubject;
+          const isSwap = !isMissing && it.category === 'swap_subject';
+          const tagTxt = isMissing
+            ? '⚠️ Chưa chọn môn dạy — chạm chọn bên dưới'
+            : (isSwap
+              ? `Thay môn (${it.subSubject || '—'} thay ${it.absentSubject || '—'})`
+              : `Cùng môn (${it.absentSubject || it.subSubject || '—'})`);
+          const multiHtml = needPickSubj
+            ? `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn dạy:</span>${subRealSubjs.map((s) => `<button type="button" class="dt-ms-pill${it.subSubject && normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
             : '';
-          return `<div class="dt-sel-item">`
+          return `<div class="dt-sel-item${isMissing ? ' is-need-subj' : ''}" data-item-k="${esc(it.key)}">`
             + `<div class="dt-sel-top"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
-            + `<div class="dt-sel-meta">${esc(tagTxt)}</div>`
+            + `<div class="dt-sel-meta${isMissing ? ' is-need-subj' : ''}">${esc(tagTxt)}</div>`
             + multiHtml
             + `</div>`;
         }).join('');
@@ -1302,6 +1338,9 @@
           slEl.classList.add('is-block');
           slEl.textContent = '⚠️ Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.';
           canSend = false;
+        } else if (missingSubjItems.length > 0) {
+          slEl.classList.add('is-mix');
+          slEl.textContent = `👆 Chạm chọn môn dạy (${subRealSubjs.join(' / ')}) cho ${missingSubjItems.length} tiết trước khi gửi.`;
         } else if (swapItems.length === items.length) {
           slEl.classList.add('is-swap');
           slEl.textContent = `🟣 Thay môn (${swapItems.length} tiết) — Tính giờ cho GV dạy thay & trừ tiến độ GV nghỉ`;
@@ -1321,6 +1360,22 @@
       async function sendEntries() {
         const items = buildPayloadItems();
         if (!items.length) return;
+        const subRealSubjs = realSubjectsOf(st.subTea);
+        if (subRealSubjs.length >= 2) {
+          const missing = items.filter((it) => !it.subSubject);
+          if (missing.length) {
+            const lines = missing.map((it) => `• <strong>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</strong>`).join('<br>');
+            await alertBox(
+              '⚠️ Cần chọn môn dạy trước khi gửi',
+              `<div>Thầy/Cô <strong>${esc(dispT(st.subTea))}</strong> dạy nhiều môn (<strong>${esc(subRealSubjs.join(', '))}</strong>) nên vui lòng chọn rõ môn đã dạy cho tiết:</div>`
+              + `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:#fff5f7;border:1px solid #fecdd3;color:#9f1239;">${lines}</div>`
+              + `<div style="margin-top:8px;font-size:12.5px;color:#475569;">Chạm vào tên môn ngay bên dưới từng tiết rồi bấm gửi lại nhé.</div>`
+            );
+            const firstEl = document.querySelector(`[data-item-k="${missing[0].key}"]`);
+            if (firstEl && typeof firstEl.scrollIntoView === 'function') firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+        }
         const btn = $('btnSend'); btn.disabled = true; btn.textContent = '⏳ Đang gửi...';
         $('dtOkMsg').classList.add('dt-hidden'); $('dtErrMsg').classList.add('dt-hidden');
         try {
