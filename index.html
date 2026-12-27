@@ -3034,11 +3034,11 @@
         $('btnPickTeacher').addEventListener('click', openTeacherModal);
         $('btnDeptModalClose').addEventListener('click', closeDeptModal);
         $('bnDeptModalBg').addEventListener('click', (e) => {
-          if (e.target === $('bnDeptModalBg') || !e.target.closest('.bn-day-modal-card')) closeDeptModal();
+          if (e.target === $('bnDeptModalBg') || !e.target.closest('.bn-pick-modal-card')) closeDeptModal();
         });
         $('btnTeaModalClose').addEventListener('click', closeTeacherModal);
         $('bnTeaModalBg').addEventListener('click', (e) => {
-          if (e.target === $('bnTeaModalBg') || !e.target.closest('.bn-day-modal-card')) closeTeacherModal();
+          if (e.target === $('bnTeaModalBg') || !e.target.closest('.bn-pick-modal-card')) closeTeacherModal();
         });
         $('btnSwitchDeptInModal').addEventListener('click', () => {
           closeTeacherModal();
