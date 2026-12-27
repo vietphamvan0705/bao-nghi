@@ -1427,7 +1427,7 @@
             + `<button type="button" class="dt-ms-pill" data-other-k="${esc(it.key)}">${otherLbl}</button>`
             + `</div>`;
           return `<div class="dt-sel-item${isMissing ? ' is-need-subj' : ''}" data-item-k="${esc(it.key)}">`
-            + `<div class="dt-sel-top"><span class="dt-sel-top-l"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • ${esc(it.className)}</span><span class="dt-sel-tag ${tagCls}">${esc(tagTxt)}</span></span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
+            + `<div class="dt-sel-top"><span class="dt-sel-top-l"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} (tiết ${it.period}) • ${esc(it.className)}</span><span class="dt-sel-tag ${tagCls}">${esc(tagTxt)}</span></span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
             + subjRowHtml
             + `</div>`;
         }).join('');
@@ -1498,7 +1498,7 @@
         const subRealSubjs = realSubjectsOf(st.subTea);
         const missing = items.filter((it) => !it.subSubject);
         if (missing.length) {
-          const lines = missing.map((it) => `• <strong>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</strong>`).join('<br>');
+          const lines = missing.map((it) => `• <strong>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} (tiết ${it.period}) • Lớp ${esc(it.className)}</strong>`).join('<br>');
           const lead = subRealSubjs.length >= 2
             ? `Thầy/Cô <strong>${esc(dispT(st.subTea))}</strong> dạy nhiều môn (<strong>${esc(subRealSubjs.join(', '))}</strong>) nên vui lòng chọn rõ môn đã dạy cho tiết:`
             : `Vui lòng chọn rõ <strong>môn đã dạy</strong> cho tiết bên dưới trước khi gửi:`;
@@ -1573,7 +1573,7 @@
           const pair = e.category === 'absent_only'
             ? `${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')}) — Nghỉ dạy`
             : `${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')}) → ${esc(e.subDisplay || e.subTeacher)} (${esc(e.subSubject || '—')})`;
-          return `<div class="dt-hcard"><div class="dt-hcard-head ${cls}"><span>${DAY_SHORT[(e.dow || 2) - 1]} ${fmtDm(e.date)} • ${esc(e.session)} T${e.period} • ${esc(e.className)}</span>`
+          return `<div class="dt-hcard"><div class="dt-hcard-head ${cls}"><span>${DAY_SHORT[(e.dow || 2) - 1]} ${fmtDm(e.date)} • ${esc(e.session)} (tiết ${e.period}) • ${esc(e.className)}</span>`
             + (canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}">Xóa</button>` : '')
             + `</div><div class="dt-hcard-body"><div><strong>${pair}</strong></div>`
             + `<div class="dt-hcard-sub">${esc(catLbl(e.category))}${e.note ? ' • ' + esc(e.note) : ''}${e.status === 'verified' ? ' • ✓ Đã duyệt' : ''}</div></div></div>`;
