@@ -181,6 +181,41 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .bn-portal-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px auto 0;
+      max-width: 440px;
+      padding: 4px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .bn-ps-btn {
+      min-height: 34px;
+      padding: 5px 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      font-family: inherit;
+      font-size: clamp(12px, 3.2vw, 13px);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .bn-ps-btn.active {
+      background: #ffffff;
+      color: #0f766e;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    }
     .bn-main {
       display: flex;
       flex-direction: column;
@@ -1546,6 +1581,10 @@
         </div>
       </div>
       <p class="bn-sub" id="bnSubLabel">Đăng ký ngày nghỉ dự kiến trên lịch tuần / tháng</p>
+      <div class="bn-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
+        <span class="bn-ps-btn active" aria-current="page">📝 Báo nghỉ</span>
+        <a id="linkSwitchDayThay" href="./day-thay.html" class="bn-ps-btn">🔄 Dạy thay / Đổi giờ</a>
+      </div>
     </div>
   </header>
 
@@ -2320,6 +2359,7 @@
           if (res.today) state.todayIso = res.today;
           state.savedTeacherPref = { name: t.name, dept: t.dept || '' };
           try { localStorage.setItem(PREF_KEY, JSON.stringify(state.savedTeacherPref)); } catch (_) {}
+          try { sessionStorage.setItem('sg_portal_auth_v1', JSON.stringify({ name: t.name, pin, dept: t.dept || '', at: Date.now() })); } catch (_) {}
           enterWorkspace();
         } catch (err) {
           $('bnAuthErr').textContent = err.message || String(err);
@@ -2950,6 +2990,7 @@
 
         $('btnChangeTeacher').addEventListener('click', () => {
           clearSavedTeacherPref();
+          try { sessionStorage.removeItem('sg_portal_auth_v1'); } catch (_) {}
           state.verifiedTeacher = null;
           state.verifiedPin = '';
           state.hideHistoryNoPhone = false;
@@ -3377,19 +3418,58 @@
           }
 
           try {
-            const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
-            const foundSaved = saved && saved.name ? state.teachers.find((t) => t.name === saved.name) : null;
-            if (foundSaved) {
-              state.savedTeacherPref = { name: foundSaved.name, dept: foundSaved.dept || '' };
-              state.selectedDept = foundSaved.dept || '';
-              state.selectedTeacherName = foundSaved.name;
+            const linkDt = $('linkSwitchDayThay');
+            if (linkDt) linkDt.href = './day-thay.html' + (window.location.search || '');
+          } catch (_) {}
+
+          // Tự động đăng nhập lại nếu vừa chuyển từ trang Dạy thay trong cùng phiên
+          let autoEntered = false;
+          try {
+            const sa = JSON.parse(sessionStorage.getItem('sg_portal_auth_v1') || 'null');
+            if (sa && sa.name && (Date.now() - Number(sa.at || 0)) < 6 * 3600 * 1000) {
+              const hitSa = state.teachers.find((t) => t.name === sa.name);
+              if (hitSa && (!hitSa.hasPhone || String(sa.pin || '').length === 4)) {
+                state.savedTeacherPref = { name: hitSa.name, dept: hitSa.dept || '' };
+                state.selectedDept = hitSa.dept || '';
+                state.selectedTeacherName = hitSa.name;
+                $('inpPin4').value = String(sa.pin || '');
+                renderStep1Triggers();
+                updateAuthStepForSelection(false);
+                const lkRes = await callApi({
+                  action: 'leavePublicLookup',
+                  teacherName: hitSa.name,
+                  phoneLast4: String(sa.pin || '')
+                });
+                if (lkRes && lkRes.ok) {
+                  state.verifiedTeacher = hitSa;
+                  state.verifiedPin = String(sa.pin || '');
+                  state.hideHistoryNoPhone = !!lkRes.hideHistoryNoPhone;
+                  state.myEntries = Array.isArray(lkRes.entries) ? lkRes.entries : [];
+                  if (lkRes.lockedWeeks) state.lockedWeeks = lkRes.lockedWeeks;
+                  if (lkRes.today) state.todayIso = lkRes.today;
+                  enterWorkspace();
+                  autoEntered = true;
+                }
+              }
             }
           } catch (_) {}
 
-          renderStep1Triggers();
-          updateAuthStepForSelection(false);
-          $('bnStepAuth').classList.remove('bn-hidden');
-          $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
+          if (!autoEntered) {
+            try {
+              const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+              const foundSaved = saved && saved.name ? state.teachers.find((t) => t.name === saved.name) : null;
+              if (foundSaved) {
+                state.savedTeacherPref = { name: foundSaved.name, dept: foundSaved.dept || '' };
+                state.selectedDept = foundSaved.dept || '';
+                state.selectedTeacherName = foundSaved.name;
+              }
+            } catch (_) {}
+
+            renderStep1Triggers();
+            updateAuthStepForSelection(false);
+            $('bnStepAuth').classList.remove('bn-hidden');
+            $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
+          }
         } catch (err) {
           showFatal('Lỗi kết nối máy chủ: ' + (err.message || err));
         }
