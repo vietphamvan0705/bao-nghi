@@ -98,12 +98,12 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); overflow: hidden;
     }
     .dt-card-head {
-      padding: 5px 10px; background: #eff6ff; color: #1e3a8a; border-bottom: 1px solid #bfdbfe;
+      padding: 4px 9px; background: #eff6ff; color: #1e3a8a; border-bottom: 1px solid #bfdbfe;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     .dt-card-head.is-teal { background: #e6f7f5; color: #0f766e; border-bottom-color: #99f6e4; }
-    .dt-card-head strong { font-size: 12.8px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .dt-card-body { padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
+    .dt-card-head strong { font-size: 12.4px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dt-card-body { padding: 5px 7px; display: flex; flex-direction: column; gap: 4px; }
 
     .dt-banner {
       padding: 6px 9px; border-radius: 9px; font-size: 12px; line-height: 1.3;
@@ -113,13 +113,13 @@
     .dt-banner.is-danger { background: #fff1f2; border-color: #fecdd3; color: #9f1239; font-weight: 700; }
     .dt-banner.is-info { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
 
-    .dt-row { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .dt-lbl { font-size: 11.8px; font-weight: 700; color: #334155; line-height: 1.2; }
+    .dt-row { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .dt-lbl { font-size: 11.4px; font-weight: 700; color: #334155; line-height: 1.15; }
 
     .dt-picker {
-      width: 100%; min-height: 36px; padding: 5px 10px;
+      width: 100%; min-height: 30px; padding: 3px 9px;
       border: 1.5px solid #cbd5e1; border-radius: 9px;
-      background: #ffffff; color: #0f172a; font-family: inherit; font-size: 14px; font-weight: 600;
+      background: #ffffff; color: #0f172a; font-family: inherit; font-size: 13px; font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       cursor: pointer; text-align: left;
     }
@@ -143,17 +143,20 @@
     }
     .dt-wk-nav {
       display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px;
-      padding: 3px 5px; background: #e8f1ff; border-bottom: 1px solid #bfdbfe;
+      padding: 2px 4px; background: #e8f1ff; border-bottom: 1px solid #bfdbfe;
     }
     .dt-wk-btn {
-      min-height: 23px; padding: 1px 6px; border-radius: 6px; border: 1px solid #93c5fd;
-      background: #ffffff; color: #1e40af; font-family: inherit; font-size: 11px; font-weight: 700;
+      min-height: 21px; padding: 1px 6px; border-radius: 6px; border: 1px solid #93c5fd;
+      background: #ffffff; color: #1e40af; font-family: inherit; font-size: 10.6px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
     .dt-wk-btn:disabled { opacity: 0.38; cursor: not-allowed; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
     .dt-wk-title {
-      text-align: center; font-size: 11.5px; font-weight: 700; color: #1e3a8a;
+      text-align: center; font-size: 11.2px; font-weight: 700; color: #1e3a8a;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dt-wk-title .dt-wk-tag {
+      font-size: 9.6px; font-weight: 600; color: #475569; margin-left: 4px;
     }
     .dt-wk-title.is-lock { color: #be123c; }
     .dt-wk-eff {
@@ -197,8 +200,8 @@
     .dt-th-lv.is-pers { background: #ffe4e6; color: #be123c; }
 
     .dt-tkb-sess-row td {
-      padding: 1px 3px; font-size: 8.8px; font-weight: 700; letter-spacing: 0.3px;
-      text-align: center; line-height: 1.1;
+      padding: 0.5px 3px; font-size: 8.4px; font-weight: 700; letter-spacing: 0.25px;
+      text-align: center; line-height: 1.05;
       border-top: 1px solid #94a3b8; border-bottom: 1px solid #94a3b8;
     }
     .dt-tkb-sess-row.is-m td { background: #dbeafe; color: #1e3a8a; }
@@ -261,8 +264,8 @@
 
     .dt-tkb-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 2.5px 7px; background: #f8fbff; border-top: 1px solid #e2e8f0;
-      font-size: 10.5px; color: #475569;
+      padding: 1.5px 6px; background: #f8fbff; border-top: 1px solid #e2e8f0;
+      font-size: 10px; color: #475569; line-height: 1.15;
     }
     .dt-wk-empty { padding: 14px 10px; text-align: center; font-size: 12.8px; color: #64748b; }
 
@@ -404,7 +407,7 @@
       width: 100%; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
       border-color: #1e40af; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.22);
     }
-    .dt-btn-sm { min-height: 30px; padding: 4px 10px; font-size: 12px; border-radius: 8px; }
+    .dt-btn-sm { min-height: 25px; padding: 2px 8px; font-size: 11.4px; border-radius: 7px; }
     .dt-btn-soft { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
     .dt-btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
 
@@ -1260,17 +1263,13 @@
 
         const resolvedTkb = resolveTkbForWeek(st.weekMon);
         const noWeekTkb = !wkLocked && resolvedTkb.isFallbackOlder;
-        const effEl = $('dtWkEff');
-        if (effEl) {
-          if (!wkLocked && !noWeekTkb && resolvedTkb.effectiveWeek) {
-            const p = resolvedTkb.effectiveWeek.split('-');
-            const effDm = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : resolvedTkb.effectiveWeek;
-            effEl.textContent = `📅 TKB áp dụng từ ${effDm}`;
-            effEl.classList.remove('is-fallback', 'dt-hidden');
-          } else {
-            effEl.classList.add('dt-hidden');
-          }
+        if (!wkLocked && !noWeekTkb && resolvedTkb.effectiveWeek) {
+          const p = resolvedTkb.effectiveWeek.split('-');
+          const effDm = p.length === 3 ? `${p[2]}/${p[1]}` : resolvedTkb.effectiveWeek;
+          wt.innerHTML = `Tuần ${fmtDm(st.weekMon)}–${fmtDm(wkSat)}<span class="dt-wk-tag">• TKB ${esc(effDm)}</span>`;
         }
+        const effEl = $('dtWkEff');
+        if (effEl) effEl.classList.add('dt-hidden');
 
         const footEl = $('dtTkbFoot');
         if (footEl) footEl.classList.toggle('dt-hidden', wkLocked || noWeekTkb);

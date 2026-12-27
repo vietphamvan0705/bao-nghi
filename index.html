@@ -320,24 +320,24 @@
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
       border-bottom: none;
       border-left: none;
-      padding: 7px 11px;
+      padding: 5px 10px;
     }
     .bn-card.is-step2 .bn-card-head h2 {
       color: #ffffff;
-      font-size: clamp(13px, 3.6vw, 14.5px);
+      font-size: clamp(12.4px, 3.4vw, 13.6px);
       letter-spacing: 0.1px;
     }
     .bn-cal-hint {
       text-align: center;
-      font-size: clamp(10.5px, 2.8vw, 11.5px);
+      font-size: clamp(10px, 2.7vw, 11px);
       font-weight: 700;
       color: #92400e;
       background: #fffbeb;
       border: 1px solid #f59e0b;
-      border-radius: 8px;
-      padding: 4px 7px;
-      line-height: 1.25;
-      box-shadow: 0 1px 3px rgba(245, 158, 11, 0.1);
+      border-radius: 7px;
+      padding: 2.5px 6px;
+      line-height: 1.15;
+      box-shadow: 0 1px 2px rgba(245, 158, 11, 0.08);
     }
     .bn-card-head .bn-btn-sm { flex-shrink: 0; white-space: nowrap; }
     .bn-card-body {
@@ -381,8 +381,8 @@
     }
     .bn-install-btn {
       width: 100%;
-      min-height: 40px;
-      border-radius: 12px;
+      min-height: 32px;
+      border-radius: 10px;
       border: 1px solid #5eead4;
       background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
       color: #0f766e;
@@ -790,8 +790,8 @@
     }
     .bn-identity-avatar {
       flex: 0 0 auto;
-      width: 36px;
-      height: 36px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #ffffff;
@@ -806,17 +806,20 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 1px;
+      gap: 0;
     }
     .bn-identity-bar .bn-btn {
       flex-shrink: 0;
       white-space: nowrap;
+      min-height: 26px;
+      padding: 2px 9px;
+      font-size: 11.5px;
       background: #ffffff;
       border-color: #93c5fd;
       color: #1e3a8a;
     }
-    .bn-identity-name { width: 100%; font-size: clamp(14px, 4vw, 15.5px); font-weight: 700; color: #1e3a8a; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bn-identity-dept { width: 100%; font-size: 12.5px; color: #1e40af; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-identity-name { width: 100%; font-size: clamp(13px, 3.6vw, 14px); font-weight: 700; color: #1e3a8a; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-identity-dept { width: 100%; font-size: 11.2px; color: #1e40af; font-weight: 600; line-height: 1.12; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bn-sent-jump-bar {
       width: 100%;
       border: 1px solid #5eead4;
@@ -848,11 +851,11 @@
     }
 
     /* Step 2: Visual 6-Column Calendar (T2 -> T7) */
-    .bn-card.is-step2 .bn-card-body { gap: 8px; }
+    .bn-card.is-step2 .bn-card-body { gap: 4px; padding: 6px 8px; }
     .bn-cal-toolbar {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       width: 100%;
       min-width: 0;
     }
@@ -868,9 +871,9 @@
       border: 1px solid #bfdbfe;
     }
     .bn-qjmp-btn {
-      min-height: 28px;
+      min-height: 25px;
       min-width: 0;
-      padding: 3px 4px;
+      padding: 2px 4px;
       border-radius: 7px;
       border: none;
       background: transparent;
@@ -912,8 +915,8 @@
     .bn-cal-nav .bn-btn {
       width: 100%;
       min-width: 0;
-      min-height: 27px;
-      padding: 2px;
+      min-height: 24px;
+      padding: 1px 2px;
       border: none;
       border-radius: 6px;
       background: transparent;
@@ -951,11 +954,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: #475569;
+      line-height: 1.1;
     }
     .bn-cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
     .bn-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
