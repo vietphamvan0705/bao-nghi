@@ -1208,12 +1208,9 @@
           (a.session === b.session ? a.period - b.period : (a.session === 'Sáng' ? -1 : 1))
         );
         const subRealSubjs = realSubjectsOf(st.subTea);
-        const needPickSubj = subRealSubjs.length >= 2;
         list.forEach((it) => {
           const absSubj = it.absentSubject || priSubj(st.absTea);
-          const subSubj = needPickSubj
-            ? (it.subSubjectOverride || '')
-            : (it.subSubjectOverride || subRealSubjs[0] || '');
+          const subSubj = it.subSubjectOverride || '';
           const cat = inferCat(absSubj, st.subTea, subSubj);
           out.push({
             key: slotKey(it.date, it.session, it.period, it.className),
@@ -1385,10 +1382,10 @@
           : 'Chưa chọn (chạm để chọn)';
         $('btnPickSub').textContent = 'Đổi GV';
 
-        // Danh sách tiết đã chọn (nếu GV thay dạy >= 2 môn -> bắt buộc tự chọn môn, không mặc định sẵn)
+        // Danh sách tiết đã chọn (luôn bắt buộc tự chọn môn dạy, không mặc định sẵn)
         const selBox = $('dtSelList');
-        const needPickSubj = subRealSubjs.length >= 2;
-        const missingSubjItems = needPickSubj ? items.filter((it) => !it.subSubject) : [];
+        const needPickSubj = true;
+        const missingSubjItems = items.filter((it) => !it.subSubject);
         selBox.innerHTML = items.map((it) => {
           const isMissing = needPickSubj && !it.subSubject;
           const isSwap = !isMissing && it.category === 'swap_subject';
@@ -1432,7 +1429,7 @@
             realSubjectsOf(st.subTea).forEach((s) => allSubjs.add(s));
             realSubjectsOf(st.absTea).forEach((s) => allSubjs.add(s));
             ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Tin học', 'Công nghệ', 'GDTC', 'GDQPAN', 'HĐTN-HN', 'GDĐP'].forEach((s) => allSubjs.add(s));
-            const cur = rec.subSubjectOverride || (!needPickSubj ? (subRealSubjs[0] || '') : '');
+            const cur = rec.subSubjectOverride || '';
             openPick('📘 Chọn môn dạy thay', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => {
               const nv = String(v || '').trim();
               if (nv) { rec.subSubjectOverride = nv; renderForm(); }
@@ -1453,8 +1450,9 @@
           slEl.innerHTML = 'Chưa hợp lệ<span class="dt-status-sub">Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.</span>';
           canSend = false;
         } else if (missingSubjItems.length > 0) {
+          const hintList = subRealSubjs.length ? `${esc(subRealSubjs.join(' / '))} hoặc Môn khác` : 'môn dạy';
           slEl.classList.add('is-mix');
-          slEl.innerHTML = `👆 Chưa chọn môn dạy (${missingSubjItems.length} tiết)<span class="dt-status-sub">Chạm chọn (${esc(subRealSubjs.join(' / '))}) ở trên trước khi gửi.</span>`;
+          slEl.innerHTML = `👆 Chưa chọn môn dạy (${missingSubjItems.length} tiết)<span class="dt-status-sub">Chạm chọn ${hintList} ở trên trước khi gửi.</span>`;
         } else if (swapItems.length === items.length) {
           slEl.classList.add('is-swap');
           slEl.innerHTML = `🟣 Thay môn (${swapItems.length} tiết)<span class="dt-status-sub">Tính giờ cho GV dạy thay &amp; trừ tiến độ GV nghỉ</span>`;
@@ -1475,20 +1473,21 @@
         const items = buildPayloadItems();
         if (!items.length) return;
         const subRealSubjs = realSubjectsOf(st.subTea);
-        if (subRealSubjs.length >= 2) {
-          const missing = items.filter((it) => !it.subSubject);
-          if (missing.length) {
-            const lines = missing.map((it) => `• <strong>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</strong>`).join('<br>');
-            await alertBox(
-              'Cần chọn môn dạy trước khi gửi',
-              `<div>Thầy/Cô <strong>${esc(dispT(st.subTea))}</strong> dạy nhiều môn (<strong>${esc(subRealSubjs.join(', '))}</strong>) nên vui lòng chọn rõ môn đã dạy cho tiết:</div>`
-              + `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:#fff5f7;border:1px solid #fecdd3;color:#9f1239;">${lines}</div>`
-              + `<div style="margin-top:8px;font-size:12.5px;color:#475569;">Chạm vào tên môn ngay bên dưới từng tiết rồi bấm gửi lại nhé.</div>`
-            );
-            const firstEl = document.querySelector(`[data-item-k="${missing[0].key}"]`);
-            if (firstEl && typeof firstEl.scrollIntoView === 'function') firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
-          }
+        const missing = items.filter((it) => !it.subSubject);
+        if (missing.length) {
+          const lines = missing.map((it) => `• <strong>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</strong>`).join('<br>');
+          const lead = subRealSubjs.length >= 2
+            ? `Thầy/Cô <strong>${esc(dispT(st.subTea))}</strong> dạy nhiều môn (<strong>${esc(subRealSubjs.join(', '))}</strong>) nên vui lòng chọn rõ môn đã dạy cho tiết:`
+            : `Vui lòng chọn rõ <strong>môn đã dạy</strong> cho tiết bên dưới trước khi gửi:`;
+          await alertBox(
+            'Cần chọn môn dạy trước khi gửi',
+            `<div>${lead}</div>`
+            + `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:#fff5f7;border:1px solid #fecdd3;color:#9f1239;">${lines}</div>`
+            + `<div style="margin-top:8px;font-size:12.5px;color:#475569;">Chạm vào tên môn hoặc nút <strong>Môn khác ▾</strong> ngay bên dưới từng tiết rồi bấm gửi lại nhé.</div>`
+          );
+          const firstEl = document.querySelector(`[data-item-k="${missing[0].key}"]`);
+          if (firstEl && typeof firstEl.scrollIntoView === 'function') firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
         }
         const btn = $('btnSend'); btn.disabled = true; btn.textContent = '⏳ Đang gửi...';
         $('dtOkMsg').classList.add('dt-hidden'); $('dtErrMsg').classList.add('dt-hidden');
