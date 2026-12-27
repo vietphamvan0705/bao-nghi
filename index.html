@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   <style>
     :root {
-      --bg: #dbe4f0;
+      --bg: #eef7f6;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
@@ -72,7 +72,7 @@
       max-width: 100%;
       min-height: 100vh;
       min-height: -webkit-fill-available;
-      background: var(--bg);
+      background: linear-gradient(180deg, #ecf7f5 0%, #f5faf9 100%);
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
@@ -82,10 +82,10 @@
       width: 100%;
       max-width: 100%;
       overflow: hidden;
-      background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%);
+      background: linear-gradient(180deg, #0f766e 0%, #0d9488 100%);
       color: #ffffff;
       padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 13px max(12px, env(safe-area-inset-left, 0px));
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.18);
     }
     .bn-header-inner {
       width: 100%;
@@ -238,13 +238,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    /* Phân màu tách biệt rõ ràng từng khối bước */
+    /* Phân màu tách biệt rõ ràng từng khối bước — đồng bộ tông xanh ngọc dịu với icon Báo nghỉ */
     .bn-card.is-step1 {
-      border: 1px solid #93c5fd;
+      border: 1px solid #99f6e4;
       background: #ffffff;
     }
     .bn-card.is-step1 .bn-card-head {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
       border-bottom: none;
       border-left: none;
       padding: 11px 13px;
@@ -277,12 +277,12 @@
       color: #0f766e;
     }
     .bn-card.is-step2 {
-      border: 1px solid #3b82f6;
-      background: #f4f8ff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+      border: 1px solid #5eead4;
+      background: #f2fbf9;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.14);
     }
     .bn-card.is-step2 .bn-card-head {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
       border-bottom: none;
       border-left: none;
       padding: 11px 13px;
@@ -1459,14 +1459,14 @@
       white-space: nowrap;
       transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
     }
-    .bn-bnav-btn:hover { background: #f1f5f9; color: #1e3a8a; }
+    .bn-bnav-btn:hover { background: #f0fdfa; color: #0f766e; }
     .bn-bnav-btn:active { transform: scale(0.98); }
     .bn-bnav-btn.is-active {
-      color: #1d4ed8;
-      background: #eff6ff;
-      border-color: #bfdbfe;
+      color: #0f766e;
+      background: #f0fdfa;
+      border-color: #99f6e4;
     }
-    /* Hai nút Bước 1: tối giản chuẩn iOS — không khung hộp, chung tông xanh dương đồng bộ đầu trang, có vạch chia dọc mảnh giữa */
+    /* Hai nút Bước 1: tối giản chuẩn iOS — không khung hộp, chung tông xanh ngọc đồng bộ đầu trang, có vạch chia dọc mảnh giữa */
     .bn-bnav-btn.is-pill {
       flex-direction: row;
       min-height: 44px;
@@ -1475,7 +1475,7 @@
       border: none;
       border-radius: 10px;
       background: transparent;
-      color: #1e40af;
+      color: #0f766e;
       gap: 7px;
       font-size: 13.5px;
     }
@@ -1483,12 +1483,12 @@
     .bn-bnav-btn.is-reload {
       background: transparent;
       border: none;
-      color: #1e40af;
+      color: #0f766e;
     }
     .bn-bnav-btn.is-share:hover,
     .bn-bnav-btn.is-reload:hover {
-      background: #f1f5f9;
-      color: #1e3a8a;
+      background: #f0fdfa;
+      color: #115e59;
     }
     .bn-bnav-btn.is-reload::before {
       content: "";
