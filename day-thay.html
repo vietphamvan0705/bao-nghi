@@ -150,6 +150,7 @@
       background: #ffffff; color: #1e40af; font-family: inherit; font-size: 11.5px; font-weight: 700;
       cursor: pointer; white-space: nowrap;
     }
+    .dt-wk-btn:disabled { opacity: 0.38; cursor: not-allowed; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
     .dt-wk-title {
       text-align: center; font-size: 12px; font-weight: 700; color: #1e3a8a;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1191,6 +1192,10 @@
         wt.classList.toggle('is-lock', wkLocked);
         $('dtTkbStepLbl').textContent = `2. TKB tuần của ${dispT(st.absTea)}`;
 
+        const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
+        const btnNext = $('btnWkNext');
+        if (btnNext) btnNext.disabled = !!(st.weekMon && maxWk && st.weekMon >= maxWk);
+
         const resolvedTkb = resolveTkbForWeek(st.weekMon);
         const effEl = $('dtWkEff');
         if (effEl) {
@@ -1450,7 +1455,11 @@
         });
 
         $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); renderForm(); };
-        $('btnWkNext').onclick = () => { st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); renderForm(); };
+        $('btnWkNext').onclick = () => {
+          const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
+          if (maxWk && st.weekMon >= maxWk) return;
+          st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); renderForm();
+        };
 
         $('btnPickSub').onclick = () => {
           const opts = st.teachers.filter((t) => t.name !== st.absTea).map((t) => ({
