@@ -1601,7 +1601,6 @@
     <section id="bnMyEntriesCard" class="bn-card is-sent-card bn-hidden">
       <div class="bn-card-head">
         <h2>📋 Lịch đã gửi (<span id="bnMyEntriesCount">0</span>)</h2>
-        <button type="button" id="btnRefreshMine" class="bn-btn bn-btn-sm">↻ Tải lại</button>
       </div>
       <div class="bn-card-body">
         <div id="bnMyEntriesErr" class="bn-banner is-danger bn-hidden"></div>
@@ -1633,6 +1632,10 @@
         <span class="bn-bnav-ico">📋</span>
         <span>Đã gửi</span>
         <span id="bnNavSentBadge" class="bn-bnav-badge bn-hidden">0</span>
+      </button>
+      <button type="button" id="btnNavRefreshStep2" class="bn-bnav-btn bn-hidden" title="Làm mới dữ liệu ngày nghỉ tại Bước 2">
+        <span class="bn-bnav-ico">↻</span>
+        <span id="bnRefreshStep2Lbl">Làm mới</span>
       </button>
       <button type="button" id="btnSharePage" class="bn-bnav-btn is-share" title="Chia sẻ hoặc sao chép đường link Cổng Báo nghỉ GV">
         <span class="bn-bnav-ico">🔗</span>
@@ -2282,6 +2285,7 @@
         $('btnNavBackStep1')?.classList.remove('bn-hidden');
         $('btnNavPickDay')?.classList.toggle('bn-hidden', !state.accepting);
         $('btnNavSentList')?.classList.remove('bn-hidden');
+        $('btnNavRefreshStep2')?.classList.remove('bn-hidden');
         $('bnNoPhonePrivacyBox').classList.toggle('bn-hidden', !state.hideHistoryNoPhone);
 
         const nextMon = addDaysIso(getMondayIso(state.todayIso), 7);
@@ -2873,6 +2877,7 @@
           $('btnNavBackStep1')?.classList.add('bn-hidden');
           $('btnNavPickDay')?.classList.add('bn-hidden');
           $('btnNavSentList')?.classList.add('bn-hidden');
+          $('btnNavRefreshStep2')?.classList.add('bn-hidden');
           $('bnNavSentBadge')?.classList.add('bn-hidden');
           $('btnSharePage')?.classList.remove('bn-hidden');
           $('btnReloadPage')?.classList.remove('bn-hidden');
@@ -2891,11 +2896,15 @@
           setStep2Tab('sent');
         });
 
-        $('btnRefreshMine').addEventListener('click', async () => {
+        $('btnNavRefreshStep2')?.addEventListener('click', async () => {
           if (!state.verifiedTeacher) return;
-          $('btnRefreshMine').disabled = true;
+          const btn = $('btnNavRefreshStep2');
+          const lbl = $('bnRefreshStep2Lbl');
+          btn.disabled = true;
+          if (lbl) lbl.textContent = 'Đang tải...';
           const myErrEl = $('bnMyEntriesErr');
           if (myErrEl) myErrEl.classList.add('bn-hidden');
+          let okDone = false;
           try {
             const res = await callApi({
               action: 'leavePublicLookup',
@@ -2907,17 +2916,22 @@
               if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
               renderMyEntries();
               renderCalendar();
+              okDone = true;
             } else if (myErrEl) {
-              myErrEl.textContent = (res && res.error) || 'Không tải lại được lịch đã gửi.';
+              myErrEl.textContent = (res && res.error) || 'Không làm mới được dữ liệu.';
               myErrEl.classList.remove('bn-hidden');
             }
           } catch (err) {
             if (myErrEl) {
-              myErrEl.textContent = err.message || 'Lỗi kết nối khi tải lại lịch đã gửi.';
+              myErrEl.textContent = err.message || 'Lỗi kết nối khi làm mới dữ liệu.';
               myErrEl.classList.remove('bn-hidden');
             }
           }
-          $('btnRefreshMine').disabled = false;
+          btn.disabled = false;
+          if (lbl) {
+            lbl.textContent = okDone ? 'Đã mới!' : 'Làm mới';
+            if (okDone) setTimeout(() => { lbl.textContent = 'Làm mới'; }, 1600);
+          }
         });
 
         document.querySelectorAll('.bn-qjmp-btn').forEach((btn) => {
@@ -3095,11 +3109,16 @@
         installBg?.addEventListener('click', (e) => { if (e.target === installBg) closeInstallModal(); });
 
         $('btnNavBackStep1')?.addEventListener('click', () => {
+          if (state.step2Tab === 'sent' && state.accepting) {
+            setStep2Tab('pick');
+            return;
+          }
           $('bnIdentityCard').classList.add('bn-hidden');
           $('btnNavBackStep1')?.classList.add('bn-hidden');
           $('btnNavPickDay')?.classList.add('bn-hidden');
           $('btnNavSentList')?.classList.add('bn-hidden');
-          $('btnNavSentBadge')?.classList.add('bn-hidden');
+          $('btnNavRefreshStep2')?.classList.add('bn-hidden');
+          $('bnNavSentBadge')?.classList.add('bn-hidden');
           $('btnSharePage')?.classList.remove('bn-hidden');
           $('btnReloadPage')?.classList.remove('bn-hidden');
           $('btnJumpSent')?.classList.add('bn-hidden');
