@@ -405,6 +405,16 @@
       width: 18px; height: 18px; border: 2.5px solid #bfdbfe; border-top-color: #1e40af;
       border-radius: 999px; animation: dtSpin 0.8s linear infinite; display: inline-block;
     }
+    .dt-sync-pill {
+      display: inline-flex; align-items: center; gap: 5px; align-self: center;
+      padding: 3px 10px; border-radius: 999px; background: #eff6ff; border: 1px solid #bfdbfe;
+      color: #1e40af; font-size: 11.5px; font-weight: 700;
+    }
+    .dt-sync-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: #2563eb;
+      animation: dtPulse 1s ease-in-out infinite;
+    }
+    @keyframes dtPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
     @keyframes dtSpin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -429,6 +439,7 @@
 
       <div id="dtFatal" class="dt-banner is-danger dt-hidden"></div>
       <div id="dtClosed" class="dt-banner is-danger dt-hidden">🔒 Nhà trường đang tạm khóa nhập liệu.</div>
+      <div id="dtSyncPill" class="dt-sync-pill dt-hidden"><span class="dt-sync-dot"></span><span>Đang cập nhật dữ liệu mới...</span></div>
 
       <!-- ĐĂNG NHẬP 1 LẦN DUY NHẤT TRÊN ĐIỆN THOẠI -->
       <section id="dtAuthCard" class="dt-card dt-hidden">
@@ -623,6 +634,8 @@
       const PREF_KEY = 'lv_teacher_pref_v1';
       const SAVED_AUTH_KEY = 'sg_portal_saved_auth_v1';
       const SESSION_AUTH_KEY = 'sg_portal_auth_v1';
+      const META_CACHE_KEY = 'sg_daythay_meta_cache_v1';
+      const SHARED_BN_CACHE_KEY = 'sg_baonghi_meta_cache_v1';
       const DEFAULT_SCRIPT_ID = 'AKfycbwP-_c3WjxQd6MQeqrg9PTYiMThgUXK20PXGMSDuY7crreNvj2euQUCtMdEUStU9mJw';
       const DEFAULT_FORM_KEY = 'bn6dac3d0db55844c5';
       const DAY_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
@@ -662,7 +675,10 @@
       function baseSubjName(s) {
         let raw = String(s || '').trim();
         if (!raw) return '';
-        raw = raw.replace(/^(ôn\s+tập|ôn\s+tn|ôn|cđ|chuyên\s+đề|bồi\s+dưỡng|bd)\s+/i, '').trim();
+        raw = raw
+          .replace(/^(?:ôn\s*tập|ôn\s*thi|ôn\s*tn|chuyên\s*đề|bồi\s*dưỡng)\s*/i, '')
+          .replace(/^(?:ôn|cđ|bd)(?:\s+|(?=[A-ZĐÀ-Ỹ]))/i, '')
+          .trim();
         const k = stripVi(raw).replace(/\(.*?\)/g, '').trim();
         if (k === 'toan') return 'Toán';
         if (k === 'van' || k === 'ngu van') return 'Ngữ văn';
@@ -673,10 +689,10 @@
         if (k === 'su' || k === 'lich su') return 'Lịch sử';
         if (k === 'dia' || k === 'dia li' || k === 'dia ly') return 'Địa lý';
         if (k === 'tin' || k === 'tin hoc') return 'Tin học';
-        if (k === 'cnghe' || k.startsWith('cong nghe') || k.startsWith('ky thuat cong nghiep')) return 'Công nghệ';
+        if (k === 'cn' || k === 'cnghe' || k.startsWith('cong nghe') || k.startsWith('ky thuat cong nghiep')) return 'Công nghệ';
         if (k === 'gdtc' || k === 'the duc') return 'GDTC';
         if (k === 'gdqpan' || k === 'gdqp' || k.startsWith('giao duc quoc phong')) return 'GDQPAN';
-        if (k === 'ktpl' || k.includes('kinh te') || k === 'gdcd') return 'GDKT&PL';
+        if (k === 'ktpl' || k === 'gdktpl' || k === 'gdkt&pl' || k.includes('kinh te') || k === 'gdcd') return 'GDKT&PL';
         if (k.startsWith('hdtn')) return 'HĐTN-HN';
         if (k === 'gddp' || k.includes('dia phuong')) return 'GDĐP';
         return raw;
@@ -693,8 +709,8 @@
           'Sinh học': 'Sinh', 'Lịch sử': 'Sử', 'Địa lý': 'Địa', 'Tin học': 'Tin',
           'Công nghệ': 'CN', 'GDQPAN': 'QP', 'GDKT&PL': 'KTPL', 'HĐTN-HN': 'HĐTN'
         };
-        const prefix = /^(ôn|cđ)/i.test(String(s || '').trim()) ? 'Ôn ' : '';
-        return prefix + (map[b] || b);
+        const isOn = /^(?:ôn|cđ|chuyên\s*đề|bồi\s*dưỡng|bd\b)/i.test(String(s || '').trim());
+        return (isOn ? 'Ôn ' : '') + (map[b] || b);
       }
 
       function subjToneIdx(s) {
@@ -914,6 +930,7 @@
           try { localStorage.setItem(PREF_KEY, JSON.stringify({ name: t.name, dept: t.dept || '' })); } catch (_) {}
           try { localStorage.setItem(SAVED_AUTH_KEY, JSON.stringify(saved)); } catch (_) {}
           try { sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(saved)); } catch (_) {}
+          saveLocalCache();
           openWorkspace();
           return true;
         } catch (err) {
@@ -1278,6 +1295,7 @@
           const res = await callApi({ action: 'subLogPublicSubmit', teacherName: st.me.name, phoneLast4: st.pin, items: payloadItems });
           if (Array.isArray(res.entries)) st.entries = res.entries;
           if (res.claimedSlots && typeof res.claimedSlots === 'object') st.claimedSlots = res.claimedSlots;
+          saveLocalCache();
           updateBadge();
           if (+res.savedCount > 0) {
             st.selMap.clear(); st.leaveReason = ''; st.leaveReasonAutoSrc = ''; $('inpNote').value = '';
@@ -1340,6 +1358,7 @@
               if (!res || !res.ok) { $('dtHistErr').textContent = (res && res.error) || 'Không xóa được.'; $('dtHistErr').classList.remove('dt-hidden'); return; }
               st.entries = Array.isArray(res.entries) ? res.entries : [];
               if (res.claimedSlots && typeof res.claimedSlots === 'object') st.claimedSlots = res.claimedSlots;
+              saveLocalCache();
               updateBadge(); renderHist();
             } catch (err) { $('dtHistErr').textContent = err.message || String(err); $('dtHistErr').classList.remove('dt-hidden'); }
           };
@@ -1449,16 +1468,20 @@
         $('btnNavRef').onclick = async () => {
           $('dtRefLbl').textContent = 'Đang tải...';
           try {
-            const [mRes, lRes] = await Promise.all([
-              callApi({ action: 'subLogPublicMeta' }),
-              callApi({ action: 'subLogPublicLookup', teacherName: st.me.name, phoneLast4: st.pin })
-            ]);
+            const mRes = await callApi({ action: 'subLogPublicMeta', teacherName: st.me ? st.me.name : '', phoneLast4: st.pin || '' });
             if (mRes && mRes.ok) {
-              if (Array.isArray(mRes.recentLeaves)) st.recentLeaves = mRes.recentLeaves;
-              if (mRes.claimedSlots) st.claimedSlots = mRes.claimedSlots;
-              if (mRes.tkbSlots) st.tkbSlots = mRes.tkbSlots;
+              applyMetaToState(mRes);
+              if (mRes.autoAuth && mRes.autoAuth.ok) {
+                st.entries = Array.isArray(mRes.autoAuth.entries) ? mRes.autoAuth.entries : st.entries;
+                st.hideHistNoPhone = !!mRes.autoAuth.hideHistoryNoPhone;
+              } else if (st.me) {
+                const lRes = await callApi({ action: 'subLogPublicLookup', teacherName: st.me.name, phoneLast4: st.pin });
+                if (lRes && lRes.ok) { st.entries = lRes.entries || []; if (lRes.lockedWeeks) st.lockedWeeks = lRes.lockedWeeks; }
+              }
+              saveLocalCache();
+              updateBadge();
+              if (st.tab === 'hist') renderHist(); else renderForm();
             }
-            if (lRes && lRes.ok) { st.entries = lRes.entries || []; if (lRes.lockedWeeks) st.lockedWeeks = lRes.lockedWeeks; updateBadge(); if (st.tab === 'hist') renderHist(); else renderForm(); }
           } finally { $('dtRefLbl').textContent = 'Tải lại'; }
         };
         $('btnShare').onclick = async () => {
@@ -1469,39 +1492,114 @@
         $('btnReload').onclick = () => { const u = new URL(location.href); u.searchParams.set('_r', String(Date.now())); location.replace(u.toString()); };
       }
 
+      function cacheIdentity() {
+        return `${st.apiUrl}|${st.formKey}`;
+      }
+
+      function readSavedAuth() {
+        for (const raw of [sessionStorage.getItem(SESSION_AUTH_KEY), localStorage.getItem(SAVED_AUTH_KEY)]) {
+          if (!raw) continue;
+          try {
+            const sv = JSON.parse(raw);
+            if (sv && sv.name) return sv;
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function applyMetaToState(meta) {
+        st.todayIso = meta.today || st.todayIso || toIso(new Date());
+        st.accepting = meta.accepting !== false;
+        st.lockedWeeks = meta.lockedWeeks || {};
+        if (Array.isArray(meta.teachers) && meta.teachers.length) st.teachers = meta.teachers;
+        if (Array.isArray(meta.classes)) st.classes = meta.classes;
+        if (meta.tkbSlots && typeof meta.tkbSlots === 'object') st.tkbSlots = meta.tkbSlots;
+        if (typeof meta.tkbSessionName === 'string') st.tkbSessionName = meta.tkbSessionName;
+        if (Array.isArray(meta.recentLeaves)) st.recentLeaves = meta.recentLeaves;
+        if (meta.claimedSlots && typeof meta.claimedSlots === 'object') st.claimedSlots = meta.claimedSlots;
+        if (meta.schoolName) $('dtOrgTitle').textContent = `${meta.schoolName.replace(/^Trường\s+/i, '').toUpperCase()} • DẠY THAY & ĐỔI GIỜ`;
+        $('dtClosed').classList.toggle('dt-hidden', st.accepting);
+        // Nếu có ô đang chọn mà vừa bị đồng nghiệp khác nhận trên server thì tự bỏ chọn an toàn
+        if (st.selMap.size && st.claimedSlots) {
+          Array.from(st.selMap.keys()).forEach((k) => { if (st.claimedSlots[k]) st.selMap.delete(k); });
+        }
+      }
+
+      function saveLocalCache() {
+        if (!st.teachers.length) return;
+        try {
+          localStorage.setItem(META_CACHE_KEY, JSON.stringify({
+            id: cacheIdentity(),
+            savedAt: Date.now(),
+            meta: {
+              today: st.todayIso,
+              schoolName: ($('dtOrgTitle').textContent || '').split('•')[0].trim(),
+              accepting: st.accepting,
+              lockedWeeks: st.lockedWeeks,
+              teachers: st.teachers,
+              classes: st.classes,
+              tkbSlots: st.tkbSlots,
+              tkbSessionName: st.tkbSessionName,
+              recentLeaves: st.recentLeaves,
+              claimedSlots: st.claimedSlots
+            },
+            authUser: st.me ? {
+              name: st.me.name,
+              hideHistNoPhone: st.hideHistNoPhone,
+              entries: st.entries
+            } : null
+          }));
+        } catch (_) {}
+      }
+
+      function loadLocalCache() {
+        try {
+          const raw = localStorage.getItem(META_CACHE_KEY);
+          if (raw) {
+            const c = JSON.parse(raw);
+            if (c && c.id === cacheIdentity() && c.meta && Array.isArray(c.meta.teachers) && c.meta.teachers.length) {
+              return c;
+            }
+          }
+        } catch (_) {}
+        // Dự phòng dùng chung danh sách GV từ cache Báo nghỉ nếu mở Dạy thay lần đầu
+        try {
+          const rawBn = localStorage.getItem(SHARED_BN_CACHE_KEY);
+          if (rawBn) {
+            const cb = JSON.parse(rawBn);
+            if (cb && cb.id === cacheIdentity() && cb.meta && Array.isArray(cb.meta.teachers) && cb.meta.teachers.length) {
+              return { meta: { today: cb.meta.today, schoolName: cb.meta.schoolName, accepting: true, lockedWeeks: {}, teachers: cb.meta.teachers }, authUser: null, partial: true };
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
       async function boot() {
         wire();
         const cfg = resolveCfg();
         st.apiUrl = cfg.apiUrl; st.formKey = cfg.formKey;
-        try {
-          const meta = await callApi({ action: 'subLogPublicMeta' });
-          if (!meta || !meta.ok) { $('dtLoading').classList.add('dt-hidden'); $('dtFatal').textContent = (meta && meta.error) || 'Link không hợp lệ.'; $('dtFatal').classList.remove('dt-hidden'); return; }
-          st.todayIso = meta.today || toIso(new Date());
-          st.accepting = meta.accepting !== false;
-          st.lockedWeeks = meta.lockedWeeks || {};
-          st.teachers = meta.teachers || [];
-          st.classes = meta.classes || [];
-          st.tkbSlots = meta.tkbSlots || {};
-          st.tkbSessionName = meta.tkbSessionName || '';
-          st.recentLeaves = Array.isArray(meta.recentLeaves) ? meta.recentLeaves : [];
-          st.claimedSlots = (meta.claimedSlots && typeof meta.claimedSlots === 'object') ? meta.claimedSlots : {};
-          if (meta.schoolName) $('dtOrgTitle').textContent = `${meta.schoolName.replace(/^Trường\s+/i, '').toUpperCase()} • DẠY THAY & ĐỔI GIỜ`;
-          if (!st.accepting) $('dtClosed').classList.remove('dt-hidden');
-          $('dtLoading').classList.add('dt-hidden');
 
-          let autoOk = false;
-          for (const raw of [sessionStorage.getItem(SESSION_AUTH_KEY), localStorage.getItem(SAVED_AUTH_KEY)]) {
-            if (autoOk || !raw) continue;
-            try {
-              const sv = JSON.parse(raw);
-              const hit = sv && sv.name ? findT(sv.name) : null;
-              if (hit && (!hit.hasPhone || String(sv.pin || '').length === 4)) {
-                st.selSelf = hit.name;
-                autoOk = await doAuth(hit.name, sv.pin || '', true);
-              }
-            } catch (_) {}
-          }
-          if (!autoOk) {
+        const savedAuth = readSavedAuth();
+        const cached = loadLocalCache();
+        let renderedFromCache = false;
+
+        // 1. HIỆN TỨC THÌ TỪ CACHE (< 0.1s) nếu đã từng mở trên máy
+        if (cached && cached.meta) {
+          applyMetaToState(cached.meta);
+          $('dtLoading').classList.add('dt-hidden');
+          renderedFromCache = true;
+          const hitSaved = savedAuth && savedAuth.name ? findT(savedAuth.name) : null;
+          if (hitSaved && (!hitSaved.hasPhone || String(savedAuth.pin || '').length === 4)) {
+            st.selSelf = hitSaved.name;
+            st.me = hitSaved;
+            st.pin = String(savedAuth.pin || '');
+            if (cached.authUser && cached.authUser.name === hitSaved.name) {
+              st.entries = Array.isArray(cached.authUser.entries) ? cached.authUser.entries : [];
+              st.hideHistNoPhone = !!cached.authUser.hideHistNoPhone;
+            }
+            openWorkspace();
+          } else {
             try {
               const p = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
               if (p && p.name && findT(p.name)) st.selSelf = p.name;
@@ -1509,10 +1607,97 @@
             $('dtAuthCard').classList.remove('dt-hidden');
             renderAuth();
           }
-        } catch (err) {
+          $('dtSyncPill').classList.remove('dt-hidden');
+        }
+
+        // 2. TẢI MỚI TRONG 1 REQUEST DUY NHẤT (kèm autoAuth nếu máy đã nhớ GV)
+        try {
+          const reqBody = { action: 'subLogPublicMeta' };
+          if (savedAuth && savedAuth.name) {
+            reqBody.teacherName = savedAuth.name;
+            reqBody.phoneLast4 = String(savedAuth.pin || '');
+          }
+          const meta = await callApi(reqBody);
+          $('dtSyncPill').classList.add('dt-hidden');
+          if (!meta || !meta.ok) {
+            if (!renderedFromCache) {
+              $('dtLoading').classList.add('dt-hidden');
+              $('dtFatal').textContent = (meta && meta.error) || 'Link không hợp lệ.';
+              $('dtFatal').classList.remove('dt-hidden');
+            }
+            return;
+          }
+
+          applyMetaToState(meta);
           $('dtLoading').classList.add('dt-hidden');
-          $('dtFatal').textContent = 'Lỗi kết nối: ' + (err.message || err);
-          $('dtFatal').classList.remove('dt-hidden');
+
+          if (meta.autoAuth) {
+            if (meta.autoAuth.ok && savedAuth && savedAuth.name) {
+              const hit = findT(savedAuth.name);
+              if (hit) {
+                const alreadyIn = !!st.me && st.me.name === hit.name;
+                st.me = hit; st.pin = String(savedAuth.pin || '');
+                st.hideHistNoPhone = !!meta.autoAuth.hideHistoryNoPhone;
+                st.entries = Array.isArray(meta.autoAuth.entries) ? meta.autoAuth.entries : [];
+                saveLocalCache();
+                if (!alreadyIn) openWorkspace();
+                else {
+                  const mySubj = priSubj(st.me.name);
+                  $('dtMeTitle').textContent = `👤 ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
+                  updateBadge();
+                  if (st.tab === 'hist') renderHist(); else renderForm();
+                }
+                return;
+              }
+            } else if (meta.autoAuth.ok === false && renderedFromCache && st.me) {
+              logoutToAuth();
+              $('dtAuthErr').textContent = 'Thông tin xác thực SĐT đã thay đổi, vui lòng nhập lại 4 số cuối SĐT.';
+              $('dtAuthErr').classList.remove('dt-hidden');
+              saveLocalCache();
+              return;
+            }
+          } else if (savedAuth && savedAuth.name) {
+            // Tương thích ngược nếu Code.gs chưa deploy bản gộp autoAuth
+            const hit = findT(savedAuth.name);
+            if (hit && (!hit.hasPhone || String(savedAuth.pin || '').length === 4)) {
+              st.selSelf = hit.name;
+              const alreadyIn = !!st.me && st.me.name === hit.name;
+              const lk = await callApi({ action: 'subLogPublicLookup', teacherName: hit.name, phoneLast4: String(savedAuth.pin || '') });
+              if (lk && lk.ok) {
+                st.me = hit; st.pin = String(savedAuth.pin || '');
+                st.hideHistNoPhone = !!lk.hideHistoryNoPhone;
+                st.entries = Array.isArray(lk.entries) ? lk.entries : [];
+                if (lk.lockedWeeks) st.lockedWeeks = lk.lockedWeeks;
+                saveLocalCache();
+                if (!alreadyIn) openWorkspace();
+                else { updateBadge(); if (st.tab === 'hist') renderHist(); else renderForm(); }
+                return;
+              } else if (alreadyIn) {
+                logoutToAuth();
+                return;
+              }
+            }
+          }
+
+          saveLocalCache();
+          if (!st.me) {
+            try {
+              const p = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+              if (p && p.name && findT(p.name)) st.selSelf = p.name;
+            } catch (_) {}
+            $('dtAuthCard').classList.remove('dt-hidden');
+            renderAuth();
+          } else {
+            updateBadge();
+            if (st.tab === 'hist') renderHist(); else renderForm();
+          }
+        } catch (err) {
+          $('dtSyncPill').classList.add('dt-hidden');
+          if (!renderedFromCache) {
+            $('dtLoading').classList.add('dt-hidden');
+            $('dtFatal').textContent = 'Lỗi kết nối: ' + (err.message || err);
+            $('dtFatal').classList.remove('dt-hidden');
+          }
         }
       }
 

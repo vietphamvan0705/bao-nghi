@@ -1568,6 +1568,28 @@
       align-items: center;
       justify-content: center;
     }
+    .bn-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 10px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .bn-sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #2563eb;
+      animation: bnPulse 1s ease-in-out infinite;
+    }
+    @keyframes bnPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -1604,6 +1626,7 @@
 
     <div id="bnNoticeBox" class="bn-banner is-info bn-hidden"></div>
     <div id="bnClosedBox" class="bn-banner is-danger bn-hidden">🔒 Nhà trường đang tạm khóa tiếp nhận đăng ký báo nghỉ. Thầy/Cô vẫn có thể tra cứu lịch đã gửi trước đó.</div>
+    <div id="bnSyncPill" class="bn-sync-pill bn-hidden" style="display:flex;width:fit-content;"><span class="bn-sync-dot"></span><span>Đang cập nhật dữ liệu mới...</span></div>
 
     <!-- Bước 1: Chọn Tổ CM & Giáo viên (2 ô mở Popup chọn kiểu App gọn đẹp) -->
     <section id="bnStepAuth" class="bn-card is-step1 bn-hidden">
@@ -1912,6 +1935,10 @@
       'use strict';
 
       const PREF_KEY = 'lv_teacher_pref_v1';
+      const SAVED_AUTH_KEY = 'sg_portal_saved_auth_v1';
+      const SESSION_AUTH_KEY = 'sg_portal_auth_v1';
+      const META_CACHE_KEY = 'sg_baonghi_meta_cache_v1';
+      const SHARED_DT_CACHE_KEY = 'sg_daythay_meta_cache_v1';
       const DEFAULT_SCRIPT_ID = 'AKfycbwP-_c3WjxQd6MQeqrg9PTYiMThgUXK20PXGMSDuY7crreNvj2euQUCtMdEUStU9mJw';
       const DEFAULT_FORM_KEY = 'bn6dac3d0db55844c5';
       try { localStorage.removeItem('tkb_leave_teacher_pref_v1'); } catch (_) {}
@@ -2358,8 +2385,11 @@
           if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
           if (res.today) state.todayIso = res.today;
           state.savedTeacherPref = { name: t.name, dept: t.dept || '' };
+          const authObj = { name: t.name, pin, dept: t.dept || '', at: Date.now() };
           try { localStorage.setItem(PREF_KEY, JSON.stringify(state.savedTeacherPref)); } catch (_) {}
-          try { sessionStorage.setItem('sg_portal_auth_v1', JSON.stringify({ name: t.name, pin, dept: t.dept || '', at: Date.now() })); } catch (_) {}
+          try { localStorage.setItem(SAVED_AUTH_KEY, JSON.stringify(authObj)); } catch (_) {}
+          try { sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authObj)); } catch (_) {}
+          saveBnLocalCache();
           enterWorkspace();
         } catch (err) {
           $('bnAuthErr').textContent = err.message || String(err);
@@ -2534,6 +2564,7 @@
                 return;
               }
               state.myEntries = Array.isArray(res.entries) ? res.entries : [];
+              saveBnLocalCache();
               renderMyEntries();
               renderCalendar();
             } catch (err) {
@@ -2879,6 +2910,7 @@
           } else {
             state.myEntries = returned;
           }
+          saveBnLocalCache();
 
           const dayLabel = fmtDayFullYear(d.date);
           const scopeLabel = describeScope(d);
@@ -2947,6 +2979,7 @@
           }
           const dayLabel = fmtDayFullYear(d.date);
           state.myEntries = Array.isArray(res.entries) ? res.entries : state.myEntries.filter((x) => x.id !== d.existingId);
+          saveBnLocalCache();
           d.submitting = false;
           closeDayModal();
           $('bnSubmitResult').textContent = `🗑️ Đã hủy đăng ký nghỉ ngày ${dayLabel}.`;
@@ -2990,7 +3023,7 @@
 
         $('btnChangeTeacher').addEventListener('click', () => {
           clearSavedTeacherPref();
-          try { sessionStorage.removeItem('sg_portal_auth_v1'); } catch (_) {}
+          try { localStorage.removeItem(SAVED_AUTH_KEY); sessionStorage.removeItem(SESSION_AUTH_KEY); } catch (_) {}
           state.verifiedTeacher = null;
           state.verifiedPin = '';
           state.hideHistoryNoPhone = false;
@@ -3038,6 +3071,7 @@
             if (res && res.ok) {
               state.myEntries = Array.isArray(res.entries) ? res.entries : [];
               if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
+              saveBnLocalCache();
               renderMyEntries();
               renderCalendar();
               okDone = true;
@@ -3375,6 +3409,90 @@
         } catch (_) {}
       }
 
+      function bnCacheId() {
+        return `${state.apiUrl}|${state.formKey}`;
+      }
+
+      function readBnSavedAuth() {
+        for (const raw of [sessionStorage.getItem(SESSION_AUTH_KEY), localStorage.getItem(SAVED_AUTH_KEY)]) {
+          if (!raw) continue;
+          try {
+            const sv = JSON.parse(raw);
+            if (sv && sv.name) return sv;
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function applyBnMeta(meta) {
+        state.todayIso = meta.today || state.todayIso || toIso(new Date());
+        state.accepting = meta.accepting !== false;
+        state.lockedWeeks = meta.lockedWeeks || {};
+        if (Array.isArray(meta.teachers) && meta.teachers.length) state.teachers = meta.teachers;
+        if (meta.schoolName) {
+          $('bnOrgLabel').textContent = meta.schoolName.toUpperCase();
+          document.title = 'Báo nghỉ GV';
+        }
+        const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
+        const bootNextSat = addDaysIso(bootNextMon, 5);
+        $('bnSubLabel').textContent = `Tuần tới: ${fmtDdMmYyyy(bootNextMon)} – ${fmtDdMmYyyy(bootNextSat)}`;
+        if (meta.note) {
+          $('bnNoticeBox').textContent = '📌 ' + meta.note;
+          $('bnNoticeBox').classList.remove('bn-hidden');
+        } else {
+          $('bnNoticeBox').classList.add('bn-hidden');
+        }
+        $('bnClosedBox').classList.toggle('bn-hidden', state.accepting);
+        state._lastSchoolName = meta.schoolName || state._lastSchoolName || 'Trường THPT Sáng Sơn';
+        state._lastNote = typeof meta.note === 'string' ? meta.note : (state._lastNote || '');
+      }
+
+      function saveBnLocalCache() {
+        if (!state.teachers.length) return;
+        try {
+          localStorage.setItem(META_CACHE_KEY, JSON.stringify({
+            id: bnCacheId(),
+            savedAt: Date.now(),
+            meta: {
+              today: state.todayIso,
+              schoolName: state._lastSchoolName || 'Trường THPT Sáng Sơn',
+              note: state._lastNote || '',
+              accepting: state.accepting,
+              lockedWeeks: state.lockedWeeks,
+              teachers: state.teachers
+            },
+            authUser: state.verifiedTeacher ? {
+              name: state.verifiedTeacher.name,
+              hideHistoryNoPhone: state.hideHistoryNoPhone,
+              entries: state.myEntries
+            } : null
+          }));
+        } catch (_) {}
+      }
+
+      function loadBnLocalCache() {
+        try {
+          const raw = localStorage.getItem(META_CACHE_KEY);
+          if (raw) {
+            const c = JSON.parse(raw);
+            if (c && c.id === bnCacheId() && c.meta && Array.isArray(c.meta.teachers) && c.meta.teachers.length) {
+              return c;
+            }
+          }
+        } catch (_) {}
+        // Dự phòng dùng chung danh sách GV từ cache Dạy thay nếu vừa chuyển tab sang lần đầu
+        try {
+          const rawDt = localStorage.getItem(SHARED_DT_CACHE_KEY);
+          if (rawDt) {
+            const cd = JSON.parse(rawDt);
+            if (cd && cd.id === bnCacheId() && cd.meta && Array.isArray(cd.meta.teachers) && cd.meta.teachers.length) {
+              return { meta: { today: cd.meta.today, schoolName: cd.meta.schoolName, accepting: true, lockedWeeks: {}, teachers: cd.meta.teachers }, authUser: null };
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
       async function boot() {
         cleanupReloadQuery();
         wireEvents();
@@ -3386,75 +3504,129 @@
         state.apiUrl = cfg.apiUrl;
         state.formKey = cfg.formKey;
         try {
-          const meta = await callApi({ action: 'leavePublicMeta' });
+          const linkDt = $('linkSwitchDayThay');
+          if (linkDt) linkDt.href = './day-thay.html' + (window.location.search || '');
+        } catch (_) {}
+
+        const savedAuth = readBnSavedAuth();
+        const cached = loadBnLocalCache();
+        let renderedFromCache = false;
+
+        // 1. HIỆN TỨC THÌ TỪ CACHE (< 0.1s) nếu máy đã từng mở Báo nghỉ hoặc Dạy thay
+        if (cached && cached.meta) {
+          applyBnMeta(cached.meta);
+          $('bnLoadingCard').classList.add('bn-hidden');
+          renderedFromCache = true;
+          const hitSa = savedAuth && savedAuth.name ? state.teachers.find((t) => t.name === savedAuth.name) : null;
+          if (hitSa && (!hitSa.hasPhone || String(savedAuth.pin || '').length === 4)) {
+            state.savedTeacherPref = { name: hitSa.name, dept: hitSa.dept || '' };
+            state.selectedDept = hitSa.dept || '';
+            state.selectedTeacherName = hitSa.name;
+            state.verifiedTeacher = hitSa;
+            state.verifiedPin = String(savedAuth.pin || '');
+            if (cached.authUser && cached.authUser.name === hitSa.name) {
+              state.myEntries = Array.isArray(cached.authUser.entries) ? cached.authUser.entries : [];
+              state.hideHistoryNoPhone = !!cached.authUser.hideHistoryNoPhone;
+            }
+            enterWorkspace();
+          } else {
+            try {
+              const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+              const foundSaved = saved && saved.name ? state.teachers.find((t) => t.name === saved.name) : null;
+              if (foundSaved) {
+                state.savedTeacherPref = { name: foundSaved.name, dept: foundSaved.dept || '' };
+                state.selectedDept = foundSaved.dept || '';
+                state.selectedTeacherName = foundSaved.name;
+              }
+            } catch (_) {}
+            renderStep1Triggers();
+            updateAuthStepForSelection(false);
+            $('bnStepAuth').classList.remove('bn-hidden');
+            $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
+          }
+          $('bnSyncPill')?.classList.remove('bn-hidden');
+        }
+
+        // 2. TẢI MỚI TRONG 1 REQUEST DUY NHẤT (kèm autoAuth nếu đã nhớ GV)
+        try {
+          const reqBody = { action: 'leavePublicMeta' };
+          if (savedAuth && savedAuth.name) {
+            reqBody.teacherName = savedAuth.name;
+            reqBody.phoneLast4 = String(savedAuth.pin || '');
+          }
+          const meta = await callApi(reqBody);
+          $('bnSyncPill')?.classList.add('bn-hidden');
           if (!meta || !meta.ok) {
-            showFatal((meta && meta.error) || 'Không tải được dữ liệu biểu mẫu báo nghỉ.');
+            if (!renderedFromCache) showFatal((meta && meta.error) || 'Không tải được dữ liệu biểu mẫu báo nghỉ.');
             return;
           }
-          state.todayIso = meta.today || toIso(new Date());
-          state.accepting = meta.accepting !== false;
-          state.lockedWeeks = meta.lockedWeeks || {};
-          state.teachers = Array.isArray(meta.teachers) ? meta.teachers : [];
 
-          if (meta.schoolName) {
-            $('bnOrgLabel').textContent = meta.schoolName.toUpperCase();
-            document.title = 'Báo nghỉ GV';
-          }
-          const bootNextMon = addDaysIso(getMondayIso(state.todayIso), 7);
-          const bootNextSat = addDaysIso(bootNextMon, 5);
-          $('bnSubLabel').textContent = `Tuần tới: ${fmtDdMmYyyy(bootNextMon)} – ${fmtDdMmYyyy(bootNextSat)}`;
-          if (meta.note) {
-            $('bnNoticeBox').textContent = '📌 ' + meta.note;
-            $('bnNoticeBox').classList.remove('bn-hidden');
-          }
-          if (!state.accepting) {
-            $('bnClosedBox').classList.remove('bn-hidden');
-          }
-
+          applyBnMeta(meta);
           $('bnLoadingCard').classList.add('bn-hidden');
           if (!state.teachers.length) {
             showFatal('Nhà trường chưa đồng bộ danh sách Giáo viên lên biểu mẫu. Vui lòng liên hệ Giáo vụ.');
             return;
           }
 
-          try {
-            const linkDt = $('linkSwitchDayThay');
-            if (linkDt) linkDt.href = './day-thay.html' + (window.location.search || '');
-          } catch (_) {}
-
-          // Tự động đăng nhập lại nếu vừa chuyển từ trang Dạy thay trong cùng phiên
           let autoEntered = false;
-          try {
-            const sa = JSON.parse(sessionStorage.getItem('sg_portal_auth_v1') || 'null');
-            if (sa && sa.name && (Date.now() - Number(sa.at || 0)) < 6 * 3600 * 1000) {
-              const hitSa = state.teachers.find((t) => t.name === sa.name);
-              if (hitSa && (!hitSa.hasPhone || String(sa.pin || '').length === 4)) {
+          if (meta.autoAuth) {
+            if (meta.autoAuth.ok && savedAuth && savedAuth.name) {
+              const hitSa = state.teachers.find((t) => t.name === savedAuth.name);
+              if (hitSa) {
+                const alreadyIn = !!(state.verifiedTeacher && state.verifiedTeacher.name === hitSa.name);
                 state.savedTeacherPref = { name: hitSa.name, dept: hitSa.dept || '' };
                 state.selectedDept = hitSa.dept || '';
                 state.selectedTeacherName = hitSa.name;
-                $('inpPin4').value = String(sa.pin || '');
-                renderStep1Triggers();
-                updateAuthStepForSelection(false);
-                const lkRes = await callApi({
-                  action: 'leavePublicLookup',
-                  teacherName: hitSa.name,
-                  phoneLast4: String(sa.pin || '')
-                });
-                if (lkRes && lkRes.ok) {
-                  state.verifiedTeacher = hitSa;
-                  state.verifiedPin = String(sa.pin || '');
-                  state.hideHistoryNoPhone = !!lkRes.hideHistoryNoPhone;
-                  state.myEntries = Array.isArray(lkRes.entries) ? lkRes.entries : [];
-                  if (lkRes.lockedWeeks) state.lockedWeeks = lkRes.lockedWeeks;
-                  if (lkRes.today) state.todayIso = lkRes.today;
-                  enterWorkspace();
-                  autoEntered = true;
-                }
+                state.verifiedTeacher = hitSa;
+                state.verifiedPin = String(savedAuth.pin || '');
+                state.hideHistoryNoPhone = !!meta.autoAuth.hideHistoryNoPhone;
+                state.myEntries = Array.isArray(meta.autoAuth.entries) ? meta.autoAuth.entries : [];
+                saveBnLocalCache();
+                if (!alreadyIn) enterWorkspace();
+                else { renderMyEntries(); renderCalendar(); }
+                autoEntered = true;
+              }
+            } else if (meta.autoAuth.ok === false && renderedFromCache && state.verifiedTeacher) {
+              $('btnChangeTeacher')?.click();
+              $('bnAuthErr').textContent = 'Thông tin xác thực SĐT đã thay đổi, vui lòng nhập lại 4 số cuối SĐT.';
+              $('bnAuthErr').classList.remove('bn-hidden');
+              saveBnLocalCache();
+              return;
+            }
+          } else if (savedAuth && savedAuth.name) {
+            // Tương thích ngược nếu Code.gs chưa deploy bản gộp autoAuth
+            const hitSa = state.teachers.find((t) => t.name === savedAuth.name);
+            if (hitSa && (!hitSa.hasPhone || String(savedAuth.pin || '').length === 4)) {
+              const alreadyIn = !!(state.verifiedTeacher && state.verifiedTeacher.name === hitSa.name);
+              state.savedTeacherPref = { name: hitSa.name, dept: hitSa.dept || '' };
+              state.selectedDept = hitSa.dept || '';
+              state.selectedTeacherName = hitSa.name;
+              $('inpPin4').value = String(savedAuth.pin || '');
+              const lkRes = await callApi({
+                action: 'leavePublicLookup',
+                teacherName: hitSa.name,
+                phoneLast4: String(savedAuth.pin || '')
+              });
+              if (lkRes && lkRes.ok) {
+                state.verifiedTeacher = hitSa;
+                state.verifiedPin = String(savedAuth.pin || '');
+                state.hideHistoryNoPhone = !!lkRes.hideHistoryNoPhone;
+                state.myEntries = Array.isArray(lkRes.entries) ? lkRes.entries : [];
+                if (lkRes.lockedWeeks) state.lockedWeeks = lkRes.lockedWeeks;
+                if (lkRes.today) state.todayIso = lkRes.today;
+                saveBnLocalCache();
+                if (!alreadyIn) enterWorkspace();
+                else { renderMyEntries(); renderCalendar(); }
+                autoEntered = true;
+              } else if (alreadyIn) {
+                $('btnChangeTeacher')?.click();
+                return;
               }
             }
-          } catch (_) {}
+          }
 
-          if (!autoEntered) {
+          saveBnLocalCache();
+          if (!autoEntered && !state.verifiedTeacher) {
             try {
               const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
               const foundSaved = saved && saved.name ? state.teachers.find((t) => t.name === saved.name) : null;
@@ -3471,7 +3643,8 @@
             $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
           }
         } catch (err) {
-          showFatal('Lỗi kết nối máy chủ: ' + (err.message || err));
+          $('bnSyncPill')?.classList.add('bn-hidden');
+          if (!renderedFromCache) showFatal('Lỗi kết nối máy chủ: ' + (err.message || err));
         }
       }
 
