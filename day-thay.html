@@ -693,7 +693,7 @@
               <span>GV dạy thay: <strong id="dtSubNameInline">—</strong></span>
               <span style="display:inline-flex;align-items:center;gap:10px;flex-shrink:0;">
                 <button type="button" id="btnClearSel" class="dt-text-link dt-hidden" style="color:#be123c;">Bỏ chọn hết</button>
-                <button type="button" id="btnPickSub" class="dt-text-link">Đổi GV</button>
+                <button type="button" id="btnPickSub" class="dt-text-link">Đổi GV (nhập hộ)</button>
               </span>
             </div>
 
@@ -712,8 +712,8 @@
         </div>
         <div class="dt-card-body">
           <div class="dt-seg3">
-            <button type="button" class="dt-seg-btn active" data-hs="this">Tuần này</button>
             <button type="button" class="dt-seg-btn" data-hs="prev">Tuần trước</button>
+            <button type="button" class="dt-seg-btn active" data-hs="this">Tuần này</button>
             <button type="button" class="dt-seg-btn" data-hs="all">Tất cả</button>
           </div>
           <div id="dtHistErr" class="dt-banner is-danger dt-hidden"></div>
@@ -1463,7 +1463,7 @@
         $('dtSubNameInline').textContent = st.subTea
           ? `${dispT(st.subTea)}${subRealSubjs.length === 1 ? ' (' + subRealSubjs[0] + ')' : ''}`
           : 'Chưa chọn (chạm để chọn)';
-        $('btnPickSub').textContent = 'Đổi GV';
+        $('btnPickSub').textContent = 'Đổi GV (nhập hộ)';
         $('btnClearSel')?.classList.toggle('dt-hidden', items.length < 2);
 
         // Danh sách tiết đã chọn (luôn bắt buộc tự chọn môn dạy, không mặc định sẵn)
