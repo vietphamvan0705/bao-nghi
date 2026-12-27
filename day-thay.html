@@ -345,8 +345,11 @@
 
     /* Status line */
     .dt-status-line {
-      padding: 8px 10px; border-radius: 9px; font-size: 12.6px; font-weight: 700;
-      border: 1px solid #cbd5e1; text-align: center; line-height: 1.4;
+      padding: 7px 10px; border-radius: 9px; font-size: 12.6px; font-weight: 700;
+      border: 1px solid #cbd5e1; text-align: center; line-height: 1.35;
+    }
+    .dt-status-sub {
+      display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; opacity: 0.92;
     }
     .dt-status-line.is-paid { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
     .dt-status-line.is-swap { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
@@ -1370,20 +1373,20 @@
 
         if (!teaOk) {
           slEl.classList.add('is-block');
-          slEl.textContent = '⚠️ Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.';
+          slEl.innerHTML = '⚠️ Chưa hợp lệ<span class="dt-status-sub">Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.</span>';
           canSend = false;
         } else if (missingSubjItems.length > 0) {
           slEl.classList.add('is-mix');
-          slEl.textContent = `👆 Chạm chọn môn dạy (${subRealSubjs.join(' / ')}) cho ${missingSubjItems.length} tiết trước khi gửi.`;
+          slEl.innerHTML = `👆 Chưa chọn môn dạy (${missingSubjItems.length} tiết)<span class="dt-status-sub">Chạm chọn (${esc(subRealSubjs.join(' / '))}) ở trên trước khi gửi.</span>`;
         } else if (swapItems.length === items.length) {
           slEl.classList.add('is-swap');
-          slEl.textContent = `🟣 Thay môn (${swapItems.length} tiết) — Tính giờ cho GV dạy thay & trừ tiến độ GV nghỉ`;
+          slEl.innerHTML = `🟣 Thay môn (${swapItems.length} tiết)<span class="dt-status-sub">Tính giờ cho GV dạy thay &amp; trừ tiến độ GV nghỉ</span>`;
         } else if (paidItems.length === items.length) {
           slEl.classList.add('is-paid');
-          slEl.textContent = `🟢 Cùng môn (${paidItems.length} tiết) — Tính giờ nếu GV nghỉ công tác / chế độ`;
+          slEl.innerHTML = `🟢 Cùng môn (${paidItems.length} tiết)<span class="dt-status-sub">Tính giờ nếu GV nghỉ công tác / chế độ</span>`;
         } else {
           slEl.classList.add('is-mix');
-          slEl.textContent = `📋 ${paidItems.length} tiết cùng môn • ${swapItems.length} tiết Thay môn`;
+          slEl.innerHTML = `📋 ${paidItems.length} tiết cùng môn • ${swapItems.length} tiết Thay môn<span class="dt-status-sub">Kiểm tra lại trước khi bấm xác nhận gửi</span>`;
         }
 
         const btn = $('btnSend');
