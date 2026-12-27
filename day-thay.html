@@ -1408,9 +1408,9 @@
           const tagTxt = isMissing
             ? 'Chưa chọn môn'
             : (isSwap ? 'Thay môn' : 'Cùng môn');
-          const pickedOther = !!(it.subSubject && !subRealSubjs.some((s) => normSubj(s) === normSubj(it.subSubject)));
-          const baseOpts = pickedOther ? [it.subSubject] : subRealSubjs.slice();
-          const otherLbl = pickedOther ? 'Đổi môn ▾' : 'Môn khác ▾';
+          const hasSubj = !!it.subSubject;
+          const baseOpts = hasSubj ? [it.subSubject] : subRealSubjs.slice();
+          const otherLbl = hasSubj ? 'Đổi môn ▾' : 'Môn khác ▾';
           const subjRowHtml = `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn:</span>`
             + baseOpts.map((s) => `<button type="button" class="dt-ms-pill${it.subSubject && normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')
             + `<button type="button" class="dt-ms-pill" data-other-k="${esc(it.key)}">${otherLbl}</button>`
