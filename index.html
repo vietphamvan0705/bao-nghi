@@ -95,7 +95,8 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: clamp(9px, 2.8vw, 13px);
+      justify-content: center;
+      gap: clamp(10px, 3vw, 14px);
     }
     .bn-school-logo-wrap {
       flex: 0 0 auto;
@@ -119,11 +120,13 @@
       border-radius: 50%;
     }
     .bn-header-text {
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
+      text-align: center;
     }
     .bn-header-utils {
       width: 100%;
@@ -255,13 +258,15 @@
       background: #ffffff;
     }
     .bn-card.is-step1 .bn-card-head {
-      background: linear-gradient(135deg, #2d62c4, #3b7be6);
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
       border-bottom: none;
       border-left: none;
-      padding: 10px 12px;
+      padding: 11px 13px;
     }
     .bn-card.is-step1 .bn-card-head h2 {
       color: #ffffff;
+      font-size: clamp(14.5px, 4.15vw, 16.5px);
+      letter-spacing: 0.15px;
     }
     .bn-card.is-identity {
       border: 1.5px solid #93c5fd;
@@ -1401,7 +1406,7 @@
     <!-- Bước 1: Chọn Tổ CM & Giáo viên (2 ô mở Popup chọn kiểu App gọn đẹp) -->
     <section id="bnStepAuth" class="bn-card is-step1 bn-hidden">
       <div class="bn-card-head">
-        <h2>👤 Bước 1: Chọn Giáo viên</h2>
+        <h2>🪪 Bước 1: Chọn Giáo viên</h2>
       </div>
       <div class="bn-card-body">
         <div class="bn-field">
