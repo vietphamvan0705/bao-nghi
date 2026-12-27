@@ -602,8 +602,8 @@
         </div>
         <p class="dt-sub" id="dtSubLabel">&nbsp;</p>
         <div class="dt-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
-          <a id="linkSwitchBaoNghi" href="./" class="dt-ps-btn">📝 Đăng kí nghỉ</a>
-          <span class="dt-ps-btn active" aria-current="page">🔄 Dạy thay / Đổi giờ</span>
+          <a id="linkSwitchBaoNghi" href="./" class="dt-ps-btn">Đăng kí nghỉ</a>
+          <span class="dt-ps-btn active" aria-current="page">Dạy thay / Đổi giờ</span>
         </div>
       </div>
     </header>
@@ -621,7 +621,7 @@
 
       <!-- ĐĂNG NHẬP 1 LẦN DUY NHẤT TRÊN ĐIỆN THOẠI -->
       <section id="dtAuthCard" class="dt-card dt-hidden">
-        <div class="dt-card-head"><strong>🪪 Xác nhận Giáo viên (chỉ làm 1 lần)</strong></div>
+        <div class="dt-card-head"><strong>Xác nhận Giáo viên (chỉ làm 1 lần)</strong></div>
         <div class="dt-card-body">
           <div class="dt-row">
             <span class="dt-lbl">Chọn Họ và tên của thầy cô</span>
@@ -645,7 +645,7 @@
       <!-- FORM TỐI GIẢN 2 BƯỚC: CHỌN GV NGHỈ -> CHẠM TRỰC TIẾP TRÊN LƯỚI TKB TUẦN -->
       <section id="dtFormCard" class="dt-card dt-hidden">
         <div class="dt-card-head">
-          <strong id="dtMeTitle">👤 —</strong>
+          <strong id="dtMeTitle">—</strong>
           <button type="button" id="btnChangeMe" class="dt-btn dt-btn-sm">Đổi GV</button>
         </div>
         <div class="dt-card-body">
@@ -690,7 +690,7 @@
           <!-- Khối xác nhận (CHỈ hiện sau khi đã chạm ít nhất 1 tiết) -->
           <div id="dtConfirmWrap" class="dt-confirm-box dt-hidden">
             <div class="dt-sub-inline">
-              <span>👤 GV dạy thay: <strong id="dtSubNameInline">—</strong></span>
+              <span>GV dạy thay: <strong id="dtSubNameInline">—</strong></span>
               <span style="display:inline-flex;align-items:center;gap:10px;flex-shrink:0;">
                 <button type="button" id="btnClearSel" class="dt-text-link dt-hidden" style="color:#be123c;">Bỏ chọn hết</button>
                 <button type="button" id="btnPickSub" class="dt-text-link">Đổi GV</button>
@@ -707,7 +707,7 @@
       <!-- TAB ĐÃ GỬI -->
       <section id="dtHistCard" class="dt-card dt-hidden">
         <div class="dt-card-head is-teal">
-          <strong>📋 Đã gửi (<span id="dtHistCnt">0</span> tiết)</strong>
+          <strong>Đã gửi (<span id="dtHistCnt">0</span> tiết)</strong>
           <span id="dtHistSubSum" style="font-size:11px;font-weight:700;color:#0f766e;opacity:0.9;"></span>
         </div>
         <div class="dt-card-body">
@@ -1159,7 +1159,7 @@
       function openWorkspace() {
         $('dtAuthCard').classList.add('dt-hidden');
         const mySubj = priSubj(st.me.name);
-        $('dtMeTitle').textContent = `👤 Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
+        $('dtMeTitle').textContent = `Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
         $('btnShare').classList.add('dt-hidden');
         $('btnReload').classList.add('dt-hidden');
         $('btnNavBack').classList.remove('dt-hidden');
@@ -1511,7 +1511,7 @@
             realSubjectsOf(st.absTea).forEach((s) => allSubjs.add(s));
             ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Tin học', 'Công nghệ', 'GDTC', 'GDQPAN', 'HĐTN-HN', 'GDĐP'].forEach((s) => allSubjs.add(s));
             const cur = rec.subSubjectOverride || '';
-            openPick('📘 Chọn môn dạy thay', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => {
+            openPick('Chọn môn dạy thay', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => {
               const nv = String(v || '').trim();
               if (nv) { rec.subSubjectOverride = nv; renderForm(); }
             });
@@ -1533,16 +1533,16 @@
         } else if (missingSubjItems.length > 0) {
           const hintList = subRealSubjs.length ? `${esc(subRealSubjs.join(' / '))} hoặc Môn khác` : 'môn dạy';
           slEl.classList.add('is-mix');
-          slEl.innerHTML = `👆 Chưa chọn môn dạy (${missingSubjItems.length} tiết)<span class="dt-status-sub">Chạm chọn ${hintList} ở trên trước khi gửi.</span>`;
+          slEl.innerHTML = `Chưa chọn môn dạy (${missingSubjItems.length} tiết)<span class="dt-status-sub">Chạm chọn ${hintList} ở trên trước khi gửi.</span>`;
         } else if (swapItems.length === items.length) {
           slEl.classList.add('is-swap');
-          slEl.innerHTML = `🟣 Thay môn (${swapItems.length} tiết)<span class="dt-status-sub">Tính giờ cho GV dạy thay &amp; trừ tiến độ GV nghỉ</span>`;
+          slEl.innerHTML = `Thay môn (${swapItems.length} tiết)<span class="dt-status-sub">Tính giờ cho GV dạy thay &amp; trừ tiến độ GV nghỉ</span>`;
         } else if (paidItems.length === items.length) {
           slEl.classList.add('is-paid');
-          slEl.innerHTML = `🟢 Cùng môn (${paidItems.length} tiết)<span class="dt-status-sub">Tính giờ nếu GV nghỉ công tác / chế độ</span>`;
+          slEl.innerHTML = `Cùng môn (${paidItems.length} tiết)<span class="dt-status-sub">Tính giờ nếu GV nghỉ công tác / chế độ</span>`;
         } else {
           slEl.classList.add('is-mix');
-          slEl.innerHTML = `📋 ${paidItems.length} tiết cùng môn • ${swapItems.length} tiết Thay môn<span class="dt-status-sub">Kiểm tra lại trước khi bấm xác nhận gửi</span>`;
+          slEl.innerHTML = `${paidItems.length} tiết cùng môn • ${swapItems.length} tiết Thay môn<span class="dt-status-sub">Kiểm tra lại trước khi bấm xác nhận gửi</span>`;
         }
 
         const btn = $('btnSend');
@@ -1684,7 +1684,7 @@
           else if ($('dtModalBg').classList.contains('open')) $('dtModalBg').classList.remove('open');
         });
 
-        $('btnPickSelf').onclick = () => openPick('👤 Chọn tên Thầy/Cô', st.teachers.map((t) => ({ value: t.name, label: t.displayName || t.name, sub: priSubj(t.name) || t.dept || '' })), st.selSelf, false, (v) => {
+        $('btnPickSelf').onclick = () => openPick('Chọn tên Thầy/Cô', st.teachers.map((t) => ({ value: t.name, label: t.displayName || t.name, sub: priSubj(t.name) || t.dept || '' })), st.selSelf, false, (v) => {
           st.selSelf = v; $('inpPin4').value = ''; $('dtAuthErr').classList.add('dt-hidden'); renderAuth();
           const t = findT(v); if (t && t.hasPhone) setTimeout(() => $('inpPin4').focus(), 70);
         });
@@ -1693,7 +1693,7 @@
         $('btnAuthGo').onclick = () => doAuth();
         $('btnChangeMe').onclick = logoutToAuth;
 
-        $('btnPickAbs').onclick = () => openPick('👤 Chọn GV nghỉ dạy', buildAbsPickerSections(), st.absTea, false, (v) => {
+        $('btnPickAbs').onclick = () => openPick('Chọn GV nghỉ dạy', buildAbsPickerSections(), st.absTea, false, (v) => {
           st.absTea = v;
           st.selMap.clear();
           st.mSlots.clear();
@@ -1720,7 +1720,7 @@
           const opts = st.teachers.filter((t) => t.name !== st.absTea).map((t) => ({
             value: t.name, label: t.displayName || t.name, sub: priSubj(t.name)
           }));
-          openPick('👤 Chọn GV dạy thay', opts, st.subTea, false, (v) => {
+          openPick('Chọn GV dạy thay', opts, st.subTea, false, (v) => {
             st.subTea = v;
             st.mAbsSubj = '';
             st.selMap.forEach((rec) => { rec.subSubjectOverride = ''; });
@@ -1735,7 +1735,7 @@
           realSubjectsOf(st.absTea).forEach((s) => allSubjs.add(s));
           ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Tin học', 'Công nghệ', 'GDTC', 'GDQPAN', 'HĐTN-HN', 'GDĐP'].forEach((s) => allSubjs.add(s));
           const cur = st.mAbsSubj || priSubj(st.subTea) || priSubj(st.absTea);
-          openPick('📘 Chọn môn', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => { st.mAbsSubj = String(v || '').trim(); renderForm(); });
+          openPick('Chọn môn', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => { st.mAbsSubj = String(v || '').trim(); renderForm(); });
         };
         $('btnAddSlot').onclick = () => {
           if (!st.mCls || !st.mSlots.size) {
@@ -2009,7 +2009,7 @@
                 if (!alreadyIn) openWorkspace();
                 else {
                   const mySubj = priSubj(st.me.name);
-                  $('dtMeTitle').textContent = `👤 Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
+                  $('dtMeTitle').textContent = `Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
                   updateBadge();
                   if (st.tab === 'hist') renderHist(); else renderForm();
                 }
