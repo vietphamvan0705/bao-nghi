@@ -1432,7 +1432,7 @@
         const addBtn = $('btnAddSlot');
         if (addBtn) addBtn.textContent = st.mSlots.size ? `+ Thêm (${st.mSlots.size})` : '+ Thêm';
         const effManualAbsSubj = st.mAbsSubj || priSubj(st.subTea) || priSubj(st.absTea);
-        $('dtAbsSubjTxt').textContent = effManualAbsSubj ? `Môn dạy thay: ${effManualAbsSubj}` : 'Chạm chọn môn dạy thay...';
+        $('dtAbsSubjTxt').textContent = effManualAbsSubj ? `Môn dạy thay: ${effManualAbsSubj} (bấm vào để đổi môn)` : 'Chạm chọn môn dạy thay...';
         $('dtAbsSubjTxt').classList.toggle('ph', !effManualAbsSubj);
         $('btnPickAbsSubj').classList.toggle('has-val', !!effManualAbsSubj);
 
