@@ -70,7 +70,7 @@
     .bn-page {
       width: 100%;
       max-width: 100%;
-      min-height: 100dvh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
@@ -209,6 +209,7 @@
       border-radius: 15px;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
       overflow: hidden;
+      contain: layout style;
     }
     .bn-card-head {
       width: 100%;
@@ -1403,9 +1404,11 @@
       right: 0;
       bottom: 0;
       z-index: 80;
-      background: rgba(255, 255, 255, 0.98);
+      background: #ffffff;
       border-top: 1px solid #cbd5e1;
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
       padding: 5px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     }
     .bn-bottom-inner {
@@ -3137,7 +3140,7 @@
 
         // Cử chỉ vuốt từ trái sang phải (chuẩn iOS Back) để đóng popup hoặc lùi về mục trước
         (function wireSwipeBack() {
-          let sx = 0, sy = 0, st = 0, active = false;
+          let sx = 0, sy = 0, st = 0, active = false, startTarget = null;
           function isHorizScrollable(el) {
             let cur = el;
             while (cur && cur !== document.body && cur !== document.documentElement) {
@@ -3149,19 +3152,22 @@
             return false;
           }
           document.addEventListener('touchstart', (e) => {
-            if (!e.touches || e.touches.length !== 1) { active = false; return; }
+            if (!e.touches || e.touches.length !== 1) { active = false; startTarget = null; return; }
             const t = e.touches[0];
-            if (t.clientX < 16 || isHorizScrollable(e.target)) { active = false; return; }
-            sx = t.clientX; sy = t.clientY; st = Date.now(); active = true;
+            if (t.clientX < 16) { active = false; startTarget = null; return; }
+            sx = t.clientX; sy = t.clientY; st = Date.now(); active = true; startTarget = e.target;
           }, { passive: true });
           document.addEventListener('touchend', (e) => {
             if (!active || !e.changedTouches || !e.changedTouches.length) return;
             active = false;
+            const target = startTarget;
+            startTarget = null;
             const t = e.changedTouches[0];
             const dx = t.clientX - sx;
             const dy = Math.abs(t.clientY - sy);
             const dt = Date.now() - st;
             if (dx < 75 || dy > 55 || dx < dy * 1.6 || dt > 650) return;
+            if (target && isHorizScrollable(target)) return;
 
             if ($('bnConfirmBg')?.classList.contains('open')) { $('btnConfirmNo')?.click(); return; }
             if ($('bnSentDoneBg')?.classList.contains('open')) { closeSentDoneModal(); return; }
