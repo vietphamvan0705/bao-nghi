@@ -324,9 +324,21 @@
     .dt-rsn-btn.is-pers.active { background: #fff1f2; border-color: #be123c; color: #be123c; }
 
     /* Compact manual fallback */
+    .dt-mgrid-wrap {
+      border: 1px solid #bfdbfe; border-radius: 9px; overflow: hidden; background: #ffffff;
+    }
+    .dt-mgrid-btn {
+      width: 100%; height: 24px; padding: 0; border: 1px solid transparent; border-radius: 4px;
+      background: transparent; color: #94a3b8; font-family: inherit; font-size: 11px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .dt-mgrid-btn:active { background: #e0edff; }
+    .dt-mgrid-btn.sel {
+      background: #1d4ed8; border-color: #1e3a8a; color: #ffffff;
+    }
     .dt-manual {
-      padding: 9px 10px; border-radius: 11px; background: #f8fafc; border: 1px solid #cbd5e1;
-      display: flex; flex-direction: column; gap: 7px;
+      padding: 6px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
+      display: flex; flex-direction: column; gap: 6px;
     }
     .dt-seg2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .dt-seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -557,38 +569,20 @@
               </div>
             </div>
 
-            <!-- Nhập tiết ngoài TKB (chỉ hiện khi bấm "+ Ngoài TKB") -->
+            <!-- Nhập tiết ngoài TKB / tuần không có TKB — chọn dọc kiểu lưới TKB siêu gọn -->
             <div id="dtManualBox" class="dt-manual dt-hidden">
-              <div class="dt-seg6">
-                <button type="button" class="dt-seg-btn active" data-md="2">T2</button>
-                <button type="button" class="dt-seg-btn" data-md="3">T3</button>
-                <button type="button" class="dt-seg-btn" data-md="4">T4</button>
-                <button type="button" class="dt-seg-btn" data-md="5">T5</button>
-                <button type="button" class="dt-seg-btn" data-md="6">T6</button>
-                <button type="button" class="dt-seg-btn" data-md="7">T7</button>
-              </div>
-              <div class="dt-seg2">
-                <button type="button" class="dt-seg-btn active" data-ms="Sáng">Sáng</button>
-                <button type="button" class="dt-seg-btn" data-ms="Chiều">Chiều</button>
-              </div>
-              <div class="dt-per-row">
-                <button type="button" class="dt-per-btn" data-mp="1">T1</button>
-                <button type="button" class="dt-per-btn" data-mp="2">T2</button>
-                <button type="button" class="dt-per-btn" data-mp="3">T3</button>
-                <button type="button" class="dt-per-btn" data-mp="4">T4</button>
-                <button type="button" class="dt-per-btn" data-mp="5">T5</button>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <button type="button" id="btnPickCls" class="dt-picker" style="min-height:40px;font-size:14px;padding:6px 12px;">
+              <div id="dtManualGridWrap" class="dt-mgrid-wrap"></div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <button type="button" id="btnPickCls" class="dt-picker" style="min-height:36px;font-size:13.5px;padding:4px 10px;">
                   <span class="txt ph" id="dtClsTxt">Chọn Lớp...</span>
                   <span class="arr">▾</span>
                 </button>
-                <button type="button" id="btnPickAbsSubj" class="dt-picker" style="min-height:40px;font-size:14px;padding:6px 12px;">
+                <button type="button" id="btnPickAbsSubj" class="dt-picker" style="min-height:36px;font-size:13.5px;padding:4px 10px;">
                   <span class="txt ph" id="dtAbsSubjTxt">Môn nghỉ...</span>
                   <span class="arr">▾</span>
                 </button>
               </div>
-              <button type="button" id="btnAddSlot" class="dt-btn dt-btn-soft" style="min-height:38px;font-size:13.5px;">+ Thêm tiết này</button>
+              <button type="button" id="btnAddSlot" class="dt-btn dt-btn-soft" style="min-height:36px;font-size:13px;">+ Thêm tiết này</button>
             </div>
           </div>
 
@@ -712,7 +706,7 @@
         tab: 'form', histScope: 'this',
         weekMon: '', absTea: '', subTea: '',
         selMap: new Map(), // key: "date|S/C|period|className" -> { date, dow, session, period, className, absentSubject, subSubjectOverride, manual }
-        manualOpen: false, mDow: 2, mSess: 'Sáng', mPers: new Set(), mCls: '', mAbsSubj: '',
+        manualOpen: false, mSlots: new Set(), mCls: '', mAbsSubj: '',
         pickSections: [], pickCb: null
       };
 
@@ -1067,9 +1061,7 @@
         st.subTea = st.me.name;
         st.absTea = '';
         st.selMap.clear();
-        st.mPers.clear(); st.manualOpen = false;
-        const todayD = parseIso(st.todayIso || toIso(new Date()));
-        st.mDow = (todayD && todayD.getDay() >= 1 && todayD.getDay() <= 6) ? (todayD.getDay() + 1) : 2;
+        st.mSlots.clear(); st.manualOpen = false;
         updateBadge();
         switchTab(st.accepting ? 'form' : 'hist');
       }
@@ -1297,13 +1289,45 @@
           };
         });
 
-        // Manual fallback box
+        // Manual fallback box (lưới chọn tiết siêu gọn kiểu TKB)
         $('btnToggleManual').classList.toggle('dt-hidden', wkLocked);
         $('dtManualBox').classList.toggle('dt-hidden', wkLocked || !st.manualOpen);
         $('btnToggleManual').textContent = st.manualOpen ? '− Ẩn' : '+ Ngoài TKB';
-        document.querySelectorAll('[data-md]').forEach((b) => b.classList.toggle('active', +b.dataset.md === st.mDow));
-        document.querySelectorAll('[data-ms]').forEach((b) => b.classList.toggle('active', b.dataset.ms === st.mSess));
-        document.querySelectorAll('[data-mp]').forEach((b) => b.classList.toggle('active', st.mPers.has(+b.dataset.mp)));
+        if (!wkLocked && st.manualOpen) {
+          const mgWrap = $('dtManualGridWrap');
+          let mh = '<table class="dt-tkb-tbl"><thead><tr><th class="col-p">T</th>';
+          for (let dow = 2; dow <= 7; dow++) {
+            const dIso = addDays(st.weekMon, dow - 2);
+            mh += `<th class="${dIso === st.todayIso ? 'is-today' : ''}">T${dow}<span class="dt-th-date">${fmtDm(dIso)}</span></th>`;
+          }
+          mh += '</tr></thead><tbody>';
+          const drawManSess = (sc, lbl, cls, maxP) => {
+            mh += `<tr class="dt-tkb-sess-row ${cls}"><td colspan="7">${lbl}</td></tr>`;
+            for (let p = 1; p <= maxP; p++) {
+              mh += `<tr><td class="dt-p-num${sc === 'C' ? ' is-a' : ''}">${p}</td>`;
+              for (let dow = 2; dow <= 7; dow++) {
+                const mk = `${dow}|${sc}|${p}`;
+                const sel = st.mSlots.has(mk);
+                mh += `<td><button type="button" class="dt-mgrid-btn${sel ? ' sel' : ''}" data-mk="${mk}" aria-label="T${dow} ${sc === 'C' ? 'Chiều' : 'Sáng'} tiết ${p}">${sel ? '✓' : ''}</button></td>`;
+              }
+              mh += '</tr>';
+            }
+          };
+          drawManSess('S', '☀ BUỔI SÁNG', 'is-m', 5);
+          mh += '<tr class="dt-tkb-sess-row is-brk"><td colspan="7">— NGHỈ TRƯA —</td></tr>';
+          drawManSess('C', '🌤 BUỔI CHIỀU', 'is-a', 3);
+          mh += '</tbody></table>';
+          mgWrap.innerHTML = mh;
+          mgWrap.querySelectorAll('[data-mk]').forEach((b) => {
+            b.onclick = () => {
+              const mk = b.dataset.mk;
+              st.mSlots.has(mk) ? st.mSlots.delete(mk) : st.mSlots.add(mk);
+              renderForm();
+            };
+          });
+        }
+        const addBtn = $('btnAddSlot');
+        if (addBtn) addBtn.textContent = st.mSlots.size ? `+ Thêm (${st.mSlots.size} tiết)` : '+ Thêm tiết đã chọn';
         $('dtClsTxt').textContent = st.mCls || 'Chọn Lớp...';
         $('dtClsTxt').classList.toggle('ph', !st.mCls);
         $('btnPickCls').classList.toggle('has-val', !!st.mCls);
@@ -1535,6 +1559,7 @@
         $('btnPickAbs').onclick = () => openPick('👤 Chọn GV nghỉ dạy', buildAbsPickerSections(), st.absTea, false, (v) => {
           st.absTea = v;
           st.selMap.clear();
+          st.mSlots.clear();
           st.manualOpen = false;
           st.mAbsSubj = '';
           if (st.subTea === v) st.subTea = '';
@@ -1542,11 +1567,11 @@
           renderForm();
         });
 
-        $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); renderForm(); };
+        $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); st.mSlots.clear(); renderForm(); };
         $('btnWkNext').onclick = () => {
           const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
           if (maxWk && st.weekMon >= maxWk) return;
-          st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); renderForm();
+          st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); st.mSlots.clear(); renderForm();
         };
 
         $('btnPickSub').onclick = () => {
@@ -1561,9 +1586,6 @@
         };
 
         $('btnToggleManual').onclick = () => { st.manualOpen = !st.manualOpen; renderForm(); };
-        document.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { st.mDow = +b.dataset.md; renderForm(); }; });
-        document.querySelectorAll('[data-ms]').forEach((b) => { b.onclick = () => { st.mSess = b.dataset.ms; renderForm(); }; });
-        document.querySelectorAll('[data-mp]').forEach((b) => { b.onclick = () => { const p = +b.dataset.mp; st.mPers.has(p) ? st.mPers.delete(p) : st.mPers.add(p); renderForm(); }; });
         $('btnPickCls').onclick = () => openPick('🏫 Chọn Lớp', (st.classes || []).map((c) => ({ value: c, label: `Lớp ${c}` })), st.mCls, true, (v) => { st.mCls = String(v || '').trim().toUpperCase(); renderForm(); });
         $('btnPickAbsSubj').onclick = () => {
           const allSubjs = new Set(realSubjectsOf(st.absTea));
@@ -1572,19 +1594,24 @@
           openPick('📘 Chọn môn nghỉ', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => { st.mAbsSubj = String(v || '').trim(); renderForm(); });
         };
         $('btnAddSlot').onclick = () => {
-          if (!st.mCls || !st.mPers.size) return;
-          const dIso = addDays(st.weekMon, st.mDow - 2);
+          if (!st.mCls || !st.mSlots.size) {
+            alertBox('Chưa đủ thông tin', 'Vui lòng chạm chọn ít nhất <strong>1 ô tiết</strong> trên lưới và chọn <strong>Lớp</strong> trước khi bấm Thêm.');
+            return;
+          }
           const aSubj = st.mAbsSubj || priSubj(st.absTea);
-          Array.from(st.mPers).sort((a, b) => a - b).forEach((p) => {
-            const k = slotKey(dIso, st.mSess, p, st.mCls);
+          Array.from(st.mSlots).forEach((mk) => {
+            const parts = mk.split('|');
+            const dow = +parts[0], sess = parts[1] === 'C' ? 'Chiều' : 'Sáng', p = +parts[2];
+            const dIso = addDays(st.weekMon, dow - 2);
+            const k = slotKey(dIso, sess, p, st.mCls);
             if (!st.selMap.has(k) && !(st.claimedSlots && st.claimedSlots[k])) {
               st.selMap.set(k, {
-                date: dIso, dow: st.mDow, session: st.mSess, period: p,
+                date: dIso, dow, session: sess, period: p,
                 className: st.mCls, absentSubject: aSubj, subSubjectOverride: '', manual: true
               });
             }
           });
-          st.mPers.clear();
+          st.mSlots.clear();
           renderForm();
         };
 
