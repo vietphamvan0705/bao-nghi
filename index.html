@@ -1401,17 +1401,17 @@
       display: block;
     }
 
-    /* Thanh tiện ích đáy cố định kiểu App di động */
+    /* Thanh tiện ích đáy cố định kiểu App di động — con trực tiếp của body, giống TKB All-in-One */
     .bn-bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 80;
+      z-index: 9500;
       background: #ffffff;
       border-top: 1px solid #cbd5e1;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
-      padding: 5px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     }
     .bn-bottom-bar::after {
       content: "";
@@ -1632,6 +1632,7 @@
       <span>Trường THPT Sáng Sơn • Cổng đăng ký báo nghỉ giáo viên</span>
     </div>
   </main>
+  </div>
 
   <nav class="bn-bottom-bar" aria-label="Thanh tiện ích nhanh">
     <div class="bn-bottom-inner">
@@ -1662,7 +1663,6 @@
       </button>
     </div>
   </nav>
-  </div>
 
   <!-- Popup Chọn Tổ chuyên môn -->
   <div id="bnDeptModalBg" class="bn-modal-bg" role="dialog" aria-modal="true" aria-label="Chọn Tổ chuyên môn">
