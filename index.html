@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Báo nghỉ GV" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Báo nghỉ GV</title>
@@ -80,9 +80,9 @@
       width: 100%;
       max-width: 100%;
       overflow: hidden;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%);
       color: #ffffff;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 11px max(12px, env(safe-area-inset-left, 0px));
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 13px max(12px, env(safe-area-inset-left, 0px));
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     }
     .bn-header-inner {
@@ -185,7 +185,7 @@
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: 11px max(10px, env(safe-area-inset-right, 0px)) 20px max(10px, env(safe-area-inset-left, 0px));
+      padding: 11px max(10px, env(safe-area-inset-right, 0px)) calc(76px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
     }
     .bn-main > * {
       width: 100%;
@@ -195,7 +195,7 @@
     .bn-main > *:last-child { margin-bottom: 0; }
     @media (min-width: 400px) {
       .bn-main {
-        padding: 12px max(12px, env(safe-area-inset-right, 0px)) 22px max(12px, env(safe-area-inset-left, 0px));
+        padding: 12px max(12px, env(safe-area-inset-right, 0px)) calc(78px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
       }
       .bn-main > * { margin-bottom: 14px; }
     }
@@ -737,14 +737,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       padding: 10px 12px;
-      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      background: linear-gradient(135deg, #dbeafe 0%, #e8f1ff 100%);
     }
-    .bn-identity-bar > div { flex: 1 1 auto; min-width: 0; }
-    .bn-identity-bar .bn-btn { flex-shrink: 0; white-space: nowrap; }
-    .bn-identity-name { font-size: clamp(14px, 4vw, 15px); font-weight: 700; color: #1e3a8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bn-identity-dept { font-size: 12px; color: #475569; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-identity-left {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bn-identity-avatar {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+    .bn-identity-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+    }
+    .bn-identity-bar .bn-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: #ffffff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+    .bn-identity-name { width: 100%; font-size: clamp(14px, 4vw, 15.5px); font-weight: 700; color: #1e3a8a; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-identity-dept { width: 100%; font-size: 12.5px; color: #1e40af; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bn-sent-jump-bar {
       width: 100%;
       border: none;
@@ -1345,28 +1377,89 @@
     }
     @keyframes bnSpin { to { transform: rotate(360deg); } }
     .bn-foot {
-      flex-shrink: 0;
-      width: 100%;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-      color: rgba(255, 255, 255, 0.96);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       text-align: center;
-      font-size: clamp(11px, 3vw, 12.5px);
-      font-weight: 600;
-      padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.14);
+      font-size: 11.5px;
+      color: #64748b;
+      padding: 4px 0 8px;
     }
     .bn-foot-logo {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.78);
       object-fit: contain;
       flex-shrink: 0;
       display: block;
+    }
+
+    /* Thanh tiện ích đáy cố định kiểu App di động */
+    .bn-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid #cbd5e1;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 5px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    }
+    .bn-bottom-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      gap: 4px;
+    }
+    .bn-bnav-btn {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 46px;
+      padding: 4px 4px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: clamp(10.5px, 2.9vw, 11.5px);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    .bn-bnav-btn:hover { background: #f1f5f9; color: #1e3a8a; }
+    .bn-bnav-btn:active { background: #e2e8f0; }
+    .bn-bnav-btn.is-active { color: #1d4ed8; background: #eff6ff; }
+    .bn-bnav-btn.is-share { color: #0f766e; }
+    .bn-bnav-btn:disabled { opacity: 0.55; cursor: wait; }
+    .bn-bnav-ico { font-size: 16px; line-height: 1; }
+    .bn-bnav-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 20px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
   </style>
 </head>
@@ -1381,10 +1474,6 @@
         </div>
       </div>
       <p class="bn-sub" id="bnSubLabel">Đăng ký ngày nghỉ dự kiến trên lịch tuần / tháng</p>
-      <div class="bn-header-utils">
-        <button type="button" id="btnSharePage" class="bn-reload-btn is-share" title="Chia sẻ hoặc sao chép đường link Cổng Báo nghỉ GV" aria-label="Chia sẻ link">🔗 Chia sẻ link</button>
-        <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
-      </div>
     </div>
   </header>
 
@@ -1446,9 +1535,17 @@
     <!-- Thanh GV đã xác nhận -->
     <section id="bnIdentityCard" class="bn-card is-identity bn-hidden">
       <div class="bn-identity-bar">
-        <div>
-          <div class="bn-identity-name" id="bnIdName">—</div>
-          <div class="bn-identity-dept" id="bnIdDept">—</div>
+        <div class="bn-identity-left">
+          <div class="bn-identity-avatar" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="bn-identity-info">
+            <div class="bn-identity-name" id="bnIdName">—</div>
+            <div class="bn-identity-dept" id="bnIdDept">—</div>
+          </div>
         </div>
         <button type="button" id="btnChangeTeacher" class="bn-btn bn-btn-sm">Đổi GV</button>
       </div>
@@ -1513,12 +1610,34 @@
     <div id="bnInstallBar" class="bn-install-bar bn-hidden">
       <button type="button" id="btnInstallApp" class="bn-install-btn">📲 Đưa "Báo nghỉ GV" ra màn hình chính</button>
     </div>
+
+    <div class="bn-foot">
+      <img src="./icons/school-logo.png?v=4" onerror="this.onerror=null;this.src='./bao-nghi-assets/icons/school-logo.png';" alt="Logo Trường THPT Sáng Sơn" class="bn-foot-logo" />
+      <span>Trường THPT Sáng Sơn • Cổng đăng ký báo nghỉ giáo viên</span>
+    </div>
   </main>
 
-  <footer class="bn-foot">
-    <img src="./icons/school-logo.png?v=4" onerror="this.onerror=null;this.src='./bao-nghi-assets/icons/school-logo.png';" alt="Logo Trường THPT Sáng Sơn" class="bn-foot-logo" />
-    <span>Trường THPT Sáng Sơn • Cổng đăng ký báo nghỉ giáo viên</span>
-  </footer>
+  <nav class="bn-bottom-bar" aria-label="Thanh tiện ích nhanh">
+    <div class="bn-bottom-inner">
+      <button type="button" id="btnNavPickDay" class="bn-bnav-btn is-active bn-hidden" title="Chuyển nhanh tới lịch chọn ngày nghỉ">
+        <span class="bn-bnav-ico">📅</span>
+        <span>Chọn ngày</span>
+      </button>
+      <button type="button" id="btnNavSentList" class="bn-bnav-btn bn-hidden" title="Xem danh sách ngày nghỉ đã gửi">
+        <span class="bn-bnav-ico">📋</span>
+        <span>Đã gửi</span>
+        <span id="bnNavSentBadge" class="bn-bnav-badge bn-hidden">0</span>
+      </button>
+      <button type="button" id="btnSharePage" class="bn-bnav-btn is-share" title="Chia sẻ hoặc sao chép đường link Cổng Báo nghỉ GV">
+        <span class="bn-bnav-ico">🔗</span>
+        <span id="bnShareLbl">Chia sẻ link</span>
+      </button>
+      <button type="button" id="btnReloadPage" class="bn-bnav-btn" title="Tải lại trang và cập nhật bản mới nhất">
+        <span class="bn-bnav-ico">↻</span>
+        <span id="bnReloadLbl">Tải lại</span>
+      </button>
+    </div>
+  </nav>
   </div>
 
   <!-- Popup Chọn Tổ chuyên môn -->
@@ -2132,8 +2251,10 @@
         $('bnStepAuth').classList.add('bn-hidden');
         $('bnStepAuthActionCard')?.classList.add('bn-hidden');
         $('bnIdentityCard').classList.remove('bn-hidden');
-        $('bnIdName').textContent = `👤 ${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
-        $('bnIdDept').textContent = t.dept ? `Tổ ${t.dept}` : 'Giáo viên nhà trường';
+        $('bnIdName').textContent = `${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
+        $('bnIdDept').textContent = t.dept ? (/^tổ\s/i.test(t.dept) ? t.dept : `Tổ ${t.dept}`) : 'Giáo viên nhà trường';
+        $('btnNavPickDay')?.classList.remove('bn-hidden');
+        $('btnNavSentList')?.classList.remove('bn-hidden');
         $('bnNoPhonePrivacyBox').classList.toggle('bn-hidden', !state.hideHistoryNoPhone);
 
         const nextMon = addDaysIso(getMondayIso(state.todayIso), 7);
@@ -2156,6 +2277,11 @@
       function renderMyEntries() {
         const list = state.myEntries || [];
         $('bnMyEntriesCount').textContent = String(list.length);
+        const navBadge = $('bnNavSentBadge');
+        if (navBadge) {
+          navBadge.textContent = String(list.length);
+          navBadge.classList.toggle('bn-hidden', list.length === 0);
+        }
         const jumpBtn = $('btnJumpSent');
         if (jumpBtn) {
           jumpBtn.classList.toggle('bn-hidden', list.length === 0);
@@ -2717,6 +2843,9 @@
           state.selectedDept = '';
           state.myEntries = [];
           $('bnIdentityCard').classList.add('bn-hidden');
+          $('btnNavPickDay')?.classList.add('bn-hidden');
+          $('btnNavSentList')?.classList.add('bn-hidden');
+          $('bnNavSentBadge')?.classList.add('bn-hidden');
           $('btnJumpSent')?.classList.add('bn-hidden');
           $('bnNoPhonePrivacyBox').classList.add('bn-hidden');
           $('bnMyEntriesCard').classList.add('bn-hidden');
@@ -2939,6 +3068,20 @@
         $('btnInstallOk')?.addEventListener('click', closeInstallModal);
         installBg?.addEventListener('click', (e) => { if (e.target === installBg) closeInstallModal(); });
 
+        $('btnNavPickDay')?.addEventListener('click', () => {
+          $('btnNavPickDay')?.classList.add('is-active');
+          $('btnNavSentList')?.classList.remove('is-active');
+          $('bnStepPick')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        $('btnNavSentList')?.addEventListener('click', () => {
+          $('btnNavSentList')?.classList.add('is-active');
+          $('btnNavPickDay')?.classList.remove('is-active');
+          const target = $('bnMyEntriesCard') && !$('bnMyEntriesCard').classList.contains('bn-hidden')
+            ? $('bnMyEntriesCard')
+            : $('bnStepPick');
+          target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
         const shareBtn = $('btnSharePage');
         if (shareBtn) {
           shareBtn.addEventListener('click', async () => {
@@ -2966,9 +3109,12 @@
                 document.execCommand('copy');
                 ta.remove();
               }
-              const oldTxt = shareBtn.textContent;
-              shareBtn.textContent = '✓ Đã chép link';
-              setTimeout(() => { shareBtn.textContent = oldTxt; }, 2200);
+              const lbl = $('bnShareLbl');
+              if (lbl) {
+                const oldTxt = lbl.textContent;
+                lbl.textContent = 'Đã chép!';
+                setTimeout(() => { lbl.textContent = oldTxt; }, 2200);
+              }
             } catch (_) {
               window.prompt('Sao chép đường link Cổng Báo nghỉ GV:', shareUrl);
             }
@@ -2979,7 +3125,8 @@
         if (reloadBtn) {
           reloadBtn.addEventListener('click', async () => {
             reloadBtn.disabled = true;
-            reloadBtn.textContent = '↻ Đang tải...';
+            const rLbl = $('bnReloadLbl');
+            if (rLbl) rLbl.textContent = 'Đang tải...';
             try {
               const pageUrl = window.location.origin + window.location.pathname;
               await Promise.race([
