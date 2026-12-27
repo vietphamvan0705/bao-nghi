@@ -1327,6 +1327,12 @@
     .bn-choice-btn.active.is-must { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
     .bn-choice-btn.active.is-prefer { background: #fffbeb; border-color: #d97706; color: #92400e; }
     .bn-choice-btn.active.is-reason { background: #eff6ff; border-color: #1d4ed8; color: #1e3a8a; }
+    .bn-choice-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .bn-choice-3 .bn-choice-btn { padding: 8px 6px; font-size: 12.2px; }
+    @media (max-width: 355px) {
+      .bn-choice-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bn-choice-3 .bn-choice-btn:last-child { grid-column: span 2; }
+    }
     .bn-dm-foot {
       padding: 10px 12px;
       background: #f8fafc;
@@ -1867,8 +1873,9 @@
 
         <div class="bn-field">
           <span class="bn-label">3. Lý do <span style="color:#dc2626;">*</span></span>
-          <div class="bn-choice-2">
+          <div class="bn-choice-3">
             <button type="button" class="bn-choice-btn is-reason" data-dm-rtype="work">📌 Công tác</button>
+            <button type="button" class="bn-choice-btn is-reason" data-dm-rtype="regime">🩺 Nghỉ có chế độ</button>
             <button type="button" class="bn-choice-btn is-reason" data-dm-rtype="personal">👤 Lý do riêng</button>
           </div>
         </div>
@@ -2084,8 +2091,17 @@
       function formatEntryReason(item) {
         if (!item) return '';
         if (item.reasonType === 'work') return 'Công tác';
+        if (item.reasonType === 'regime') return 'Nghỉ có chế độ';
         if (item.reasonType === 'personal') return 'Lý do riêng';
         return '';
+      }
+
+      function parseReasonTypeFromText(raw) {
+        const r = String(raw || '').trim();
+        if (!r) return '';
+        if (/chế độ/i.test(r)) return 'regime';
+        if (/^công tác$/i.test(r)) return 'work';
+        return 'personal';
       }
 
       function resolveApiConfig() {
@@ -2526,7 +2542,6 @@
             state.viewWeekMon = getMondayIso(ent.date);
             renderCalendar();
             const rRaw = String(ent.reason || '').trim();
-            const isWork = /^công tác$/i.test(rRaw);
             openDayModal(ent.date, {
               date: ent.date,
               existingId: ent.id,
@@ -2534,7 +2549,7 @@
               morningPeriods: Array.isArray(ent.morningPeriods) ? ent.morningPeriods.slice() : [],
               afternoonPeriods: Array.isArray(ent.afternoonPeriods) ? ent.afternoonPeriods.slice() : [],
               priority: ent.priority === 'prefer' ? 'prefer' : 'must',
-              reasonType: isWork ? 'work' : (rRaw ? 'personal' : '')
+              reasonType: parseReasonTypeFromText(rRaw)
             });
           });
         });
@@ -2717,7 +2732,6 @@
             const sent = (state.myEntries || []).find((e) => e.date === dIso);
             if (sent) {
               const rRaw = String(sent.reason || '').trim();
-              const isWork = /^công tác$/i.test(rRaw);
               openDayModal(dIso, {
                 date: dIso,
                 existingId: sent.id,
@@ -2725,7 +2739,7 @@
                 morningPeriods: Array.isArray(sent.morningPeriods) ? sent.morningPeriods.slice() : [],
                 afternoonPeriods: Array.isArray(sent.afternoonPeriods) ? sent.afternoonPeriods.slice() : [],
                 priority: sent.priority === 'prefer' ? 'prefer' : 'must',
-                reasonType: isWork ? 'work' : (rRaw ? 'personal' : '')
+                reasonType: parseReasonTypeFromText(rRaw)
               });
               return;
             }
@@ -2740,7 +2754,7 @@
         const mLen = Array.isArray(d.morningPeriods) ? d.morningPeriods.length : 0;
         const aLen = Array.isArray(d.afternoonPeriods) ? d.afternoonPeriods.length : 0;
         if (mLen === 0 && aLen === 0) return false;
-        return d.reasonType === 'work' || d.reasonType === 'personal';
+        return d.reasonType === 'work' || d.reasonType === 'regime' || d.reasonType === 'personal';
       }
 
       function openDayModal(dateIso, prefillObj) {
@@ -3203,7 +3217,7 @@
           b.addEventListener('click', () => {
             const d = state.modalDraft;
             if (!d) return;
-            d.reasonType = b.dataset.dmRtype === 'work' ? 'work' : 'personal';
+            d.reasonType = (b.dataset.dmRtype === 'work' || b.dataset.dmRtype === 'regime') ? b.dataset.dmRtype : 'personal';
             $('bnDmErr').classList.add('bn-hidden');
             renderDayModalState();
           });
