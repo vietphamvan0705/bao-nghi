@@ -138,6 +138,19 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
     .dt-picker.has-val .arr { background: #1d4ed8; color: #ffffff; }
+    /* Riêng ô Chọn GV nghỉ dạy: đỏ rượu dịu để phân biệt rõ với GV dạy thay (xanh dương) */
+    #btnPickAbs {
+      border-color: #fda4af; background: #fff5f7; color: #9f1239;
+      box-shadow: 0 1px 4px rgba(159, 18, 57, 0.08);
+    }
+    #btnPickAbs:active { background: #ffe4e6; border-color: #e11d48; }
+    #btnPickAbs .txt.ph { color: #9f1239; opacity: 0.85; }
+    #btnPickAbs .arr { background: #ffe4e6; color: #be123c; }
+    #btnPickAbs.has-val {
+      border-color: #e11d48; background: #fff1f2; color: #9f1239;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.14);
+    }
+    #btnPickAbs.has-val .arr { background: #be123c; color: #ffffff; }
 
     .dt-input {
       width: 100%; min-height: 44px; padding: 8px 12px;
