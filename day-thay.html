@@ -505,8 +505,10 @@
       border: 1px solid transparent; border-radius: 11px; background: transparent;
       color: #475569; font-family: inherit; font-size: 11.5px; font-weight: 700;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; white-space: nowrap;
+      gap: 2px; white-space: nowrap; transition: background 0.12s, color 0.12s, transform 0.08s;
     }
+    .dt-bnav:active:not(:disabled) { transform: scale(0.95); background: #eff6ff; color: #1e40af; }
+    .dt-bnav.is-spin svg { animation: dtSpin 0.75s linear infinite; }
     .dt-bnav.is-active { color: #1e40af; background: #e0edff; border-color: #93c5fd; }
     .dt-bnav.is-pill { flex-direction: row; height: 44px; border: none; color: #1e40af; gap: 6px; font-size: 13.5px; }
     .dt-bnav.is-reload::before { content: ""; position: absolute; left: -3px; top: 10px; bottom: 10px; width: 1px; background: #e2e8f0; }
@@ -1761,7 +1763,17 @@
         $('btnNavForm').onclick = () => switchTab('form');
         $('btnNavHist').onclick = () => switchTab('hist');
         $('btnNavRef').onclick = async () => {
+          const btn = $('btnNavRef');
+          if (btn.disabled) return;
+          btn.disabled = true;
+          btn.classList.add('is-spin');
           $('dtRefLbl').textContent = 'Đang tải...';
+          $('dtErrMsg').classList.add('dt-hidden');
+          const pill = $('dtSyncPill');
+          const pillTxt = pill ? pill.querySelector('span:last-child') : null;
+          if (pillTxt) pillTxt.textContent = 'Đang làm mới dữ liệu...';
+          if (pill) pill.classList.remove('dt-hidden');
+          let okDone = false;
           try {
             const mRes = await callApi({ action: 'subLogPublicMeta', teacherName: st.me ? st.me.name : '', phoneLast4: st.pin || '' });
             if (mRes && mRes.ok) {
@@ -1776,8 +1788,31 @@
               saveLocalCache();
               updateBadge();
               if (st.tab === 'hist') renderHist(); else renderForm();
+              okDone = true;
+            } else {
+              $('dtErrMsg').textContent = (mRes && mRes.error) || 'Không tải lại được dữ liệu.';
+              $('dtErrMsg').classList.remove('dt-hidden');
             }
-          } finally { $('dtRefLbl').textContent = 'Tải lại'; }
+          } catch (err) {
+            $('dtErrMsg').textContent = 'Lỗi kết nối khi tải lại: ' + (err.message || err);
+            $('dtErrMsg').classList.remove('dt-hidden');
+          } finally {
+            btn.disabled = false;
+            btn.classList.remove('is-spin');
+            if (okDone) {
+              $('dtRefLbl').textContent = 'Đã cập nhật';
+              if (pillTxt) pillTxt.textContent = '✓ Đã cập nhật dữ liệu mới nhất';
+              setTimeout(() => {
+                $('dtRefLbl').textContent = 'Tải lại';
+                if (pill) pill.classList.add('dt-hidden');
+                if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
+              }, 1400);
+            } else {
+              $('dtRefLbl').textContent = 'Tải lại';
+              if (pill) pill.classList.add('dt-hidden');
+              if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
+            }
+          }
         };
         $('btnShare').onclick = async () => {
           const url = location.href.split('#')[0];
