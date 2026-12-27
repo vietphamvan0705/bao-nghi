@@ -80,7 +80,7 @@
       overflow: hidden;
       background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
       color: #ffffff;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 14px max(12px, env(safe-area-inset-left, 0px));
+      padding: calc(14px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 11px max(12px, env(safe-area-inset-left, 0px));
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     }
     .bn-header-inner {
@@ -125,24 +125,26 @@
       flex-direction: column;
       justify-content: center;
     }
-    .bn-header-row {
+    .bn-header-utils {
       width: 100%;
-      min-width: 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: flex-end;
+      gap: 7px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
     .bn-reload-btn {
       flex: 0 0 auto;
-      min-height: 26px;
-      padding: 3px 9px;
+      min-height: 28px;
+      padding: 4px 11px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 255, 255, 0.55);
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -151,13 +153,19 @@
       gap: 4px;
       transition: background 0.12s, transform 0.08s;
     }
+    .bn-reload-btn.is-share {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(167, 243, 208, 0.78);
+    }
+    .bn-reload-btn.is-share:hover { background: rgba(16, 185, 129, 0.42); }
     .bn-reload-btn:hover { background: rgba(255, 255, 255, 0.26); }
     .bn-reload-btn:active { transform: scale(0.96); }
     .bn-reload-btn:disabled { opacity: 0.65; cursor: wait; }
     .bn-org {
-      flex: 1 1 auto;
+      display: block;
+      width: 100%;
       min-width: 0;
-      font-size: clamp(12px, 3.55vw, 14.5px);
+      font-size: clamp(12.5px, 3.6vw, 15px);
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: 0.25px;
@@ -695,7 +703,7 @@
       max-width: 100%;
       min-width: 0;
       background: #f8fafc;
-      border: 1.5px dashed #93c5fd;
+      border: 1.5px solid #93c5fd;
       border-radius: 12px;
       padding: 11px;
       display: flex;
@@ -1362,13 +1370,14 @@
           <img src="./icons/school-logo.png?v=4" onerror="this.onerror=null;this.src='./bao-nghi-assets/icons/school-logo.png';" alt="Logo Trường THPT Sáng Sơn" class="bn-school-logo" />
         </div>
         <div class="bn-header-text">
-          <div class="bn-header-row">
-            <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
-            <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
-          </div>
+          <div class="bn-org" id="bnOrgLabel">TRƯỜNG THPT SÁNG SƠN</div>
           <h1 class="bn-title">ĐĂNG KÝ BÁO NGHỈ</h1>
           <p class="bn-sub" id="bnSubLabel">Đăng ký ngày nghỉ dự kiến trên lịch tuần / tháng</p>
         </div>
+      </div>
+      <div class="bn-header-utils">
+        <button type="button" id="btnSharePage" class="bn-reload-btn is-share" title="Chia sẻ hoặc sao chép đường link Cổng Báo nghỉ GV" aria-label="Chia sẻ link">🔗 Chia sẻ link</button>
+        <button type="button" id="btnReloadPage" class="bn-reload-btn" title="Tải lại trang và cập nhật bản mới nhất" aria-label="Tải lại trang">↻ Tải lại</button>
       </div>
     </div>
   </header>
@@ -2920,6 +2929,42 @@
         $('btnInstallClose')?.addEventListener('click', closeInstallModal);
         $('btnInstallOk')?.addEventListener('click', closeInstallModal);
         installBg?.addEventListener('click', (e) => { if (e.target === installBg) closeInstallModal(); });
+
+        const shareBtn = $('btnSharePage');
+        if (shareBtn) {
+          shareBtn.addEventListener('click', async () => {
+            const shareUrl = window.location.origin + window.location.pathname;
+            const shareTitle = 'Đăng ký Báo nghỉ GV — Trường THPT Sáng Sơn';
+            const shareText = 'Cổng đăng ký báo nghỉ dự kiến Trường THPT Sáng Sơn:';
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                return;
+              } catch (e) {
+                if (e && e.name === 'AbortError') return;
+              }
+            }
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(shareUrl);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = shareUrl;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              const oldTxt = shareBtn.textContent;
+              shareBtn.textContent = '✓ Đã chép link';
+              setTimeout(() => { shareBtn.textContent = oldTxt; }, 2200);
+            } catch (_) {
+              window.prompt('Sao chép đường link Cổng Báo nghỉ GV:', shareUrl);
+            }
+          });
+        }
 
         const reloadBtn = $('btnReloadPage');
         if (reloadBtn) {
