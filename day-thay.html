@@ -791,6 +791,7 @@
 
       function resolveTkbForWeek(wkMon) {
         const target = wkMon || st.weekMon || monIso(st.todayIso || toIso(new Date()));
+        const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
         const list = [];
         const seen = new Set();
         if (Array.isArray(st.tkbHistory)) {
@@ -801,7 +802,7 @@
             }
           });
         }
-        const curEff = st.tkbEffectiveWeek || inferWeekFromSessName(st.tkbSessionName);
+        const curEff = st.tkbEffectiveWeek || inferWeekFromSessName(st.tkbSessionName) || maxWk;
         if (curEff && st.tkbSlots && Object.keys(st.tkbSlots).length && !seen.has(curEff)) {
           list.push({ effectiveWeek: curEff, sessionName: st.tkbSessionName || '', slots: st.tkbSlots });
         }
@@ -810,13 +811,7 @@
         if (hit) {
           return { slots: hit.slots, sessionName: hit.sessionName, effectiveWeek: hit.effectiveWeek, isFallbackOlder: false };
         }
-        const oldest = list.length ? list[list.length - 1] : null;
-        return {
-          slots: (oldest && oldest.slots) || st.tkbSlots || {},
-          sessionName: (oldest && oldest.sessionName) || st.tkbSessionName || '',
-          effectiveWeek: (oldest && oldest.effectiveWeek) || curEff || '',
-          isFallbackOlder: !!list.length
-        };
+        return { slots: {}, sessionName: '', effectiveWeek: '', isFallbackOlder: true };
       }
 
       function getWeekSlotsMap(wkMon) {
@@ -1647,8 +1642,9 @@
         if (Array.isArray(meta.classes)) st.classes = meta.classes;
         if (meta.tkbSlots && typeof meta.tkbSlots === 'object') st.tkbSlots = meta.tkbSlots;
         if (typeof meta.tkbSessionName === 'string') st.tkbSessionName = meta.tkbSessionName;
-        if (typeof meta.tkbEffectiveWeek === 'string') st.tkbEffectiveWeek = meta.tkbEffectiveWeek;
-        else if (!st.tkbEffectiveWeek && st.tkbSessionName) st.tkbEffectiveWeek = inferWeekFromSessName(st.tkbSessionName);
+        if (typeof meta.tkbEffectiveWeek === 'string' && meta.tkbEffectiveWeek) st.tkbEffectiveWeek = meta.tkbEffectiveWeek;
+        else if (st.tkbSessionName) st.tkbEffectiveWeek = inferWeekFromSessName(st.tkbSessionName);
+        else st.tkbEffectiveWeek = '';
         if (Array.isArray(meta.tkbHistory)) st.tkbHistory = meta.tkbHistory;
         if (Array.isArray(meta.recentLeaves)) st.recentLeaves = meta.recentLeaves;
         if (meta.claimedSlots && typeof meta.claimedSlots === 'object') st.claimedSlots = meta.claimedSlots;
