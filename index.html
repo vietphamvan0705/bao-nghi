@@ -38,6 +38,8 @@
       --radius: 14px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3, h4, summary, .bn-label, .bn-cal-hint, .bn-sent-done-title { text-wrap: balance; }
+    p, li, .bn-banner, .bn-entry-meta, .bn-footer, .bn-install-steps li { text-wrap: pretty; }
     html {
       margin: 0;
       padding: 0;
@@ -702,11 +704,23 @@
     }
     .bn-pin-box .bn-label { margin-bottom: 0; }
     .bn-pin-input { font-size: 18px; font-weight: 700; letter-spacing: 6px; text-align: center; width: 100%; min-width: 0; }
+    .bn-continue-card {
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+    .bn-continue-card.is-ready {
+      border: 2px solid #34d399;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.18);
+    }
     .bn-continue-btn {
       width: 100%;
-      min-height: 44px;
-      font-size: 15px;
-      margin-top: 2px;
+      min-height: 46px;
+      font-size: 15.5px;
+      margin-top: 0;
       background: linear-gradient(135deg, #059669, #047857);
       border-color: #047857;
       color: #ffffff;
@@ -1403,12 +1417,15 @@
           <input id="inpPin4" type="tel" inputmode="numeric" maxlength="4" class="bn-input bn-pin-input" placeholder="• • • •" autocomplete="off" />
         </div>
 
-        <div id="bnNoPinWrap" class="bn-banner is-ok bn-hidden">✅ Chưa có SĐT trong danh bạ trường — bấm <strong>Tiếp tục ›</strong> để mở lịch.</div>
+        <div id="bnNoPinWrap" class="bn-banner is-ok bn-hidden">✅ Chưa có SĐT trong danh bạ — bấm <strong>Tiếp tục ›</strong> để mở lịch.</div>
 
         <div id="bnAuthErr" class="bn-banner is-danger bn-hidden"></div>
-
-        <button type="button" id="btnContinueAuth" class="bn-btn bn-btn-primary bn-continue-btn" disabled>Tiếp tục ›</button>
       </div>
+    </section>
+
+    <!-- Khung riêng nổi bật cho nút Tiếp tục -->
+    <section id="bnStepAuthActionCard" class="bn-card bn-continue-card bn-hidden">
+      <button type="button" id="btnContinueAuth" class="bn-btn bn-continue-btn" disabled>Tiếp tục ›</button>
     </section>
 
     <!-- Thanh GV đã xác nhận -->
@@ -2021,6 +2038,7 @@
         const t = state.teachers.find((x) => x.name === state.selectedTeacherName) || null;
         $('bnAuthErr').classList.add('bn-hidden');
         $('btnContinueAuth').disabled = !t;
+        $('bnStepAuthActionCard')?.classList.toggle('is-ready', !!t);
         if (!t) {
           $('bnPinWrap').classList.add('bn-hidden');
           $('bnNoPinWrap').classList.add('bn-hidden');
@@ -2094,6 +2112,7 @@
       function enterWorkspace() {
         const t = state.verifiedTeacher;
         $('bnStepAuth').classList.add('bn-hidden');
+        $('bnStepAuthActionCard')?.classList.add('bn-hidden');
         $('bnIdentityCard').classList.remove('bn-hidden');
         $('bnIdName').textContent = `👤 ${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
         $('bnIdDept').textContent = t.dept ? `Tổ ${t.dept}` : 'Giáo viên nhà trường';
@@ -2686,6 +2705,7 @@
           $('bnStepPick').classList.add('bn-hidden');
           $('bnSubmitResult').classList.add('bn-hidden');
           $('bnStepAuth').classList.remove('bn-hidden');
+          $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
           renderStep1Triggers();
           updateAuthStepForSelection(false);
         });
@@ -2990,6 +3010,7 @@
           renderStep1Triggers();
           updateAuthStepForSelection(false);
           $('bnStepAuth').classList.remove('bn-hidden');
+          $('bnStepAuthActionCard')?.classList.remove('bn-hidden');
         } catch (err) {
           showFatal('Lỗi kết nối máy chủ: ' + (err.message || err));
         }
