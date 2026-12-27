@@ -1366,8 +1366,8 @@
         }
         const addBtn = $('btnAddSlot');
         if (addBtn) addBtn.textContent = st.mSlots.size ? `+ Thêm (${st.mSlots.size})` : '+ Thêm';
-        const effManualAbsSubj = st.mAbsSubj || priSubj(st.absTea);
-        $('dtAbsSubjTxt').textContent = effManualAbsSubj || 'Môn nghỉ...';
+        const effManualAbsSubj = st.mAbsSubj || priSubj(st.subTea) || priSubj(st.absTea);
+        $('dtAbsSubjTxt').textContent = effManualAbsSubj || 'Môn...';
         $('dtAbsSubjTxt').classList.toggle('ph', !effManualAbsSubj);
         $('btnPickAbsSubj').classList.toggle('has-val', !!effManualAbsSubj);
 
@@ -1615,6 +1615,7 @@
           }));
           openPick('👤 Chọn GV dạy thay', opts, st.subTea, false, (v) => {
             st.subTea = v;
+            st.mAbsSubj = '';
             st.selMap.forEach((rec) => { rec.subSubjectOverride = ''; });
             renderForm();
           });
@@ -1622,17 +1623,19 @@
 
         $('btnToggleManual').onclick = () => { st.manualOpen = !st.manualOpen; renderForm(); };
         $('btnPickAbsSubj').onclick = () => {
-          const allSubjs = new Set(realSubjectsOf(st.absTea));
+          const allSubjs = new Set();
+          realSubjectsOf(st.subTea).forEach((s) => allSubjs.add(s));
+          realSubjectsOf(st.absTea).forEach((s) => allSubjs.add(s));
           ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Tin học', 'Công nghệ', 'GDTC', 'GDQPAN', 'HĐTN-HN', 'GDĐP'].forEach((s) => allSubjs.add(s));
-          const cur = st.mAbsSubj || priSubj(st.absTea);
-          openPick('📘 Chọn môn nghỉ', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => { st.mAbsSubj = String(v || '').trim(); renderForm(); });
+          const cur = st.mAbsSubj || priSubj(st.subTea) || priSubj(st.absTea);
+          openPick('📘 Chọn môn', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => { st.mAbsSubj = String(v || '').trim(); renderForm(); });
         };
         $('btnAddSlot').onclick = () => {
           if (!st.mCls || !st.mSlots.size) {
             alertBox('Chưa đủ thông tin', 'Vui lòng chạm chọn ít nhất <strong>1 ô tiết</strong> trên lưới và chọn <strong>Lớp</strong> trước khi bấm Thêm.');
             return;
           }
-          const aSubj = st.mAbsSubj || priSubj(st.absTea);
+          const aSubj = st.mAbsSubj || priSubj(st.subTea) || priSubj(st.absTea);
           Array.from(st.mSlots).forEach((mk) => {
             const parts = mk.split('|');
             const dow = +parts[0], sess = parts[1] === 'C' ? 'Chiều' : 'Sáng', p = +parts[2];
