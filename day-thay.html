@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="https://vietphamvan0705.github.io/bao-nghi/icons/icon-192.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=optional" />
   <style>
     :root {
       --bg: #edf3fb;
@@ -498,9 +498,12 @@
       border-radius: 999px; animation: dtSpin 0.8s linear infinite; display: inline-block;
     }
     .dt-sync-pill {
-      display: inline-flex; align-items: center; gap: 5px; align-self: center;
-      padding: 3px 10px; border-radius: 999px; background: #eff6ff; border: 1px solid #bfdbfe;
-      color: #1e40af; font-size: 11.5px; font-weight: 700;
+      position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%); z-index: 40; pointer-events: none;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      padding: 4px 12px; border-radius: 999px; background: rgba(239, 246, 255, 0.96);
+      border: 1px solid #bfdbfe; color: #1e40af; font-size: 11.2px; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
     }
     .dt-sync-dot {
       width: 7px; height: 7px; border-radius: 999px; background: #2563eb;
@@ -520,7 +523,7 @@
             <h1 class="dt-title">DẠY THAY &amp; ĐỔI GIỜ</h1>
           </div>
         </div>
-        <p class="dt-sub" id="dtSubLabel">Kê khai tiết dạy thay &amp; đổi giờ theo TKB tuần</p>
+        <p class="dt-sub" id="dtSubLabel">&nbsp;</p>
         <div class="dt-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
           <a id="linkSwitchBaoNghi" href="./" class="dt-ps-btn">📝 Đăng kí nghỉ</a>
           <span class="dt-ps-btn active" aria-current="page">🔄 Dạy thay / Đổi giờ</span>
