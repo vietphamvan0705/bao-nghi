@@ -1331,7 +1331,7 @@
           const isMissing = needPickSubj && !it.subSubject;
           const isSwap = !isMissing && it.category === 'swap_subject';
           const tagTxt = isMissing
-            ? '⚠️ Chưa chọn môn dạy — chạm chọn bên dưới'
+            ? 'Chưa chọn môn dạy — chạm chọn bên dưới'
             : (isSwap
               ? `Thay môn (${it.subSubject || '—'} thay ${it.absentSubject || '—'})`
               : `Cùng môn (${it.absentSubject || it.subSubject || '—'})`);
@@ -1368,7 +1368,7 @@
 
         if (!teaOk) {
           slEl.classList.add('is-block');
-          slEl.innerHTML = '⚠️ Chưa hợp lệ<span class="dt-status-sub">Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.</span>';
+          slEl.innerHTML = 'Chưa hợp lệ<span class="dt-status-sub">Vui lòng chọn GV dạy thay khác với GV nghỉ dạy.</span>';
           canSend = false;
         } else if (missingSubjItems.length > 0) {
           slEl.classList.add('is-mix');
@@ -1398,7 +1398,7 @@
           if (missing.length) {
             const lines = missing.map((it) => `• <strong>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</strong>`).join('<br>');
             await alertBox(
-              '⚠️ Cần chọn môn dạy trước khi gửi',
+              'Cần chọn môn dạy trước khi gửi',
               `<div>Thầy/Cô <strong>${esc(dispT(st.subTea))}</strong> dạy nhiều môn (<strong>${esc(subRealSubjs.join(', '))}</strong>) nên vui lòng chọn rõ môn đã dạy cho tiết:</div>`
               + `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:#fff5f7;border:1px solid #fecdd3;color:#9f1239;">${lines}</div>`
               + `<div style="margin-top:8px;font-size:12.5px;color:#475569;">Chạm vào tên môn ngay bên dưới từng tiết rồi bấm gửi lại nhé.</div>`
@@ -1428,7 +1428,7 @@
             $('dtOkMsg').classList.remove('dt-hidden');
           }
           if (Array.isArray(res.rejected) && res.rejected.length) {
-            $('dtErrMsg').innerHTML = res.rejected.map((r) => '⚠️ ' + esc(r.reason)).join('<br>');
+            $('dtErrMsg').innerHTML = res.rejected.map((r) => esc(r.reason)).join('<br>');
             $('dtErrMsg').classList.remove('dt-hidden');
           } else if (!res.ok && !+res.savedCount) {
             $('dtErrMsg').textContent = res.error || 'Không gửi được.';

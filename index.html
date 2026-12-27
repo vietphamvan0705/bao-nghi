@@ -1844,7 +1844,7 @@
       </div>
       <div class="bn-dm-body">
         <div id="bnDmExistingBanner" class="bn-banner is-existing-edit bn-hidden">✅ Ngày này đã gửi — Thầy/Cô có thể chỉnh lại rồi bấm "Cập nhật lại" hoặc bấm "Hủy ngày".</div>
-        <div id="bnDmThisWeekWarn" class="bn-banner is-warn bn-hidden">⚠️ Ngày trong tuần đang học — sau khi gửi, Thầy/Cô nhớ báo thêm cho BGH để kịp xếp dạy thay.</div>
+        <div id="bnDmThisWeekWarn" class="bn-banner is-warn bn-hidden">Ngày trong tuần đang học — sau khi gửi, Thầy/Cô nhớ báo thêm cho BGH để kịp xếp dạy thay.</div>
 
         <div class="bn-field">
           <span class="bn-label">1. Chọn buổi / tiết nghỉ <span style="color:#dc2626;">*</span></span>
@@ -2660,7 +2660,7 @@
           const wkLabel = `Từ ${fmtDdMmYyyy(wkMon)} đến ${fmtDdMmYyyy(wkSat)}`;
           let wkTag = '';
           if (wkLocked) wkTag = isWeekMode ? '🔒 Tuần này đã chốt TKB' : '🔒 Đã chốt TKB';
-          else if (isThis) wkTag = isWeekMode ? '⚠️ Tuần đang học — Nhớ báo thêm BGH' : '⚠️ Tuần này (báo BGH)';
+          else if (isThis) wkTag = isWeekMode ? 'Tuần đang học — Nhớ báo thêm BGH' : 'Tuần này (báo BGH)';
           else if (isNext) wkTag = isWeekMode ? '⭐ Tuần tới — Dùng để xếp TKB mới' : '⭐ Tuần tới (xếp TKB)';
           else if (isWeekMode) wkTag = '📅 Tuần sắp tới';
 
