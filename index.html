@@ -1791,6 +1791,7 @@
       const state = {
         apiUrl: '',
         formKey: '',
+        step2Tab: 'pick',
         todayIso: '',
         accepting: true,
         lockedWeeks: {},
@@ -2246,6 +2247,23 @@
         return { year: todayDate.getFullYear(), month: todayDate.getMonth() };
       }
 
+      function setStep2Tab(tabName) {
+        const nextTab = (!state.accepting || tabName === 'sent') ? 'sent' : 'pick';
+        state.step2Tab = nextTab;
+        const isPick = nextTab === 'pick';
+        $('btnNavPickDay')?.classList.toggle('is-active', isPick);
+        $('btnNavSentList')?.classList.toggle('is-active', !isPick);
+        $('bnStepPick').classList.toggle('bn-hidden', !isPick || !state.accepting);
+        $('bnMyEntriesCard').classList.toggle('bn-hidden', isPick);
+        const jumpBtn = $('btnJumpSent');
+        if (jumpBtn) {
+          const hasEntries = (state.myEntries || []).length > 0;
+          jumpBtn.classList.toggle('bn-hidden', !isPick || !hasEntries);
+        }
+        if (isPick && state.accepting) renderCalendar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function enterWorkspace() {
         const t = state.verifiedTeacher;
         $('bnStepAuth').classList.add('bn-hidden');
@@ -2253,7 +2271,9 @@
         $('bnIdentityCard').classList.remove('bn-hidden');
         $('bnIdName').textContent = `${t.displayName || t.name}${t.displayName && t.displayName !== t.name ? ' (' + t.name + ')' : ''}`;
         $('bnIdDept').textContent = t.dept ? (/^tổ\s/i.test(t.dept) ? t.dept : `Tổ ${t.dept}`) : 'Giáo viên nhà trường';
-        $('btnNavPickDay')?.classList.remove('bn-hidden');
+        $('btnSharePage')?.classList.add('bn-hidden');
+        $('btnReloadPage')?.classList.add('bn-hidden');
+        $('btnNavPickDay')?.classList.toggle('bn-hidden', !state.accepting);
         $('btnNavSentList')?.classList.remove('bn-hidden');
         $('bnNoPhonePrivacyBox').classList.toggle('bn-hidden', !state.hideHistoryNoPhone);
 
@@ -2265,12 +2285,7 @@
         state.viewMonth = defM.month;
 
         renderMyEntries();
-        if (state.accepting) {
-          $('bnStepPick').classList.remove('bn-hidden');
-          renderCalendar();
-        } else {
-          $('bnStepPick').classList.add('bn-hidden');
-        }
+        setStep2Tab(state.accepting ? 'pick' : 'sent');
       }
 
       // ==================== DANH SÁCH ĐÃ ĐĂNG KÝ ====================
@@ -2284,17 +2299,22 @@
         }
         const jumpBtn = $('btnJumpSent');
         if (jumpBtn) {
-          jumpBtn.classList.toggle('bn-hidden', list.length === 0);
+          jumpBtn.classList.toggle('bn-hidden', list.length === 0 || state.step2Tab !== 'pick');
           $('bnJumpSentText').textContent = `📋 Đã gửi ${list.length} ngày nghỉ sắp tới`;
         }
         const myErrEl = $('bnMyEntriesErr');
         if (myErrEl) myErrEl.classList.add('bn-hidden');
+        const box = $('bnMyEntriesList');
         if (!list.length) {
-          $('bnMyEntriesCard').classList.add('bn-hidden');
+          box.innerHTML = `
+            <div style="text-align:center;padding:18px 10px;color:#475569;display:flex;flex-direction:column;align-items:center;gap:10px;">
+              <div style="font-size:13.5px;font-weight:700;color:#0f766e;">Chưa có ngày nghỉ sắp tới nào đã gửi</div>
+              ${state.accepting ? '<button type="button" class="bn-btn bn-btn-primary bn-btn-sm" id="btnEmptyGoPick">📅 Chuyển sang Chọn ngày</button>' : ''}
+            </div>
+          `;
+          box.querySelector('#btnEmptyGoPick')?.addEventListener('click', () => setStep2Tab('pick'));
           return;
         }
-        $('bnMyEntriesCard').classList.remove('bn-hidden');
-        const box = $('bnMyEntriesList');
         box.innerHTML = list.map((e) => {
           const wkLocked = !!(state.lockedWeeks && state.lockedWeeks[e.weekStart]);
           const isFinal = wkLocked || state.hideHistoryNoPhone || e.status === 'applied' || e.status === 'substituted';
@@ -2846,6 +2866,8 @@
           $('btnNavPickDay')?.classList.add('bn-hidden');
           $('btnNavSentList')?.classList.add('bn-hidden');
           $('bnNavSentBadge')?.classList.add('bn-hidden');
+          $('btnSharePage')?.classList.remove('bn-hidden');
+          $('btnReloadPage')?.classList.remove('bn-hidden');
           $('btnJumpSent')?.classList.add('bn-hidden');
           $('bnNoPhonePrivacyBox').classList.add('bn-hidden');
           $('bnMyEntriesCard').classList.add('bn-hidden');
@@ -2858,10 +2880,7 @@
         });
 
         $('btnJumpSent')?.addEventListener('click', () => {
-          const card = $('bnMyEntriesCard');
-          if (card && !card.classList.contains('bn-hidden')) {
-            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          setStep2Tab('sent');
         });
 
         $('btnRefreshMine').addEventListener('click', async () => {
@@ -2962,12 +2981,11 @@
         });
         $('btnSentAddMore').addEventListener('click', () => {
           closeSentDoneModal();
-          $('bnStepPick').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setStep2Tab('pick');
         });
         $('btnSentFinish').addEventListener('click', () => {
           closeSentDoneModal();
-          const targetEl = !$('bnMyEntriesCard').classList.contains('bn-hidden') ? $('bnMyEntriesCard') : $('bnSubmitResult');
-          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setStep2Tab('sent');
         });
 
         document.querySelectorAll('#bnDayModalBg [data-dm-scope]').forEach((b) => {
@@ -3068,19 +3086,8 @@
         $('btnInstallOk')?.addEventListener('click', closeInstallModal);
         installBg?.addEventListener('click', (e) => { if (e.target === installBg) closeInstallModal(); });
 
-        $('btnNavPickDay')?.addEventListener('click', () => {
-          $('btnNavPickDay')?.classList.add('is-active');
-          $('btnNavSentList')?.classList.remove('is-active');
-          $('bnStepPick')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-        $('btnNavSentList')?.addEventListener('click', () => {
-          $('btnNavSentList')?.classList.add('is-active');
-          $('btnNavPickDay')?.classList.remove('is-active');
-          const target = $('bnMyEntriesCard') && !$('bnMyEntriesCard').classList.contains('bn-hidden')
-            ? $('bnMyEntriesCard')
-            : $('bnStepPick');
-          target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        $('btnNavPickDay')?.addEventListener('click', () => setStep2Tab('pick'));
+        $('btnNavSentList')?.addEventListener('click', () => setStep2Tab('sent'));
 
         const shareBtn = $('btnSharePage');
         if (shareBtn) {
