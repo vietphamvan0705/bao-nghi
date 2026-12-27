@@ -1092,7 +1092,7 @@
       function openWorkspace() {
         $('dtAuthCard').classList.add('dt-hidden');
         const mySubj = priSubj(st.me.name);
-        $('dtMeTitle').textContent = `👤 ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
+        $('dtMeTitle').textContent = `👤 Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
         $('btnShare').classList.add('dt-hidden');
         $('btnReload').classList.add('dt-hidden');
         $('btnNavForm').classList.toggle('dt-hidden', !st.accepting);
@@ -1880,7 +1880,7 @@
                 if (!alreadyIn) openWorkspace();
                 else {
                   const mySubj = priSubj(st.me.name);
-                  $('dtMeTitle').textContent = `👤 ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
+                  $('dtMeTitle').textContent = `👤 Xin chào ${st.me.displayName || st.me.name}${mySubj ? ' (' + mySubj + ')' : ''}`;
                   updateBadge();
                   if (st.tab === 'hist') renderHist(); else renderForm();
                 }
