@@ -1399,13 +1399,18 @@
             : (isSwap
               ? `Thay môn (${it.subSubject || '—'} thay ${it.absentSubject || '—'})`
               : `Cùng môn (${it.absentSubject || it.subSubject || '—'})`);
-          const multiHtml = needPickSubj
-            ? `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn dạy:</span>${subRealSubjs.map((s) => `<button type="button" class="dt-ms-pill${it.subSubject && normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
-            : '';
+          const baseOpts = needPickSubj ? subRealSubjs.slice() : (subRealSubjs.length ? [subRealSubjs[0]] : []);
+          if (it.subSubject && !baseOpts.some((s) => normSubj(s) === normSubj(it.subSubject))) {
+            baseOpts.push(it.subSubject);
+          }
+          const subjRowHtml = `<div class="dt-multi-subj"><span class="dt-ms-lbl">Môn dạy:</span>`
+            + baseOpts.map((s) => `<button type="button" class="dt-ms-pill${it.subSubject && normSubj(s) === normSubj(it.subSubject) ? ' active' : ''}" data-set-k="${esc(it.key)}" data-set-s="${esc(s)}">${esc(s)}</button>`).join('')
+            + `<button type="button" class="dt-ms-pill" data-other-k="${esc(it.key)}">Môn khác ▾</button>`
+            + `</div>`;
           return `<div class="dt-sel-item${isMissing ? ' is-need-subj' : ''}" data-item-k="${esc(it.key)}">`
             + `<div class="dt-sel-top"><span>${DAY_SHORT[it.dow - 1]} ${fmtDm(it.date)} • ${esc(it.session)} T${it.period} • Lớp ${esc(it.className)}</span><button type="button" class="dt-sel-rm" data-rm-k="${esc(it.key)}" aria-label="Bỏ tiết">✕</button></div>`
             + `<div class="dt-sel-meta${isMissing ? ' is-need-subj' : ''}">${esc(tagTxt)}</div>`
-            + multiHtml
+            + subjRowHtml
             + `</div>`;
         }).join('');
 
@@ -1419,6 +1424,21 @@
           b.onclick = () => {
             const rec = st.selMap.get(b.dataset.setK);
             if (rec) { rec.subSubjectOverride = b.dataset.setS; renderForm(); }
+          };
+        });
+        selBox.querySelectorAll('[data-other-k]').forEach((b) => {
+          b.onclick = () => {
+            const rec = st.selMap.get(b.dataset.otherK);
+            if (!rec) return;
+            const allSubjs = new Set();
+            realSubjectsOf(st.subTea).forEach((s) => allSubjs.add(s));
+            realSubjectsOf(st.absTea).forEach((s) => allSubjs.add(s));
+            ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Tin học', 'Công nghệ', 'GDTC', 'GDQPAN', 'HĐTN-HN', 'GDĐP'].forEach((s) => allSubjs.add(s));
+            const cur = rec.subSubjectOverride || (!needPickSubj ? (subRealSubjs[0] || '') : '');
+            openPick('📘 Chọn môn dạy thay', Array.from(allSubjs).map((s) => ({ value: s, label: s })), cur, true, (v) => {
+              const nv = String(v || '').trim();
+              if (nv) { rec.subSubjectOverride = nv; renderForm(); }
+            });
           };
         });
 
