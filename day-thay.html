@@ -118,15 +118,26 @@
 
     .dt-picker {
       width: 100%; min-height: 32px; padding: 4px 10px;
-      border: 1.5px solid #cbd5e1; border-radius: 9px;
-      background: #ffffff; color: #0f172a; font-family: inherit; font-size: 13px; font-weight: 600;
+      border: 1.5px solid #93c5fd; border-radius: 9px;
+      background: #f8fbff; color: #0f172a; font-family: inherit; font-size: 13px; font-weight: 700;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       cursor: pointer; text-align: left;
+      box-shadow: 0 1px 4px rgba(30, 64, 175, 0.08);
+      transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
     }
-    .dt-picker.has-val { border-color: #93c5fd; background: #f8fbff; color: #1e3a8a; }
+    .dt-picker:active { background: #dbeafe; border-color: #2563eb; }
+    .dt-picker.has-val {
+      border-color: #2563eb; background: #eff6ff; color: #1e3a8a;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
+    }
     .dt-picker .txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .dt-picker .txt.ph { color: #64748b; font-weight: 500; }
-    .dt-picker .arr { color: #64748b; font-size: 12px; flex-shrink: 0; }
+    .dt-picker .txt.ph { color: #1e40af; font-weight: 600; opacity: 0.85; }
+    .dt-picker .arr {
+      width: 19px; height: 19px; border-radius: 999px;
+      background: #dbeafe; color: #1e40af; font-size: 11px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .dt-picker.has-val .arr { background: #1d4ed8; color: #ffffff; }
 
     .dt-input {
       width: 100%; min-height: 44px; padding: 8px 12px;
