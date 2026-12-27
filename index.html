@@ -95,18 +95,18 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: clamp(10px, 3vw, 14px);
     }
     .bn-school-logo-wrap {
       flex: 0 0 auto;
-      width: clamp(52px, 14.5vw, 62px);
-      height: clamp(52px, 14.5vw, 62px);
+      width: clamp(54px, 15vw, 64px);
+      height: clamp(54px, 15vw, 64px);
       border-radius: 50%;
-      background: #ffffff;
-      padding: 2px;
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+      background: transparent;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.3);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -120,13 +120,14 @@
       border-radius: 50%;
     }
     .bn-header-text {
-      flex: 0 1 auto;
+      flex: 1 1 auto;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      padding-right: clamp(4px, 2vw, 14px);
     }
     .bn-header-utils {
       width: 100%;
