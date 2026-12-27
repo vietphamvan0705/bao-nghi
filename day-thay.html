@@ -1625,11 +1625,11 @@
           renderForm();
         });
 
-        $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); st.mSlots.clear(); renderForm(); };
+        $('btnWkPrev').onclick = () => { st.weekMon = addDays(st.weekMon, -7); st.selMap.clear(); st.mSlots.clear(); st.manualOpen = false; renderForm(); };
         $('btnWkNext').onclick = () => {
           const maxWk = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
           if (maxWk && st.weekMon >= maxWk) return;
-          st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); st.mSlots.clear(); renderForm();
+          st.weekMon = addDays(st.weekMon, 7); st.selMap.clear(); st.mSlots.clear(); st.manualOpen = false; renderForm();
         };
 
         $('btnPickSub').onclick = () => {
