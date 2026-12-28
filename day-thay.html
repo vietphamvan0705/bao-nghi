@@ -499,25 +499,34 @@
       padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,0.22);
       font-size: 11px; font-weight: 700; white-space: nowrap;
     }
-    .dt-hwk-body { padding: 7px; display: flex; flex-direction: column; gap: 6px; }
-    .dt-hcard { border: 1px solid #cbd5e1; border-radius: 9px; overflow: hidden; background: #ffffff; }
-    .dt-hcard-head {
-      padding: 6px 10px; font-size: 12.2px; font-weight: 700;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    .dt-hwk-body { padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+    .dt-hday-card { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #ffffff; }
+    .dt-hday-head {
+      padding: 3px 8px; background: #eff6ff; color: #1e3a8a; border-bottom: 1px solid #bfdbfe;
+      font-size: 11.4px; font-weight: 700; display: flex; align-items: center; justify-content: space-between;
     }
-    .dt-hcard-head.is-paid { background: #e6f7f5; color: #0f766e; border-bottom: 1px solid #99f6e4; }
-    .dt-hcard-head.is-swap { background: #f3efff; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
-    .dt-hcard-head.is-abs { background: #fff1f2; color: #9f1239; border-bottom: 1px solid #fecdd3; }
-    .dt-hcard-body { padding: 5px 9px; font-size: 12.2px; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
-    .dt-hcard-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+    .dt-hday-tbl { width: 100%; border-collapse: collapse; font-size: 11.4px; }
+    .dt-hday-tbl td {
+      padding: 4px 5px; border-top: 1px solid #e2e8f0; vertical-align: middle; line-height: 1.25;
+    }
+    .dt-hday-tbl tr:first-child td { border-top: none; }
+    .dt-hday-tbl tr:nth-child(even) td { background: #f8fafc; }
+    .dt-hday-tbl .c-per { width: 64px; font-weight: 700; color: #334155; white-space: nowrap; }
+    .dt-hday-tbl .c-cls { width: 42px; font-weight: 700; color: #0f172a; text-align: center; white-space: nowrap; }
+    .dt-hday-tbl .c-pair { min-width: 0; }
+    .dt-hday-tbl .c-act { width: 40px; text-align: right; white-space: nowrap; }
+    .dt-hcard-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; }
     .dt-hpair-abs { color: #9f1239; font-weight: 700; }
     .dt-hpair-arr { color: #64748b; font-weight: 700; }
     .dt-hpair-sub { color: #1e3a8a; font-weight: 700; }
     .dt-hpair-tag {
-      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
-      background: rgba(255,255,255,0.75); border: 1px solid currentColor; white-space: nowrap;
+      font-size: 9.8px; font-weight: 700; padding: 0.5px 5px; border-radius: 999px;
+      border: 1px solid currentColor; white-space: nowrap; display: inline-block;
     }
-    .dt-hcard-sub { font-size: 11px; color: #475569; }
+    .dt-hpair-tag.is-paid { color: #0f766e; background: #f0fdfa; }
+    .dt-hpair-tag.is-swap { color: #5b21b6; background: #f5f3ff; }
+    .dt-hpair-tag.is-abs { color: #be123c; background: #fff1f2; }
+    .dt-hcard-sub { font-size: 10.6px; color: #475569; margin-top: 1px; }
 
     /* Bottom bar — khớp 100% iOS khít đáy */
     .dt-bottom-bar {
@@ -1673,25 +1682,46 @@
           const wkLocked = !!(st.lockedWeeks && st.lockedWeeks[wk]);
           const hCls = wkLocked ? 'is-lock' : (isThisWk ? 'is-this' : '');
           const wkTag = wkLocked ? ' 🔒 Chốt' : (isThisWk ? ' (Tuần này)' : '');
-          const cardsHtml = wkItems.map((e) => {
-            const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
-            const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
-            const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
-            const absTxt = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? ' (' + esc(e.absentSubject) + ')' : ''}`;
-            const subTxt = `${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? ' (' + esc(e.subSubject) + ')' : ''}`;
-            const pairHtml = e.category === 'absent_only'
-              ? `<span class="dt-hpair-abs">${absTxt}</span><span class="dt-hpair-arr">— Nghỉ dạy</span>`
-              : `<span class="dt-hpair-abs">${absTxt}</span><span class="dt-hpair-arr">→</span><span class="dt-hpair-sub">${subTxt}</span>`;
-            const extraMeta = [e.note ? esc(e.note) : '', e.status === 'verified' ? '✓ Đã duyệt' : ''].filter(Boolean).join(' • ');
-            return `<div class="dt-hcard"><div class="dt-hcard-head ${cls}"><span style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;"><span>${DAY_SHORT[(e.dow || 2) - 1]} ${fmtDm(e.date)} • ${esc(e.session)} (tiết ${e.period}) • ${esc(e.className)}</span><span class="dt-hpair-tag">${esc(catLbl(e.category))}</span></span>`
-              + (canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}">Xóa</button>` : '')
-              + `</div><div class="dt-hcard-body"><div class="dt-hcard-pair">${pairHtml}</div>`
-              + (extraMeta ? `<div class="dt-hcard-sub">${extraMeta}</div>` : '')
-              + `</div></div>`;
+
+          // Gộp theo từng ngày trong tuần & chia cột gọn rõ
+          const dayMap = new Map();
+          wkItems.forEach((e) => {
+            const dk = e.date || '';
+            if (!dayMap.has(dk)) dayMap.set(dk, []);
+            dayMap.get(dk).push(e);
+          });
+          const dayKeys = Array.from(dayMap.keys()).sort((a, b) => a.localeCompare(b));
+
+          const daysHtml = dayKeys.map((dk) => {
+            const dItems = dayMap.get(dk);
+            const dowIdx = (dItems[0].dow || 2) - 1;
+            const rowsHtml = dItems.map((e) => {
+              const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
+              const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
+              const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
+              const absTxt = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? ' (' + esc(e.absentSubject) + ')' : ''}`;
+              const subTxt = `${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? ' (' + esc(e.subSubject) + ')' : ''}`;
+              const pairHtml = e.category === 'absent_only'
+                ? `<span class="dt-hpair-abs">${absTxt}</span> <span class="dt-hpair-arr">— Nghỉ dạy</span>`
+                : `<span class="dt-hpair-abs">${absTxt}</span><span class="dt-hpair-arr">→</span><span class="dt-hpair-sub">${subTxt}</span>`;
+              const extraMeta = [e.note ? esc(e.note) : '', e.status === 'verified' ? '✓ Đã duyệt' : ''].filter(Boolean).join(' • ');
+              return `<tr>`
+                + `<td class="c-per">${esc(e.session)} T${e.period}</td>`
+                + `<td class="c-cls">${esc(e.className)}</td>`
+                + `<td class="c-pair"><div class="dt-hcard-pair">${pairHtml}</div>`
+                + `<div class="dt-hcard-sub"><span class="dt-hpair-tag ${cls}">${esc(catLbl(e.category))}</span>${extraMeta ? ' • ' + extraMeta : ''}</div></td>`
+                + `<td class="c-act">${canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}" style="padding:1px 6px;min-height:22px;font-size:10.5px;">Xóa</button>` : ''}</td>`
+                + `</tr>`;
+            }).join('');
+            return `<div class="dt-hday-card">`
+              + `<div class="dt-hday-head"><span>${DAY_SHORT[dowIdx]} • ${fmtDmy(dk)}</span><span>${dItems.length} tiết</span></div>`
+              + `<table class="dt-hday-tbl"><tbody>${rowsHtml}</tbody></table>`
+              + `</div>`;
           }).join('');
+
           return `<div class="dt-hwk-group">`
             + `<div class="dt-hwk-head ${hCls}"><span>Tuần ${fmtDmy(wk)} – ${fmtDmy(wkSat)}${wkTag}</span><span class="dt-hwk-cnt">${wkItems.length} tiết</span></div>`
-            + `<div class="dt-hwk-body">${cardsHtml}</div>`
+            + `<div class="dt-hwk-body">${daysHtml}</div>`
             + `</div>`;
         }).join('');
         box.querySelectorAll('[data-del]').forEach((b) => {
