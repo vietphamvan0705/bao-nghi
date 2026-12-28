@@ -185,13 +185,13 @@
       box-shadow: 0 2px 8px rgba(30, 64, 175, 0.06);
     }
     .dt-wk-nav {
-      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px;
       padding: 2px 4px; background: #e8f1ff; border-bottom: 1px solid #bfdbfe;
     }
     .dt-wk-btn {
-      min-height: 30px; padding: 3px 8px; border-radius: 7px; border: 1px solid #93c5fd;
-      background: #ffffff; color: #1e40af; font-family: inherit; font-size: clamp(10.5px, 2.75vw, 11.8px); font-weight: 700;
-      cursor: pointer; white-space: nowrap;
+      min-height: 30px; padding: 3px 7px; border-radius: 7px; border: 1px solid #93c5fd;
+      background: #ffffff; color: #1e40af; font-family: inherit; font-size: clamp(10.2px, 2.65vw, 11.8px); font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
       transition: background 0.12s, color 0.12s, transform 0.08s, box-shadow 0.12s;
     }
     .dt-wk-btn:active:not(:disabled) {
@@ -200,10 +200,10 @@
     }
     .dt-wk-btn:disabled { opacity: 0.38; cursor: not-allowed; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
     .dt-wk-title {
-      justify-self: center;
-      text-align: center; font-size: clamp(11px, 3vw, 13px); font-weight: 700; color: #ffffff;
+      justify-self: center; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+      text-align: center; font-size: clamp(10.5px, 2.85vw, 12.8px); font-weight: 700; color: #ffffff;
       background: linear-gradient(135deg, #1d4ed8, #2563eb); border: 1.5px solid #1e3a8a; border-radius: 7px;
-      padding: 3.5px 11px; line-height: 1.2; white-space: nowrap;
+      padding: 3.5px 9px; line-height: 1.2; white-space: nowrap;
       box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
     }
     .dt-wk-title .dt-wk-tag {
@@ -903,8 +903,12 @@
         return !k || k === 'cc' || k === 'chao co' || k === 'shl' || k === 'sinh hoat lop' || k === 'sh';
       }
 
+      function stripSubjTag(s) {
+        return String(s || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
       function baseSubjName(s) {
-        let raw = String(s || '').trim();
+        let raw = stripSubjTag(s);
         if (!raw) return '';
         raw = raw
           .replace(/^(?:ôn\s*tập|ôn\s*thi|ôn\s*tn|chuyên\s*đề|bồi\s*dưỡng)\s*/i, '')
@@ -1364,8 +1368,8 @@
         );
         const subRealSubjs = realSubjectsOf(st.subTea);
         list.forEach((it) => {
-          const absSubj = it.absentSubject || priSubj(st.absTea);
-          const subSubj = it.subSubjectOverride || '';
+          const absSubj = stripSubjTag(it.absentSubject || priSubj(st.absTea));
+          const subSubj = stripSubjTag(it.subSubjectOverride || '');
           const cat = inferCat(absSubj, st.subTea, subSubj);
           out.push({
             key: slotKey(it.date, it.session, it.period, it.className),
@@ -1408,10 +1412,17 @@
           const p = String(iso || '').split('-');
           return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
         };
+        const isNarrow = window.innerWidth <= 520;
         const wt = $('dtWkTitle');
-        wt.textContent = wkLocked
-          ? `🔒 ${fmtDmy(st.weekMon)} – ${fmtDmy(wkSat)} (Chốt)`
-          : `${fmtDmy(st.weekMon)} – ${fmtDmy(wkSat)}`;
+        if (wkLocked) {
+          wt.textContent = isNarrow
+            ? `🔒 ${fmtDm(st.weekMon)} – ${fmtDm(wkSat)} (Chốt)`
+            : `🔒 ${fmtDmy(st.weekMon)} – ${fmtDmy(wkSat)} (Chốt)`;
+        } else {
+          wt.textContent = isNarrow
+            ? `${fmtDm(st.weekMon)} – ${fmtDm(wkSat)}`
+            : `${fmtDmy(st.weekMon)} – ${fmtDmy(wkSat)}`;
+        }
         wt.classList.toggle('is-lock', wkLocked);
         $('dtTkbStepLbl').textContent = `2. Chọn tiết dạy thay trên TKB tuần của ${dispT(st.absTea)}`;
 
@@ -1736,6 +1747,17 @@
             return !st.hideHistNoPhone && !locked && e.status !== 'verified';
           });
 
+          const effCatOf = (e) => {
+            if (!e) return 'paid_sub';
+            if (e.category === 'absent_only') return 'absent_only';
+            if (e.category === 'swap_subject' && e.absentSubject && e.subSubject) {
+              const a = normSubj(e.absentSubject);
+              const b = normSubj(e.subSubject);
+              if (a && b && a === b && /\[[^\]]+\]/.test(String(e.absentSubject))) return 'paid_sub';
+            }
+            return e.category || 'paid_sub';
+          };
+
           const tbodyHtml = dayKeys.map((dk, dIdx) => {
             const dItems = dayMap.get(dk);
             const dowIdx = (dItems[0].dow || 2) - 1;
@@ -1749,11 +1771,12 @@
               sStart = sEnd;
             }
             return dItems.map((e, rIdx) => {
-              const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
+              const eCat = effCatOf(e);
+              const cls = eCat === 'paid_sub' ? 'is-paid' : (eCat === 'swap_subject' ? 'is-swap' : 'is-abs');
               const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
               const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
               const absHtml = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? `<span class="dt-t-subj">(${esc(e.absentSubject)})</span>` : ''}`;
-              const subHtml = e.category === 'absent_only'
+              const subHtml = eCat === 'absent_only'
                 ? '—'
                 : `${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? `<span class="dt-t-subj">(${esc(e.subSubject)})</span>` : ''}`;
               const trCls = (dIdx > 0 && rIdx === 0) ? ' class="is-day-start"' : '';
@@ -1771,7 +1794,7 @@
                 + `<td class="c-cls">${esc(e.className)}</td>`
                 + `<td class="c-abs">${absHtml}</td>`
                 + `<td class="c-sub">${subHtml}</td>`
-                + `<td class="c-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;">${esc(catLbl(e.category))}</span>${extraMeta ? `<div class="dt-hcard-sub">${extraMeta}</div>` : ''}</td>`
+                + `<td class="c-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;">${esc(catLbl(eCat))}</span>${extraMeta ? `<div class="dt-hcard-sub">${extraMeta}</div>` : ''}</td>`
                 + (hasAnyDel ? `<td class="c-act">${canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}" style="padding:1px 6px;min-height:22px;font-size:10.5px;">Xóa</button>` : ''}</td>` : '')
                 + `</tr>`;
             }).join('');
@@ -1789,11 +1812,12 @@
               sStart = sEnd;
             }
             return dItems.map((e, rIdx) => {
-              const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
+              const eCat = effCatOf(e);
+              const cls = eCat === 'paid_sub' ? 'is-paid' : (eCat === 'swap_subject' ? 'is-swap' : 'is-abs');
               const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
               const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
               const absHtml = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? `<span class="dt-t-subj">(${esc(e.absentSubject)})</span>` : ''}`;
-              const subHtml = e.category === 'absent_only'
+              const subHtml = eCat === 'absent_only'
                 ? '— Nghỉ dạy'
                 : `→ ${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? `<span class="dt-t-subj">(${esc(e.subSubject)})</span>` : ''}`;
               const trCls = (dIdx > 0 && rIdx === 0) ? ' class="is-day-start"' : '';
@@ -1812,7 +1836,7 @@
                 + sessCell
                 + `<td class="m-per"><strong>Tiết ${e.period}</strong><span>${esc(e.className)}</span></td>`
                 + `<td class="m-pair"><span class="m-pair-abs">${absHtml}</span><span class="m-pair-sub">${subHtml}</span></td>`
-                + `<td class="m-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;">${esc(catLblShort(e.category))}</span>${okTxt}${delBtn}</td>`
+                + `<td class="m-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;">${esc(catLblShort(eCat))}</span>${okTxt}${delBtn}</td>`
                 + `</tr>`;
             }).join('');
           }).join('');
