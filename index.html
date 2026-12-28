@@ -2671,7 +2671,8 @@
 
         if (!state.viewWeekMon || state.viewWeekMon < thisMon) state.viewWeekMon = nextMon;
 
-        const minYm = todayDate.getFullYear() * 12 + todayDate.getMonth();
+        const defM = getDefaultMonthTarget(state.todayIso);
+        const minYm = defM.year * 12 + defM.month;
         const curYm = state.viewYear * 12 + state.viewMonth;
 
         if (isWeekMode) {
@@ -2699,7 +2700,7 @@
         const weeks = isWeekMode ? [state.viewWeekMon] : buildMonthWeeks(state.viewYear, state.viewMonth);
         const weeksHtml = weeks.map((wkMon) => {
           const wkSat = addDaysIso(wkMon, 5);
-          if (!isWeekMode && wkSat < state.todayIso) return '';
+          if (!isWeekMode && wkMon <= thisMon) return '';
 
           const wkLocked = !!(state.lockedWeeks && state.lockedWeeks[wkMon]);
           const isThis = wkMon === thisMon;
@@ -3198,8 +3199,8 @@
             renderCalendar();
             return;
           }
-          const todayDate = parseIso(state.todayIso) || new Date();
-          const minYm = todayDate.getFullYear() * 12 + todayDate.getMonth();
+          const defM = getDefaultMonthTarget(state.todayIso);
+          const minYm = defM.year * 12 + defM.month;
           const curYm = state.viewYear * 12 + state.viewMonth;
           if (curYm <= minYm) return;
           const prev = new Date(state.viewYear, state.viewMonth - 1, 1, 12, 0, 0);
