@@ -1114,9 +1114,26 @@
       text-overflow: ellipsis;
     }
     .bn-cal-cell.is-selected .bn-c-sub { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
-    .bn-c-sub.is-sent-pending { background: #dcfce7; color: #166534; }
-    .bn-c-sub.is-sent-prefer { background: #fef3c7; color: #92400e; }
-    .bn-c-sub.is-sent-done { background: #bbf7d0; color: #14532d; }
+    .bn-c-sub.is-sent-pending { background: #dcfce7; color: #166534; padding: 1px 4px; }
+    .bn-c-sub.is-sent-prefer { background: #fef3c7; color: #92400e; padding: 1px 4px; }
+    .bn-c-sub.is-sent-done { background: #bbf7d0; color: #14532d; padding: 1px 4px; }
+    .bn-c-sent-lbl {
+      font-size: clamp(7.4px, 2vw, 9.2px);
+      font-weight: 700;
+      color: #15803d;
+      line-height: 1.1;
+      text-align: center;
+      max-width: 96%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-cal-cell.is-sent-prefer .bn-c-sent-lbl { color: #92400e; }
+    .bn-c-sent-lbl .is-mob { display: none; }
+    @media (max-width: 540px) {
+      .bn-c-sent-lbl .is-desk { display: none; }
+      .bn-c-sent-lbl .is-mob { display: inline; }
+    }
     .bn-c-sub.is-lock-tag { background: #fee2e2; color: #991b1b; }
     .bn-c-sub.is-today-tag { background: #dbeafe; color: #1d4ed8; font-size: 8.5px; padding: 1px 3px; letter-spacing: -0.2px; }
 
@@ -2733,8 +2750,9 @@
             if (existing) {
               chkHtml = `<span class="bn-c-chk ${entryLocked ? 'is-done' : (isSentPrefer ? 'is-prefer' : 'is-sent')}" aria-label="Đã gửi">✓</span>`;
               subHtml = entryLocked
-                ? '<span class="bn-c-sub is-sent-done">🔒 Chốt</span>'
-                : `<span class="bn-c-sub ${isSentPrefer ? 'is-sent-prefer' : 'is-sent-pending'}">${escapeHtml(describeScopeTiny(existing))}</span>`;
+                ? '<span class="bn-c-sub is-sent-done">🔒 Đã chốt</span>'
+                : `<span class="bn-c-sent-lbl"><span class="is-desk">Đã đăng kí nghỉ</span><span class="is-mob">Đã ĐK nghỉ</span></span>`
+                  + `<span class="bn-c-sub ${isSentPrefer ? 'is-sent-prefer' : 'is-sent-pending'}">${escapeHtml(describeScopeTiny(existing))}</span>`;
             } else if (wkLocked && !isPast) {
               subHtml = '<span class="bn-c-sub is-lock-tag">🔒</span>';
             } else if (isToday) {
