@@ -546,8 +546,11 @@
       .dt-htbl-mob .m-pair { line-height: 1.25; font-size: 10.6px; padding: 3.5px 4px; }
       .dt-htbl-mob .m-pair-abs { display: block; color: #9f1239; font-weight: 700; }
       .dt-htbl-mob .m-pair-sub { display: block; color: #15803d; font-weight: 700; margin-top: 2px; }
-      .dt-htbl-mob .m-note { width: 52px; text-align: center; padding: 3px 2px; }
-      .dt-htbl-mob .dt-hpair-tag { white-space: normal; font-size: 8.8px; padding: 1px 3px; line-height: 1.15; }
+      .dt-htbl-mob .m-note { width: 64px; text-align: center; padding: 3px 2px; }
+      .dt-htbl-mob .dt-hpair-tag {
+        white-space: normal; font-size: 9px; padding: 1.5px 4px; line-height: 1.15;
+        max-width: 100%; box-sizing: border-box; text-align: center;
+      }
     }
     .dt-hpair-tag {
       font-size: 9.6px; font-weight: 700; padding: 0.5px 5px; border-radius: 999px;
@@ -1052,6 +1055,9 @@
 
       function catLbl(c) {
         return c === 'absent_only' ? 'Nghỉ dạy' : (c === 'swap_subject' ? 'Thay môn' : 'Công tác, tính giờ dạy');
+      }
+      function catLblShort(c) {
+        return c === 'absent_only' ? 'Nghỉ dạy' : (c === 'swap_subject' ? 'Thay môn' : 'Cùng môn');
       }
 
       // Tìm đơn Báo nghỉ khớp với (GV nghỉ, ngày, buổi, tiết)
@@ -1802,7 +1808,7 @@
                 + sessCell
                 + `<td class="m-per"><strong>Tiết ${e.period}</strong><span>${esc(e.className)}</span></td>`
                 + `<td class="m-pair"><span class="m-pair-abs">${absHtml}</span><span class="m-pair-sub">${subHtml}</span></td>`
-                + `<td class="m-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;font-size:9px;padding:0.5px 4px;">${esc(catLbl(e.category))}</span>${okTxt}${delBtn}</td>`
+                + `<td class="m-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;">${esc(catLblShort(e.category))}</span>${okTxt}${delBtn}</td>`
                 + `</tr>`;
             }).join('');
           }).join('');
