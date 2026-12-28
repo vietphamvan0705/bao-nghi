@@ -873,7 +873,7 @@
     }
     .bn-quick-jumps {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
       width: 100%;
       min-width: 0;
@@ -1755,7 +1755,6 @@
       <div class="bn-card-body">
         <div class="bn-cal-toolbar">
           <div class="bn-quick-jumps" role="tablist" aria-label="Chế độ xem lịch">
-            <button type="button" class="bn-qjmp-btn" data-jump="this">Tuần này</button>
             <button type="button" class="bn-qjmp-btn active" data-jump="next">Tuần tới</button>
             <button type="button" class="bn-qjmp-btn" data-jump="month">Theo tháng</button>
           </div>
@@ -2676,7 +2675,7 @@
         if (isWeekMode) {
           const curSat = addDaysIso(state.viewWeekMon, 5);
           $('bnMonthTitle').textContent = `${fmtDdMmYyyy(state.viewWeekMon)} – ${fmtDdMmYyyy(curSat)}`;
-          $('btnPrevMonth').disabled = state.viewWeekMon <= thisMon;
+          $('btnPrevMonth').disabled = state.viewWeekMon <= addDaysIso(thisMon, 7);
         } else {
           $('bnMonthTitle').textContent = `Tháng ${state.viewMonth + 1} / ${state.viewYear}`;
           $('btnPrevMonth').disabled = curYm <= minYm;
@@ -3192,7 +3191,7 @@
         $('btnPrevMonth').addEventListener('click', () => {
           const thisMon = getMondayIso(state.todayIso);
           if (state.viewMode !== 'month') {
-            if (state.viewWeekMon <= thisMon) return;
+            if (state.viewWeekMon <= addDaysIso(thisMon, 7)) return;
             state.viewWeekMon = addDaysIso(state.viewWeekMon, -7);
             renderCalendar();
             return;
