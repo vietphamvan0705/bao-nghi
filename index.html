@@ -1000,8 +1000,9 @@
       grid-template-columns: repeat(6, minmax(0, 1fr));
       background: #1e3a8a;
       color: #ffffff;
-      font-size: 11px;
+      font-size: clamp(9.2px, 2.5vw, 11px);
       font-weight: 700;
+      white-space: nowrap;
       text-align: center;
     }
     .bn-cal-head div { padding: 4px 2px; }
@@ -1768,7 +1769,7 @@
 
         <div class="bn-cal-wrap" id="bnCalWrap">
           <div class="bn-cal-head">
-            <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div>
+            <div>Thứ 2</div><div>Thứ 3</div><div>Thứ 4</div><div>Thứ 5</div><div>Thứ 6</div><div>Thứ 7</div>
           </div>
           <div id="bnCalWeeks" class="bn-cal-weeks"></div>
         </div>
