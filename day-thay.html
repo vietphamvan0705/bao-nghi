@@ -1279,7 +1279,7 @@
 
       function buildTkbGridHtml(tea, wkMon, wkLocked, resolvedTkb) {
         if (wkLocked) {
-          return '<div class="dt-wk-empty" style="color:#be123c;font-weight:700;">🔒 Tuần này nhà trường đã chốt sổ — hãy chuyển sang tuần khác.</div>';
+          return '<div class="dt-wk-empty" style="color:#be123c;font-weight:700;line-height:1.45;">🔒 Tuần này nhà trường đã chốt sổ.<br>Hãy chuyển sang tuần khác.</div>';
         }
         const slotsMap = (resolvedTkb && resolvedTkb.slots) || getWeekSlotsMap(wkMon);
         const raw = slotsMap[tea] || [];
