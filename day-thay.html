@@ -500,8 +500,9 @@
       font-size: 11px; font-weight: 700; white-space: nowrap;
     }
     .dt-hwk-body { padding: 5px; display: flex; flex-direction: column; gap: 6px; }
-    .dt-hwk-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid #64748b; border-radius: 8px; background: #ffffff; }
-    .dt-htbl { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 530px; }
+    .dt-hwk-tbl-wrap { overflow-x: hidden; border: 1.5px solid #64748b; border-radius: 8px; background: #ffffff; }
+    .dt-htbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .dt-htbl-mob { display: none; }
     .dt-htbl th {
       padding: 5px 5px; background: #dbeafe; color: #1e3a8a; border: 1px solid #94a3b8;
       font-weight: 700; text-align: center; white-space: nowrap; font-size: 10.6px;
@@ -512,11 +513,11 @@
     }
     .dt-htbl td.c-day {
       background: #f1f5f9; font-weight: 700; color: #1e3a8a; text-align: center; white-space: nowrap;
-      font-size: 10.8px;
+      font-size: 10.4px;
     }
-    .dt-htbl td.c-day span { display: block; font-size: 10px; font-weight: 600; color: #475569; }
+    .dt-htbl td.c-day span { display: block; font-size: 9.6px; font-weight: 600; color: #475569; }
     .dt-htbl td.c-sess {
-      background: #f8fbff; text-align: center; white-space: nowrap; font-weight: 700; color: #334155;
+      background: #f8fbff; text-align: center; white-space: nowrap; font-weight: 700; color: #334155; font-size: 10.4px;
     }
     .dt-htbl td.c-per { text-align: center; white-space: nowrap; font-weight: 700; color: #0f172a; }
     .dt-htbl td.c-cls { text-align: center; white-space: nowrap; font-weight: 700; color: #0f172a; }
@@ -524,7 +525,22 @@
     .dt-htbl td.c-sub { color: #15803d; font-weight: 700; }
     .dt-htbl td.c-note { text-align: center; white-space: nowrap; }
     .dt-htbl td.c-act { text-align: center; white-space: nowrap; width: 42px; }
-    .dt-htbl tr.is-day-start td { border-top: 1.5px solid #cbd5e1; }
+    .dt-htbl tr.is-day-start td { border-top: 1.5px solid #64748b; }
+    @media (max-width: 600px) {
+      .dt-htbl-desk { display: none; }
+      .dt-htbl-mob { display: table; table-layout: fixed; font-size: 10.4px; }
+      .dt-htbl-mob th { padding: 4px 2px; font-size: 9.6px; white-space: normal; line-height: 1.15; }
+      .dt-htbl-mob td { padding: 4px 3px; word-break: break-word; }
+      .dt-htbl-mob .m-day { width: 42px; }
+      .dt-htbl-mob .m-sess { width: 38px; }
+      .dt-htbl-mob .m-per { width: 44px; text-align: center; }
+      .dt-htbl-mob .m-per strong { display: block; color: #0f172a; font-size: 10.4px; }
+      .dt-htbl-mob .m-per span { display: block; color: #1e40af; font-weight: 700; font-size: 10px; }
+      .dt-htbl-mob .m-pair { line-height: 1.25; }
+      .dt-htbl-mob .m-pair-abs { display: block; color: #9f1239; font-weight: 700; }
+      .dt-htbl-mob .m-pair-sub { display: block; color: #15803d; font-weight: 700; margin-top: 1.5px; }
+      .dt-htbl-mob .m-note { width: 58px; text-align: center; }
+    }
     .dt-hpair-tag {
       font-size: 9.6px; font-weight: 700; padding: 0.5px 5px; border-radius: 999px;
       border: 1px solid currentColor; white-space: nowrap; display: inline-block; margin-left: 3px;
@@ -1743,12 +1759,58 @@
             }).join('');
           }).join('');
 
+          const mobTbodyHtml = dayKeys.map((dk, dIdx) => {
+            const dItems = dayMap.get(dk);
+            const dowIdx = (dItems[0].dow || 2) - 1;
+            const sessSpans = new Array(dItems.length).fill(0);
+            let sStart = 0;
+            while (sStart < dItems.length) {
+              let sEnd = sStart + 1;
+              while (sEnd < dItems.length && dItems[sEnd].session === dItems[sStart].session) sEnd++;
+              sessSpans[sStart] = sEnd - sStart;
+              sStart = sEnd;
+            }
+            return dItems.map((e, rIdx) => {
+              const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
+              const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
+              const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
+              const absTxt = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? ' (' + esc(e.absentSubject) + ')' : ''}`;
+              const subTxt = e.category === 'absent_only'
+                ? '— Nghỉ dạy'
+                : `→ ${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? ' (' + esc(e.subSubject) + ')' : ''}`;
+              const trCls = (dIdx > 0 && rIdx === 0) ? ' class="is-day-start"' : '';
+              const dayCell = rIdx === 0
+                ? `<td class="c-day m-day" rowspan="${dItems.length}">${DAY_SHORT[dowIdx]}<span>${fmtDm(dk)}</span></td>`
+                : '';
+              const sessCell = sessSpans[rIdx] > 0
+                ? `<td class="c-sess m-sess" rowspan="${sessSpans[rIdx]}">${esc(e.session)}</td>`
+                : '';
+              const delBtn = canDel
+                ? `<div style="margin-top:3px;"><button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}" style="padding:1px 6px;min-height:20px;font-size:9.8px;">Xóa</button></div>`
+                : '';
+              const okTxt = e.status === 'verified' ? '<div class="dt-hcard-sub">✓ Đã duyệt</div>' : '';
+              return `<tr${trCls}>`
+                + dayCell
+                + sessCell
+                + `<td class="m-per"><strong>Tiết ${e.period}</strong><span>${esc(e.className)}</span></td>`
+                + `<td class="m-pair"><span class="m-pair-abs">${absTxt}</span><span class="m-pair-sub">${subTxt}</span></td>`
+                + `<td class="m-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;font-size:9px;padding:0.5px 4px;">${esc(catLbl(e.category))}</span>${okTxt}${delBtn}</td>`
+                + `</tr>`;
+            }).join('');
+          }).join('');
+
           return `<div class="dt-hwk-group">`
             + `<div class="dt-hwk-head ${hCls}"><span>Tuần ${fmtDmy(wk)} – ${fmtDmy(wkSat)}${wkTag}</span><span class="dt-hwk-cnt">${wkItems.length} tiết</span></div>`
-            + `<div class="dt-hwk-body"><div class="dt-hwk-tbl-wrap"><table class="dt-htbl">`
+            + `<div class="dt-hwk-body"><div class="dt-hwk-tbl-wrap">`
+            + `<table class="dt-htbl dt-htbl-desk">`
             + `<thead><tr><th>Thứ<br>(ngày)</th><th>Buổi</th><th>Tiết</th><th>Lớp</th><th>GV nghỉ dạy (môn)</th><th>GV dạy thay (môn)</th><th>Ghi chú</th>${hasAnyDel ? '<th></th>' : ''}</tr></thead>`
             + `<tbody>${tbodyHtml}</tbody>`
-            + `</table></div></div>`
+            + `</table>`
+            + `<table class="dt-htbl dt-htbl-mob">`
+            + `<thead><tr><th class="m-day">Thứ<br>(ngày)</th><th class="m-sess">Buổi</th><th class="m-per">Tiết<br>Lớp</th><th>GV nghỉ → GV thay</th><th class="m-note">Ghi chú</th></tr></thead>`
+            + `<tbody>${mobTbodyHtml}</tbody>`
+            + `</table>`
+            + `</div></div>`
             + `</div>`;
         }).join('');
         box.querySelectorAll('[data-del]').forEach((b) => {
