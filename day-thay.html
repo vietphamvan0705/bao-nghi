@@ -524,6 +524,7 @@
     .dt-htbl td.c-abs { color: #9f1239; font-weight: 700; }
     .dt-htbl td.c-sub { color: #15803d; font-weight: 700; }
     .dt-htbl td.c-note { text-align: center; white-space: nowrap; }
+    .dt-htbl .dt-t-subj { display: block; font-size: 9.8px; font-weight: 600; opacity: 0.88; line-height: 1.15; }
     .dt-htbl td.c-act { text-align: center; white-space: nowrap; width: 42px; }
     .dt-htbl tr.is-day-start td { border-top: 1.5px solid #64748b; }
     @media (max-width: 600px) {
@@ -1734,10 +1735,10 @@
               const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
               const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
               const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
-              const absTxt = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? ' (' + esc(e.absentSubject) + ')' : ''}`;
-              const subTxt = e.category === 'absent_only'
+              const absHtml = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? `<span class="dt-t-subj">(${esc(e.absentSubject)})</span>` : ''}`;
+              const subHtml = e.category === 'absent_only'
                 ? '—'
-                : `${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? ' (' + esc(e.subSubject) + ')' : ''}`;
+                : `${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? `<span class="dt-t-subj">(${esc(e.subSubject)})</span>` : ''}`;
               const trCls = (dIdx > 0 && rIdx === 0) ? ' class="is-day-start"' : '';
               const dayCell = rIdx === 0
                 ? `<td class="c-day" rowspan="${dItems.length}">${DAY_SHORT[dowIdx]}<span>${fmtDm(dk)}</span></td>`
@@ -1751,8 +1752,8 @@
                 + sessCell
                 + `<td class="c-per">Tiết ${e.period}</td>`
                 + `<td class="c-cls">${esc(e.className)}</td>`
-                + `<td class="c-abs">${absTxt}</td>`
-                + `<td class="c-sub">${subTxt}</td>`
+                + `<td class="c-abs">${absHtml}</td>`
+                + `<td class="c-sub">${subHtml}</td>`
                 + `<td class="c-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;">${esc(catLbl(e.category))}</span>${extraMeta ? `<div class="dt-hcard-sub">${extraMeta}</div>` : ''}</td>`
                 + (hasAnyDel ? `<td class="c-act">${canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}" style="padding:1px 6px;min-height:22px;font-size:10.5px;">Xóa</button>` : ''}</td>` : '')
                 + `</tr>`;
@@ -1774,10 +1775,10 @@
               const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
               const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
               const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
-              const absTxt = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? ' (' + esc(e.absentSubject) + ')' : ''}`;
-              const subTxt = e.category === 'absent_only'
+              const absHtml = `${esc(e.absentDisplay || e.absentTeacher)}${e.absentSubject ? `<span class="dt-t-subj">(${esc(e.absentSubject)})</span>` : ''}`;
+              const subHtml = e.category === 'absent_only'
                 ? '— Nghỉ dạy'
-                : `→ ${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? ' (' + esc(e.subSubject) + ')' : ''}`;
+                : `→ ${esc(e.subDisplay || e.subTeacher)}${e.subSubject ? `<span class="dt-t-subj">(${esc(e.subSubject)})</span>` : ''}`;
               const trCls = (dIdx > 0 && rIdx === 0) ? ' class="is-day-start"' : '';
               const dayCell = rIdx === 0
                 ? `<td class="c-day m-day" rowspan="${dItems.length}">${DAY_SHORT[dowIdx]}<span>${fmtDm(dk)}</span></td>`
@@ -1793,7 +1794,7 @@
                 + dayCell
                 + sessCell
                 + `<td class="m-per"><strong>Tiết ${e.period}</strong><span>${esc(e.className)}</span></td>`
-                + `<td class="m-pair"><span class="m-pair-abs">${absTxt}</span><span class="m-pair-sub">${subTxt}</span></td>`
+                + `<td class="m-pair"><span class="m-pair-abs">${absHtml}</span><span class="m-pair-sub">${subHtml}</span></td>`
                 + `<td class="m-note"><span class="dt-hpair-tag ${cls}" style="margin-left:0;font-size:9px;padding:0.5px 4px;">${esc(catLbl(e.category))}</span>${okTxt}${delBtn}</td>`
                 + `</tr>`;
             }).join('');
