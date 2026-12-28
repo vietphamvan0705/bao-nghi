@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="https://vietphamvan0705.github.io/bao-nghi/icons/day-thay-icon-192.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=optional" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   <style>
     :root {
       --bg: #edf3fb;
@@ -1279,7 +1279,7 @@
 
       function buildTkbGridHtml(tea, wkMon, wkLocked, resolvedTkb) {
         if (wkLocked) {
-          return '<div class="dt-wk-empty" style="color:#be123c;font-weight:700;line-height:1.5;text-align:center;">🔒 Tuần này nhà trường đã chốt sổ.<br>Vui lòng chuyển sang tuần khác<br>hoặc liên hệ với đ/c Việt.</div>';
+          return '<div class="dt-wk-empty" style="color:#be123c;font-weight:700;line-height:1.5;text-align:center;">Tuần này nhà trường đã chốt sổ.<br>Vui lòng chuyển sang tuần khác<br>hoặc liên hệ với đ/c Việt.</div>';
         }
         const slotsMap = (resolvedTkb && resolvedTkb.slots) || getWeekSlotsMap(wkMon);
         const raw = slotsMap[tea] || [];
