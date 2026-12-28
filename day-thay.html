@@ -485,8 +485,22 @@
     .dt-btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
 
     /* History */
-    .dt-hist-list { display: flex; flex-direction: column; gap: 8px; }
-    .dt-hcard { border: 1px solid #cbd5e1; border-radius: 11px; overflow: hidden; background: #ffffff; }
+    .dt-hist-list { display: flex; flex-direction: column; gap: 10px; }
+    .dt-hwk-group {
+      border: 1px solid #93c5fd; border-radius: 11px; overflow: hidden; background: #f8fbff;
+    }
+    .dt-hwk-head {
+      padding: 5px 10px; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
+      font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .dt-hwk-head.is-this { background: linear-gradient(135deg, #0f766e, #0d9488); }
+    .dt-hwk-head.is-lock { background: linear-gradient(135deg, #be123c, #e11d48); }
+    .dt-hwk-cnt {
+      padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,0.22);
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .dt-hwk-body { padding: 7px; display: flex; flex-direction: column; gap: 6px; }
+    .dt-hcard { border: 1px solid #cbd5e1; border-radius: 9px; overflow: hidden; background: #ffffff; }
     .dt-hcard-head {
       padding: 6px 10px; font-size: 12.2px; font-weight: 700;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -714,11 +728,6 @@
           <span id="dtHistSubSum" style="font-size:11px;font-weight:700;color:#0f766e;opacity:0.9;"></span>
         </div>
         <div class="dt-card-body">
-          <div class="dt-seg3">
-            <button type="button" class="dt-seg-btn" data-hs="prev">Tuần trước</button>
-            <button type="button" class="dt-seg-btn active" data-hs="this">Tuần này</button>
-            <button type="button" class="dt-seg-btn" data-hs="all">Tất cả</button>
-          </div>
           <div id="dtHistErr" class="dt-banner is-danger dt-hidden"></div>
           <div id="dtHistList" class="dt-hist-list"></div>
         </div>
@@ -1608,22 +1617,20 @@
 
       // ==================== HISTORY ====================
       function updateBadge() {
-        const thisMon = monIso(st.todayIso || toIso(new Date()));
-        const n = (st.entries || []).filter((e) => e && e.date >= thisMon).length;
+        const n = (st.entries || []).filter((e) => !!e).length;
         $('dtHistBadge').textContent = String(n);
         $('dtHistBadge').classList.toggle('dt-hidden', n === 0);
       }
 
       function renderHist() {
-        document.querySelectorAll('[data-hs]').forEach((b) => b.classList.toggle('active', b.dataset.hs === st.histScope));
         const thisMon = monIso(st.todayIso || toIso(new Date()));
-        const prevMon = addDays(thisMon, -7), prevSat = addDays(thisMon, -2);
-        const list = (st.entries || []).filter((e) => {
-          if (!e) return false;
-          if (st.histScope === 'this') return e.date >= thisMon;
-          if (st.histScope === 'prev') return e.date >= prevMon && e.date <= prevSat;
-          return true;
-        });
+        const fmtDmy = (iso) => {
+          const p = String(iso || '').split('-');
+          return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+        };
+        const list = (st.entries || []).filter((e) => !!e).slice().sort((a, b) =>
+          String(b.date || '').localeCompare(String(a.date || '')) || ((b.period || 0) - (a.period || 0))
+        );
         $('dtHistCnt').textContent = String(list.length);
         const subSumEl = $('dtHistSubSum');
         if (subSumEl) {
@@ -1636,17 +1643,39 @@
         }
         const box = $('dtHistList');
         if (!list.length) { box.innerHTML = '<div style="padding:18px;text-align:center;color:#64748b;">Chưa có tiết nào.</div>'; return; }
-        box.innerHTML = list.map((e) => {
-          const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
-          const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
-          const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
-          const pair = e.category === 'absent_only'
-            ? `${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')}) — Nghỉ dạy`
-            : `${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')}) → ${esc(e.subDisplay || e.subTeacher)} (${esc(e.subSubject || '—')})`;
-          return `<div class="dt-hcard"><div class="dt-hcard-head ${cls}"><span>${DAY_SHORT[(e.dow || 2) - 1]} ${fmtDm(e.date)} • ${esc(e.session)} (tiết ${e.period}) • ${esc(e.className)}</span>`
-            + (canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}">Xóa</button>` : '')
-            + `</div><div class="dt-hcard-body"><div><strong>${pair}</strong></div>`
-            + `<div class="dt-hcard-sub">${esc(catLbl(e.category))}${e.note ? ' • ' + esc(e.note) : ''}${e.status === 'verified' ? ' • ✓ Đã duyệt' : ''}</div></div></div>`;
+
+        // Nhóm theo từng tuần (mới nhất lên trên), mỗi tuần 1 khung riêng
+        const grpMap = new Map();
+        list.forEach((e) => {
+          const wk = e.weekStart || monIso(e.date);
+          if (!grpMap.has(wk)) grpMap.set(wk, []);
+          grpMap.get(wk).push(e);
+        });
+        const weekKeys = Array.from(grpMap.keys()).sort((a, b) => b.localeCompare(a));
+
+        box.innerHTML = weekKeys.map((wk) => {
+          const wkItems = grpMap.get(wk);
+          const wkSat = addDays(wk, 5);
+          const isThisWk = wk === thisMon;
+          const wkLocked = !!(st.lockedWeeks && st.lockedWeeks[wk]);
+          const hCls = wkLocked ? 'is-lock' : (isThisWk ? 'is-this' : '');
+          const wkTag = wkLocked ? ' 🔒 Chốt' : (isThisWk ? ' (Tuần này)' : '');
+          const cardsHtml = wkItems.map((e) => {
+            const cls = e.category === 'paid_sub' ? 'is-paid' : (e.category === 'swap_subject' ? 'is-swap' : 'is-abs');
+            const locked = !!(st.lockedWeeks && st.lockedWeeks[e.weekStart]);
+            const canDel = !st.hideHistNoPhone && !locked && e.status !== 'verified';
+            const pair = e.category === 'absent_only'
+              ? `${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')}) — Nghỉ dạy`
+              : `${esc(e.absentDisplay || e.absentTeacher)} (${esc(e.absentSubject || '—')}) → ${esc(e.subDisplay || e.subTeacher)} (${esc(e.subSubject || '—')})`;
+            return `<div class="dt-hcard"><div class="dt-hcard-head ${cls}"><span>${DAY_SHORT[(e.dow || 2) - 1]} ${fmtDm(e.date)} • ${esc(e.session)} (tiết ${e.period}) • ${esc(e.className)}</span>`
+              + (canDel ? `<button type="button" class="dt-btn dt-btn-sm dt-btn-danger" data-del="${esc(e.id)}">Xóa</button>` : '')
+              + `</div><div class="dt-hcard-body"><div><strong>${pair}</strong></div>`
+              + `<div class="dt-hcard-sub">${esc(catLbl(e.category))}${e.note ? ' • ' + esc(e.note) : ''}${e.status === 'verified' ? ' • ✓ Đã duyệt' : ''}</div></div></div>`;
+          }).join('');
+          return `<div class="dt-hwk-group">`
+            + `<div class="dt-hwk-head ${hCls}"><span>Tuần ${fmtDmy(wk)} – ${fmtDmy(wkSat)}${wkTag}</span><span class="dt-hwk-cnt">${wkItems.length} tiết</span></div>`
+            + `<div class="dt-hwk-body">${cardsHtml}</div>`
+            + `</div>`;
         }).join('');
         box.querySelectorAll('[data-del]').forEach((b) => {
           b.onclick = async () => {
