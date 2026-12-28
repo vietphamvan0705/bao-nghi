@@ -500,7 +500,7 @@
       font-size: 11px; font-weight: 700; white-space: nowrap;
     }
     .dt-hwk-body { padding: 5px; display: flex; flex-direction: column; gap: 6px; }
-    .dt-hwk-tbl-wrap { overflow-x: hidden; border: 1.5px solid #64748b; border-radius: 8px; background: #ffffff; }
+    .dt-hwk-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid #64748b; border-radius: 8px; background: #ffffff; }
     .dt-htbl { width: 100%; border-collapse: collapse; font-size: 11px; }
     .dt-htbl-mob { display: none; }
     .dt-htbl th {
@@ -527,7 +527,7 @@
     .dt-htbl .dt-t-subj { display: block; font-size: 9.8px; font-weight: 600; opacity: 0.88; line-height: 1.15; }
     .dt-htbl td.c-act { text-align: center; white-space: nowrap; width: 42px; }
     .dt-htbl tr.is-day-start td { border-top: 1.5px solid #64748b; }
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       #dtHistCard .dt-card-body { padding: 4px; gap: 6px; }
       .dt-hwk-body { padding: 3px; }
       .dt-hwk-tbl-wrap { width: 100%; max-width: 100%; overflow-x: hidden; }
