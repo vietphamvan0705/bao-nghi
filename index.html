@@ -48,7 +48,7 @@
       --green-soft: #f0fdf4;
       --radius: 14px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     h1, h2, h3, h4, summary, .bn-label, .bn-cal-hint, .bn-sent-done-title { text-wrap: balance; }
     p, li, .bn-banner, .bn-entry-meta, .bn-footer, .bn-install-steps li { text-wrap: pretty; }
     html {
@@ -76,7 +76,7 @@
       overscroll-behavior: none;
       overscroll-behavior-y: none;
       overflow-anchor: none;
-      touch-action: pan-y;
+      touch-action: manipulation;
     }
     .bn-page {
       width: 100%;
@@ -3065,6 +3065,23 @@
         $('btnPickDept').addEventListener('click', openDeptModal);
         $('btnPickTeacher').addEventListener('click', openTeacherModal);
         $('btnDeptModalClose').addEventListener('click', closeDeptModal);
+        // Chặn phóng to khi chạm đúp vào vùng trống trên iOS Safari / PWA
+        (function preventIosDoubleTapZoom() {
+          let lastEnd = 0;
+          document.addEventListener('touchend', (e) => {
+            if (e.touches && e.touches.length > 0) return;
+            const now = Date.now();
+            if (now - lastEnd <= 320) {
+              const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+              if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                e.preventDefault();
+              }
+            }
+            lastEnd = now;
+          }, { passive: false });
+          document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+        })();
+
         // Không tự đóng popup khi click vùng tối & khóa cuộn nền sau tuyệt đối trên iOS/Android
         (function setupBnScrollLock() {
           let lastY = 0, locked = false, prevH = '', prevB = '';

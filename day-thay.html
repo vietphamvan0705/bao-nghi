@@ -40,13 +40,13 @@
       --violet: #6d28d9;
       --rose: #be123c;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     html, body {
       margin: 0; padding: 0; width: 100%; max-width: 100%; min-height: 100%;
       background: var(--bg); color: var(--ink);
       font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 14px; line-height: 1.4;
-      -webkit-text-size-adjust: 100%; overscroll-behavior: none; touch-action: pan-y;
+      -webkit-text-size-adjust: 100%; overscroll-behavior: none; touch-action: manipulation;
     }
     .dt-page {
       width: 100%; min-height: 100vh; min-height: -webkit-fill-available;
@@ -1883,6 +1883,23 @@
       function wire() {
         $('linkSwitchBaoNghi').href = './' + (location.search || '');
         $('btnModalClose').onclick = () => $('dtModalBg').classList.remove('open');
+        // Chặn phóng to khi chạm đúp vào vùng trống trên iOS Safari / PWA
+        (function preventIosDoubleTapZoom() {
+          let lastEnd = 0;
+          document.addEventListener('touchend', (e) => {
+            if (e.touches && e.touches.length > 0) return;
+            const now = Date.now();
+            if (now - lastEnd <= 320) {
+              const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+              if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                e.preventDefault();
+              }
+            }
+            lastEnd = now;
+          }, { passive: false });
+          document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+        })();
+
         // Không tự đóng khi click vùng tối & khóa cuộn nền sau tuyệt đối trên iOS/Android
         (function setupDtScrollLock() {
           let lastY = 0, locked = false, prevH = '', prevB = '';
