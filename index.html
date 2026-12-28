@@ -3170,58 +3170,30 @@
         });
 
         $('btnNavRefreshStep2')?.addEventListener('click', async () => {
-          if (!state.verifiedTeacher) return;
           const btn = $('btnNavRefreshStep2');
-          if (btn.disabled) return;
+          if (!btn || btn.disabled) return;
           const lbl = $('bnRefreshStep2Lbl');
           btn.disabled = true;
           btn.classList.add('is-spin');
           if (lbl) lbl.textContent = 'Đang tải...';
-          const myErrEl = $('bnMyEntriesErr');
-          if (myErrEl) myErrEl.classList.add('bn-hidden');
           const pill = $('bnSyncPill');
           const pillTxt = pill ? pill.querySelector('span:last-child') : null;
-          if (pillTxt) pillTxt.textContent = 'Đang làm mới dữ liệu...';
+          if (pillTxt) pillTxt.textContent = 'Đang tải lại trang...';
           if (pill) pill.classList.remove('bn-hidden');
-          let okDone = false;
           try {
-            const res = await callApi({
-              action: 'leavePublicLookup',
-              teacherName: state.verifiedTeacher.name,
-              phoneLast4: state.verifiedPin
-            });
-            if (res && res.ok) {
-              state.myEntries = Array.isArray(res.entries) ? res.entries : [];
-              if (res.lockedWeeks) state.lockedWeeks = res.lockedWeeks;
-              saveBnLocalCache();
-              renderMyEntries();
-              renderCalendar();
-              okDone = true;
-            } else if (myErrEl) {
-              myErrEl.textContent = (res && res.error) || 'Không làm mới được dữ liệu.';
-              myErrEl.classList.remove('bn-hidden');
-            }
-          } catch (err) {
-            if (myErrEl) {
-              myErrEl.textContent = err.message || 'Lỗi kết nối khi làm mới dữ liệu.';
-              myErrEl.classList.remove('bn-hidden');
-            }
-          }
-          btn.disabled = false;
-          btn.classList.remove('is-spin');
-          if (okDone) {
-            if (lbl) lbl.textContent = 'Đã cập nhật';
-            if (pillTxt) pillTxt.textContent = '✓ Đã cập nhật dữ liệu mới nhất';
-            setTimeout(() => {
-              if (lbl) lbl.textContent = 'Làm mới';
-              if (pill) pill.classList.add('bn-hidden');
-              if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
-            }, 1400);
-          } else {
-            if (lbl) lbl.textContent = 'Làm mới';
-            if (pill) pill.classList.add('bn-hidden');
-            if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
-          }
+            await Promise.race([
+              Promise.all([
+                (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+                  ? navigator.serviceWorker.getRegistrations().then((regs) => Promise.all(regs.map((r) => r.update().catch(() => {}))))
+                  : Promise.resolve(),
+                (typeof caches !== 'undefined' && caches.keys)
+                  ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k).catch(() => {}))))
+                  : Promise.resolve()
+              ]),
+              new Promise((resolve) => setTimeout(resolve, 600))
+            ]);
+          } catch (_) {}
+          window.location.reload();
         });
 
         document.querySelectorAll('.bn-qjmp-btn').forEach((btn) => {

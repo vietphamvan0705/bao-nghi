@@ -2037,55 +2037,28 @@
         $('btnNavHist').onclick = () => switchTab('hist');
         $('btnNavRef').onclick = async () => {
           const btn = $('btnNavRef');
-          if (btn.disabled) return;
+          if (!btn || btn.disabled) return;
           btn.disabled = true;
           btn.classList.add('is-spin');
           $('dtRefLbl').textContent = 'Đang tải...';
-          $('dtErrMsg').classList.add('dt-hidden');
           const pill = $('dtSyncPill');
           const pillTxt = pill ? pill.querySelector('span:last-child') : null;
-          if (pillTxt) pillTxt.textContent = 'Đang làm mới dữ liệu...';
+          if (pillTxt) pillTxt.textContent = 'Đang tải lại trang...';
           if (pill) pill.classList.remove('dt-hidden');
-          let okDone = false;
           try {
-            const mRes = await callApi({ action: 'subLogPublicMeta', teacherName: st.me ? st.me.name : '', phoneLast4: st.pin || '' });
-            if (mRes && mRes.ok) {
-              applyMetaToState(mRes);
-              if (mRes.autoAuth && mRes.autoAuth.ok) {
-                st.entries = Array.isArray(mRes.autoAuth.entries) ? mRes.autoAuth.entries : st.entries;
-                st.hideHistNoPhone = !!mRes.autoAuth.hideHistoryNoPhone;
-              } else if (st.me) {
-                const lRes = await callApi({ action: 'subLogPublicLookup', teacherName: st.me.name, phoneLast4: st.pin });
-                if (lRes && lRes.ok) { st.entries = lRes.entries || []; if (lRes.lockedWeeks) st.lockedWeeks = lRes.lockedWeeks; }
-              }
-              saveLocalCache();
-              updateBadge();
-              if (st.tab === 'hist') renderHist(); else renderForm();
-              okDone = true;
-            } else {
-              $('dtErrMsg').textContent = (mRes && mRes.error) || 'Không tải lại được dữ liệu.';
-              $('dtErrMsg').classList.remove('dt-hidden');
-            }
-          } catch (err) {
-            $('dtErrMsg').textContent = 'Lỗi kết nối khi tải lại: ' + (err.message || err);
-            $('dtErrMsg').classList.remove('dt-hidden');
-          } finally {
-            btn.disabled = false;
-            btn.classList.remove('is-spin');
-            if (okDone) {
-              $('dtRefLbl').textContent = 'Đã cập nhật';
-              if (pillTxt) pillTxt.textContent = '✓ Đã cập nhật dữ liệu mới nhất';
-              setTimeout(() => {
-                $('dtRefLbl').textContent = 'Làm mới';
-                if (pill) pill.classList.add('dt-hidden');
-                if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
-              }, 1400);
-            } else {
-              $('dtRefLbl').textContent = 'Làm mới';
-              if (pill) pill.classList.add('dt-hidden');
-              if (pillTxt) pillTxt.textContent = 'Đang cập nhật dữ liệu mới...';
-            }
-          }
+            await Promise.race([
+              Promise.all([
+                (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+                  ? navigator.serviceWorker.getRegistrations().then((regs) => Promise.all(regs.map((r) => r.update().catch(() => {}))))
+                  : Promise.resolve(),
+                (typeof caches !== 'undefined' && caches.keys)
+                  ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k).catch(() => {}))))
+                  : Promise.resolve()
+              ]),
+              new Promise((resolve) => setTimeout(resolve, 600))
+            ]);
+          } catch (_) {}
+          window.location.reload();
         };
         $('btnShare').onclick = async () => {
           const url = location.href.split('#')[0];
