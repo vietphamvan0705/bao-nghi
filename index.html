@@ -3065,10 +3065,63 @@
         $('btnPickDept').addEventListener('click', openDeptModal);
         $('btnPickTeacher').addEventListener('click', openTeacherModal);
         $('btnDeptModalClose').addEventListener('click', closeDeptModal);
-        // Không tự đóng popup khi click vùng tối & khóa vuốt nền sau trên iOS
-        document.querySelectorAll('.bn-modal-bg').forEach((bg) => {
-          bg.addEventListener('touchmove', (e) => { if (e.target === bg) e.preventDefault(); }, { passive: false });
-        });
+        // Không tự đóng popup khi click vùng tối & khóa cuộn nền sau tuyệt đối trên iOS/Android
+        (function setupBnScrollLock() {
+          let lastY = 0, locked = false, prevH = '', prevB = '';
+          const getTopModal = () => {
+            const list = document.querySelectorAll('.bn-modal-bg.open');
+            return list.length ? list[list.length - 1] : null;
+          };
+          const syncLock = () => {
+            const open = !!getTopModal();
+            if (open && !locked) {
+              prevH = document.documentElement.style.overflow || '';
+              prevB = document.body.style.overflow || '';
+              document.documentElement.style.overflow = 'hidden';
+              document.body.style.overflow = 'hidden';
+              locked = true;
+            } else if (!open && locked) {
+              document.documentElement.style.overflow = prevH;
+              document.body.style.overflow = prevB;
+              locked = false;
+            }
+          };
+          const findScrollable = (target, boundary) => {
+            let cur = target;
+            while (cur && cur !== document.body && cur !== document.documentElement) {
+              if (cur.nodeType === 1) {
+                const oy = getComputedStyle(cur).overflowY;
+                if ((oy === 'auto' || oy === 'scroll') && cur.scrollHeight > cur.clientHeight + 1) return cur;
+              }
+              if (cur === boundary) break;
+              cur = cur.parentElement;
+            }
+            return null;
+          };
+          document.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length) lastY = e.touches[0].clientY;
+            syncLock();
+          }, { passive: true, capture: true });
+          document.addEventListener('touchmove', (e) => {
+            const modal = getTopModal();
+            if (!modal) { if (locked) syncLock(); return; }
+            if (e.touches && e.touches.length > 1) return;
+            if (!modal.contains(e.target)) { e.preventDefault(); return; }
+            const sc = findScrollable(e.target, modal);
+            if (!sc) { e.preventDefault(); return; }
+            const curY = e.touches && e.touches.length ? e.touches[0].clientY : lastY;
+            const dy = curY - lastY; lastY = curY;
+            const atTop = sc.scrollTop <= 0;
+            const atBot = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+            if ((atTop && dy > 0) || (atBot && dy < 0)) e.preventDefault();
+          }, { passive: false, capture: true });
+          if (window.MutationObserver) {
+            const mo = new MutationObserver(syncLock);
+            document.querySelectorAll('.bn-modal-bg').forEach((bg) => {
+              mo.observe(bg, { attributes: true, attributeFilter: ['class'] });
+            });
+          }
+        })();
         $('btnTeaModalClose').addEventListener('click', closeTeacherModal);
         $('btnSwitchDeptInModal').addEventListener('click', () => {
           closeTeacherModal();
