@@ -615,14 +615,17 @@
     .dt-modal-head {
       padding: 10px 13px; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0;
     }
     .dt-modal-head strong { font-size: 14.5px; font-weight: 700; }
     .dt-modal-close {
       width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.4);
       background: rgba(255,255,255,0.16); color: #ffffff; font-weight: 700; cursor: pointer;
     }
-    .dt-modal-search { padding: 9px 11px 5px; border-bottom: 1px solid #e2e8f0; }
-    .dt-pick-list { padding: 7px 9px 11px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+    .dt-modal-search { padding: 9px 11px 5px; border-bottom: 1px solid #e2e8f0; flex-shrink: 0; }
+    #dtModalBg { align-items: flex-start; padding-top: clamp(20px, 8dvh, 72px); }
+    #dtModalBg .dt-modal-card { height: min(76dvh, 560px); max-height: min(76dvh, 560px); }
+    .dt-pick-list { flex: 1 1 auto; min-height: 0; padding: 7px 9px 11px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
     .dt-pick-sec {
       padding: 4px 4px 2px; font-size: 11.2px; font-weight: 700; color: #1e40af;
       text-transform: uppercase; letter-spacing: 0.3px;
