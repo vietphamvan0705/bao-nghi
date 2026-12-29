@@ -194,10 +194,10 @@
     }
     .bn-portal-switch {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       margin: 5px auto 0;
-      max-width: 440px;
+      max-width: 500px;
       padding: 2px;
       border-radius: 9px;
       background: rgba(15, 23, 42, 0.2);
@@ -1684,7 +1684,8 @@
       <p class="bn-sub" id="bnSubLabel">&nbsp;</p>
       <div class="bn-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
         <span class="bn-ps-btn active" aria-current="page">Đăng kí nghỉ</span>
-        <a id="linkSwitchDayThay" href="./day-thay.html" class="bn-ps-btn">Dạy thay / Đổi giờ</a>
+        <a id="linkSwitchDayThay" href="./day-thay.html" class="bn-ps-btn">Dạy thay</a>
+        <a id="linkSwitchXemTkb" href="./xem-tkb.html" class="bn-ps-btn">Xem TKB</a>
       </div>
     </div>
   </header>
@@ -3725,6 +3726,8 @@
         try {
           const linkDt = $('linkSwitchDayThay');
           if (linkDt) linkDt.href = './day-thay.html' + (window.location.search || '');
+          const linkXt = $('linkSwitchXemTkb');
+          if (linkXt) linkXt.href = './xem-tkb.html' + (window.location.search || '');
         } catch (_) {}
 
         const savedAuth = readBnSavedAuth();
