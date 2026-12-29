@@ -563,7 +563,7 @@
       }
 
       async function callApi(payload) {
-        const body = Object.assign({ key: st.formKey }, payload);
+        const body = Object.assign({ formKey: st.formKey }, payload);
         const resp = await fetch(st.apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
