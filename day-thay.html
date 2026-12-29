@@ -85,8 +85,8 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .dt-portal-switch {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
-      margin: 5px auto 0; max-width: 500px; padding: 2px; border-radius: 9px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+      margin: 5px auto 0; max-width: 440px; padding: 2px; border-radius: 9px;
       background: rgba(15, 23, 42, 0.2); border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .dt-ps-btn {
@@ -678,8 +678,7 @@
         <p class="dt-sub" id="dtSubLabel">&nbsp;</p>
         <div class="dt-portal-switch" role="navigation" aria-label="Chuyển đổi biểu mẫu">
           <a id="linkSwitchBaoNghi" href="./" class="dt-ps-btn">Đăng kí nghỉ</a>
-          <span class="dt-ps-btn active" aria-current="page">Dạy thay</span>
-          <a id="linkSwitchXemTkb" href="./xem-tkb.html" class="dt-ps-btn">Xem TKB</a>
+          <span class="dt-ps-btn active" aria-current="page">Dạy thay / Đổi giờ</span>
         </div>
       </div>
     </header>
@@ -1246,46 +1245,9 @@
         $('btnNavRef').classList.remove('dt-hidden');
 
         st.weekMon = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
-        if (!st._prefillApplied) {
-          let pf = null;
-          try {
-            const rawPf = sessionStorage.getItem('sg_daythay_prefill_v1');
-            if (rawPf) {
-              const parsed = JSON.parse(rawPf);
-              sessionStorage.removeItem('sg_daythay_prefill_v1');
-              if (parsed && parsed.absTea && (!parsed.ts || (Date.now() - parsed.ts) < 180000)) {
-                pf = parsed;
-              }
-            }
-          } catch (_) {}
-          if (pf && findT(pf.absTea)) {
-            st._prefillApplied = true;
-            st.absTea = pf.absTea;
-            st.subTea = (pf.subTea && findT(pf.subTea)) ? pf.subTea : st.me.name;
-            st.selMap.clear();
-            const dIso = addDays(st.weekMon, (Number(pf.dow) || 2) - 2);
-            const sc = pf.sc === 'C' ? 'C' : 'S';
-            const per = Number(pf.period) || 1;
-            const cls = String(pf.className || '').trim().toUpperCase();
-            if (cls && per >= 1 && per <= 5) {
-              const k = `${dIso}|${sc}|${per}|${cls}`;
-              st.selMap.set(k, {
-                date: dIso,
-                dow: Number(pf.dow) || 2,
-                session: sc === 'C' ? 'Chiều' : 'Sáng',
-                period: per,
-                className: cls,
-                absentSubject: pf.subject || priSubj(st.absTea),
-                subSubjectOverride: '',
-                manual: false
-              });
-            }
-          } else {
-            st.subTea = st.me.name;
-            st.absTea = '';
-            st.selMap.clear();
-          }
-        }
+        st.subTea = st.me.name;
+        st.absTea = '';
+        st.selMap.clear();
         st.mSlots.clear(); st.manualOpen = false;
         updateBadge();
         switchTab(st.accepting ? 'form' : 'hist');
@@ -1934,7 +1896,6 @@
 
       function wire() {
         $('linkSwitchBaoNghi').href = './' + (location.search || '');
-        if ($('linkSwitchXemTkb')) $('linkSwitchXemTkb').href = './xem-tkb.html' + (location.search || '');
         $('btnModalClose').onclick = () => $('dtModalBg').classList.remove('open');
         // Chặn phóng to khi chạm đúp vào vùng trống trên iOS Safari / PWA
         (function preventIosDoubleTapZoom() {
