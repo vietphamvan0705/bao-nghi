@@ -1101,7 +1101,7 @@
           $('btnVerify').textContent = 'Đang xác thực...';
           $('xtAuthErr').classList.add('xt-hidden');
           try {
-            const res = await callApi({ action: 'subLogPublicVerify', teacherName: t.name, phoneLast4: pin });
+            const res = await callApi({ action: 'subLogPublicLookup', teacherName: t.name, phoneLast4: pin });
             if (!res || !res.ok) {
               $('xtAuthErr').textContent = (res && res.error) || '4 số cuối SĐT chưa đúng.';
               $('xtAuthErr').classList.remove('xt-hidden');
