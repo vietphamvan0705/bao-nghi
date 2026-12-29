@@ -490,9 +490,13 @@
       border: 1px solid #93c5fd; border-radius: 11px; overflow: hidden; background: #f8fbff;
     }
     .dt-hwk-head {
-      padding: 5px 10px; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
+      padding: 6px 10px; background: linear-gradient(135deg, #1e40af, #2563eb); color: #ffffff;
       font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      cursor: pointer; user-select: none;
     }
+    .dt-hwk-caret { display: inline-block; margin-right: 4px; transition: transform 0.15s ease; }
+    .dt-hwk-group.is-collapsed .dt-hwk-caret { transform: rotate(-90deg); }
+    .dt-hwk-group.is-collapsed .dt-hwk-body { display: none; }
     .dt-hwk-head.is-this { background: linear-gradient(135deg, #0f766e, #0d9488); }
     .dt-hwk-head.is-lock { background: linear-gradient(135deg, #be123c, #e11d48); }
     .dt-hwk-cnt {
@@ -1721,7 +1725,7 @@
         });
         const weekKeys = Array.from(grpMap.keys()).sort((a, b) => b.localeCompare(a));
 
-        box.innerHTML = weekKeys.map((wk) => {
+        box.innerHTML = weekKeys.map((wk, wkIdx) => {
           // Trong cùng 1 tuần: sắp xếp tăng dần theo thời gian (Thứ 2 -> Thứ 7, Sáng -> Chiều, Tiết 1 -> 5)
           const wkItems = grpMap.get(wk).slice().sort((a, b) =>
             String(a.date || '').localeCompare(String(b.date || ''))
@@ -1841,8 +1845,9 @@
             }).join('');
           }).join('');
 
-          return `<div class="dt-hwk-group">`
-            + `<div class="dt-hwk-head ${hCls}"><span>Tuần ${fmtDmy(wk)} – ${fmtDmy(wkSat)}${wkTag}</span><span class="dt-hwk-cnt">${wkItems.length} tiết</span></div>`
+          const isWkCollapsed = wkIdx > 0;
+          return `<div class="dt-hwk-group${isWkCollapsed ? ' is-collapsed' : ''}">`
+            + `<div class="dt-hwk-head ${hCls}" role="button" tabindex="0" aria-expanded="${!isWkCollapsed}"><span><span class="dt-hwk-caret">▾</span>Tuần ${fmtDmy(wk)} – ${fmtDmy(wkSat)}${wkTag}</span><span class="dt-hwk-cnt">${wkItems.length} tiết</span></div>`
             + `<div class="dt-hwk-body"><div class="dt-hwk-tbl-wrap">`
             + `<table class="dt-htbl dt-htbl-desk">`
             + `<thead><tr><th>Thứ<br>(ngày)</th><th>Buổi</th><th>Tiết</th><th>Lớp</th><th>GV nghỉ dạy (môn)</th><th>GV dạy thay (môn)</th><th>Ghi chú</th>${hasAnyDel ? '<th></th>' : ''}</tr></thead>`
@@ -1855,6 +1860,15 @@
             + `</div></div>`
             + `</div>`;
         }).join('');
+        box.querySelectorAll('.dt-hwk-head').forEach((hd) => {
+          hd.onclick = () => {
+            const grp = hd.closest('.dt-hwk-group');
+            if (!grp) return;
+            const willOpen = grp.classList.contains('is-collapsed');
+            grp.classList.toggle('is-collapsed', !willOpen);
+            hd.setAttribute('aria-expanded', String(willOpen));
+          };
+        });
         box.querySelectorAll('[data-del]').forEach((b) => {
           b.onclick = async () => {
             if (!(await confirmBox('Xóa tiết này khỏi sổ dạy thay?'))) return;
