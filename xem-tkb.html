@@ -8,9 +8,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Xem TKB" />
-  <link rel="manifest" href="./manifest.json?v=12" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/school-logo.png?v=12" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=12" />
+  <link rel="manifest" href="manifest-xem-tkb.json?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/school-logo.png?v=5" />
+  <link rel="apple-touch-icon" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://vietphamvan0705.github.io/bao-nghi/icons/apple-touch-icon.png?v=5" />
+  <link rel="apple-touch-icon-precomposed" href="https://vietphamvan0705.github.io/bao-nghi/apple-touch-icon.png?v=5" />
   <style>
     :root {
       --primary: #1e40af;
@@ -484,6 +486,7 @@
             <span class="xt-meta-sub" id="xtMetaLabel">—</span>
           </div>
           <div class="xt-top-acts">
+            <button type="button" class="xt-mini-btn xt-hidden" id="btnXtInstall" title="Đưa ra màn hình chính">📲 Cài app</button>
             <button type="button" class="xt-mini-btn is-blue" id="btnXtRefresh" title="Tải mới TKB">↻ Tải lại</button>
             <button type="button" class="xt-mini-btn" id="btnXtLogout" title="Đổi giáo viên">Đổi GV</button>
           </div>
@@ -1415,6 +1418,60 @@
         });
 
         $('btnXtRefresh').onclick = () => location.reload();
+        (function setupInstallBtn() {
+          const btn = $('btnXtInstall');
+          if (!btn) return;
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          if (isStandalone) return;
+          let deferredPrompt = null;
+          btn.classList.remove('xt-hidden');
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            btn.classList.remove('xt-hidden');
+          });
+          window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            btn.classList.add('xt-hidden');
+          });
+          btn.onclick = async () => {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try { await deferredPrompt.userChoice; } catch (_) {}
+              deferredPrompt = null;
+              return;
+            }
+            const old = document.getElementById('xtInstallGuideBg');
+            if (old) old.remove();
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+            const bg = document.createElement('div');
+            bg.id = 'xtInstallGuideBg';
+            bg.className = 'xt-modal-bg open';
+            bg.innerHTML = `
+              <div class="xt-modal-card" style="max-width:380px;">
+                <div class="xt-modal-head">
+                  <span>📲 Đưa Xem TKB ra màn hình chính</span>
+                  <button type="button" class="xt-modal-x" id="btnCloseInsGuide">✕</button>
+                </div>
+                <div class="xt-card-body" style="font-size:13.2px;line-height:1.5;color:#1e293b;">
+                  ${isIos
+                    ? `<div><strong>Trên iPhone / iPad (Safari):</strong></div>
+                       <div>1. Chạm nút <strong>Chia sẻ</strong> (biểu tượng ô vuông có mũi tên lên <strong>⬆</strong>) ở thanh dưới cùng.</div>
+                       <div>2. Vuốt xuống và chọn <strong>Thêm vào MH chính</strong> → bấm <strong>Thêm</strong>.</div>`
+                    : `<div><strong>Trên Android / Máy tính (Chrome / Edge):</strong></div>
+                       <div>1. Bấm nút menu <strong>⋮</strong> (góc trên bên phải trình duyệt).</div>
+                       <div>2. Chọn <strong>Thêm vào màn hình chính</strong> (hoặc <strong>Cài đặt ứng dụng</strong>) → bấm <strong>Cài đặt</strong>.</div>`}
+                  <button type="button" class="xt-btn xt-btn-primary" id="btnOkInsGuide" style="height:38px;">Đã hiểu</button>
+                </div>
+              </div>
+            `;
+            document.body.appendChild(bg);
+            const close = () => bg.remove();
+            bg.onclick = (e) => { if (e.target === bg) close(); };
+            bg.querySelector('#btnCloseInsGuide')?.addEventListener('click', close);
+            bg.querySelector('#btnOkInsGuide')?.addEventListener('click', close);
+          };
+        })();
         $('btnXtLogout').onclick = () => {
           clearAuth();
           st.me = null; st.pin = '';
