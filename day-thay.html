@@ -1246,9 +1246,46 @@
         $('btnNavRef').classList.remove('dt-hidden');
 
         st.weekMon = defaultWeekMon(st.todayIso || toIso(new Date()), st.tkbSessionName);
-        st.subTea = st.me.name;
-        st.absTea = '';
-        st.selMap.clear();
+        if (!st._prefillApplied) {
+          let pf = null;
+          try {
+            const rawPf = sessionStorage.getItem('sg_daythay_prefill_v1');
+            if (rawPf) {
+              const parsed = JSON.parse(rawPf);
+              sessionStorage.removeItem('sg_daythay_prefill_v1');
+              if (parsed && parsed.absTea && (!parsed.ts || (Date.now() - parsed.ts) < 180000)) {
+                pf = parsed;
+              }
+            }
+          } catch (_) {}
+          if (pf && findT(pf.absTea)) {
+            st._prefillApplied = true;
+            st.absTea = pf.absTea;
+            st.subTea = (pf.subTea && findT(pf.subTea)) ? pf.subTea : st.me.name;
+            st.selMap.clear();
+            const dIso = addDays(st.weekMon, (Number(pf.dow) || 2) - 2);
+            const sc = pf.sc === 'C' ? 'C' : 'S';
+            const per = Number(pf.period) || 1;
+            const cls = String(pf.className || '').trim().toUpperCase();
+            if (cls && per >= 1 && per <= 5) {
+              const k = `${dIso}|${sc}|${per}|${cls}`;
+              st.selMap.set(k, {
+                date: dIso,
+                dow: Number(pf.dow) || 2,
+                session: sc === 'C' ? 'Chiều' : 'Sáng',
+                period: per,
+                className: cls,
+                absentSubject: pf.subject || priSubj(st.absTea),
+                subSubjectOverride: '',
+                manual: false
+              });
+            }
+          } else {
+            st.subTea = st.me.name;
+            st.absTea = '';
+            st.selMap.clear();
+          }
+        }
         st.mSlots.clear(); st.manualOpen = false;
         updateBadge();
         switchTab(st.accepting ? 'form' : 'hist');

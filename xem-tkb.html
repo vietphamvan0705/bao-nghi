@@ -275,6 +275,48 @@
     .xt-cell-sub { font-size: 10.6px; font-weight: 600; color: #1d4ed8; }
     .xt-cell-tea { font-size: 10.6px; font-weight: 600; color: #475569; }
     .xt-cell-empty { color: #cbd5e1; font-size: 11px; }
+    .xt-slot-click {
+      cursor: pointer; transition: background 0.12s, box-shadow 0.12s;
+    }
+    .xt-slot-click:hover { background: #eff6ff !important; box-shadow: inset 0 0 0 1.5px #3b82f6; }
+    .xt-slot-click:active { background: #dbeafe !important; }
+    .xt-hint-bar {
+      padding: 5px 10px; background: #eff6ff; border-bottom: 1px solid #bfdbfe;
+      color: #1e40af; font-size: 11.4px; font-weight: 600; text-align: center;
+    }
+    .xt-sub-sec {
+      border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff;
+    }
+    .xt-sub-sec-head {
+      padding: 6px 10px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .xt-sub-sec-head.is-g1 { background: #ecfdf5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+    .xt-sub-sec-head.is-g2 { background: #eff6ff; color: #1e40af; border-bottom: 1px solid #bfdbfe; }
+    .xt-sub-sec-head.is-g3 { background: #f5f3ff; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
+    .xt-sub-item {
+      padding: 7px 9px; border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .xt-sub-item:last-child { border-bottom: none; }
+    .xt-sub-item.is-leave { background: #fff1f2; opacity: 0.85; }
+    .xt-sub-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .xt-sub-name { font-size: 13px; font-weight: 700; color: #0f172a; }
+    .xt-sub-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 11px; color: #475569; }
+    .xt-sub-tag {
+      padding: 1px 6px; border-radius: 999px; font-size: 10.4px; font-weight: 700;
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+    }
+    .xt-sub-tag.is-adj { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .xt-sub-tag.is-camp { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .xt-sub-tag.is-lv { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    .xt-sub-go {
+      height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #0d9488;
+      background: #f0fdfa; color: #0f766e; font-size: 11.6px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .xt-sub-go:active { background: #ccfbf1; }
 
     /* Bảng ma trận Toàn trường (khóa cột trái) */
     .xt-mat-tbl {
@@ -492,6 +534,7 @@
       const st = {
         apiUrl: '', formKey: '', todayIso: '', schoolName: 'TRƯỜNG THPT SÁNG SƠN',
         teachers: [], classes: [], tkbSlots: {}, tkbSessionName: '', tkbEffectiveWeek: '', tkbHistory: [],
+        recentLeaves: [],
         selSelf: '', me: null, pin: '',
         mode: 'teacher', // 'teacher' | 'class' | 'school'
         viewTeacher: '',
@@ -574,6 +617,30 @@
         try { return JSON.parse(txt); } catch (_) { throw new Error('Phản hồi máy chủ không hợp lệ.'); }
       }
 
+      function baseSubjName(s) {
+        let raw = String(s || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!raw) return '';
+        raw = raw
+          .replace(/^(?:ôn\s*tập|ôn\s*thi|ôn\s*tn|chuyên\s*đề|bồi\s*dưỡng)\s*/i, '')
+          .replace(/^(?:ôn|cđ|bd)(?:\s+|(?=[A-ZĐÀ-Ỹ]))/i, '')
+          .trim();
+        const k = stripVi(raw).replace(/\(.*?\)/g, '').trim();
+        if (k === 'toan') return 'Toán';
+        if (k === 'van' || k === 'ngu van') return 'Ngữ văn';
+        if (k === 'anh' || k === 'tieng anh' || k === 'ngngu' || k === 'ngoai ngu') return 'Tiếng Anh';
+        if (k === 'li' || k === 'ly' || k === 'vat li' || k === 'vat ly') return 'Vật lý';
+        if (k === 'hoa' || k === 'hoa hoc') return 'Hóa học';
+        if (k === 'sinh' || k === 'sinh hoc') return 'Sinh học';
+        if (k === 'su' || k === 'lich su') return 'Lịch sử';
+        if (k === 'dia' || k === 'dia li' || k === 'dia ly') return 'Địa lý';
+        if (k === 'tin' || k === 'tin hoc') return 'Tin học';
+        if (k === 'gdktpl' || k === 'ktpl' || k === 'gdcd') return 'GDKT&PL';
+        if (k === 'cn' || k === 'cong nghe' || k === 'cnghe' || k.startsWith('cn')) return 'Công nghệ';
+        if (k === 'gdtc' || k === 'the duc' || k === 'td') return 'GDTC';
+        if (k === 'gdqp' || k === 'qpan' || k === 'gdqpan') return 'GDQP-AN';
+        return raw;
+      }
+
       function priSubj(teaName) {
         const arr = (st.tkbSlots && st.tkbSlots[teaName]) || [];
         const cnt = new Map();
@@ -631,6 +698,7 @@
         if (meta.tkbSessionName != null) st.tkbSessionName = String(meta.tkbSessionName || '');
         if (meta.tkbEffectiveWeek != null) st.tkbEffectiveWeek = String(meta.tkbEffectiveWeek || '');
         if (Array.isArray(meta.tkbHistory)) st.tkbHistory = meta.tkbHistory;
+        if (Array.isArray(meta.recentLeaves)) st.recentLeaves = meta.recentLeaves;
 
         st.schoolDow = todayDowNum();
         st.schoolSess = defaultSessCode();
@@ -670,7 +738,8 @@
               tkbSlots: st.tkbSlots,
               tkbSessionName: st.tkbSessionName,
               tkbEffectiveWeek: st.tkbEffectiveWeek,
-              tkbHistory: st.tkbHistory
+              tkbHistory: st.tkbHistory,
+              recentLeaves: st.recentLeaves
             }),
             authUser: (old && old.authUser) || null
           }));
@@ -700,6 +769,216 @@
             $('xtModalBg').classList.remove('open');
             if (typeof st.pickCb === 'function') st.pickCb(b.dataset.pv);
           };
+        });
+      }
+
+      // ==================== GỢI Ý GV DẠY THAY KHI CLICK TIẾT ====================
+      function getMonOfToday() {
+        const d = parseIso(st.todayIso) || new Date();
+        const g = d.getDay();
+        d.setDate(d.getDate() + (g === 0 ? -6 : 1 - g));
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function addDaysIso(iso, n) {
+        const d = parseIso(iso);
+        if (!d) return iso;
+        d.setDate(d.getDate() + n);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function isTeacherOnLeaveAt(teaName, dow, sc) {
+        if (!Array.isArray(st.recentLeaves) || !st.recentLeaves.length) return false;
+        const targetDate = addDaysIso(getMonOfToday(), dow - 2);
+        const sessTxt = sc === 'C' ? 'Chiều' : 'Sáng';
+        const tKey = stripVi(teaName);
+        return st.recentLeaves.some((lv) => {
+          if (!lv || lv.status === 'rejected') return false;
+          if (stripVi(lv.teacherName || lv.teacher || '') !== tKey) return false;
+          const d = String(lv.date || '');
+          if (d !== targetDate) return false;
+          const s = String(lv.session || '').trim();
+          return !s || s === 'Cả ngày' || s === sessTxt;
+        });
+      }
+
+      function openSubSuggestModal(info) {
+        const old = document.getElementById('xtSubSuggestBg');
+        if (old) old.remove();
+
+        const { teacher, dow, sc, period, className, subject } = info;
+        const targetBaseSubj = baseSubjName(subject || priSubj(teacher));
+        const sessLbl = sc === 'C' ? 'Chiều' : 'Sáng';
+        const clsUp = String(className || '').trim().toUpperCase();
+
+        // Tính danh sách GV trống tiết (dow, sc, period)
+        const g1 = []; // Cùng môn & có mặt buổi này (ưu tiên liền tiết)
+        const g2 = []; // Cùng môn & trống cả buổi
+        const g3 = []; // Khác môn nhưng cùng dạy lớp này (đổi tiết / thay môn)
+
+        (st.teachers || []).forEach((t) => {
+          if (!t || !t.name || t.name === teacher) return;
+          const slots = (st.tkbSlots && st.tkbSlots[t.name]) || [];
+          let busyAtSlot = false;
+          const sessPeriods = [];
+          let teachesSameClass = false;
+          const subjSet = new Set();
+
+          slots.forEach((x) => {
+            const d = +x[0], s = x[1] === 'C' ? 'C' : 'S', p = +x[2];
+            const c = String(x[3] || '').trim().toUpperCase();
+            const sb = baseSubjName(x[4] || '');
+            if (sb) subjSet.add(sb);
+            if (c === clsUp) teachesSameClass = true;
+            if (d === dow && s === sc) {
+              if (p === period) busyAtSlot = true;
+              else if (p >= 1 && p <= 5) sessPeriods.push(p);
+            }
+          });
+          if (busyAtSlot) return;
+
+          const pSubj = baseSubjName(priSubj(t.name));
+          if (pSubj) subjSet.add(pSubj);
+          const sameSubj = !!(targetBaseSubj && subjSet.has(targetBaseSubj));
+          sessPeriods.sort((a, b) => a - b);
+          const uniqSess = Array.from(new Set(sessPeriods));
+          const isAdj = uniqSess.includes(period - 1) || uniqSess.includes(period + 1);
+          const onLeave = isTeacherOnLeaveAt(t.name, dow, sc);
+
+          const rec = {
+            name: t.name,
+            displayName: t.displayName || t.name,
+            subj: pSubj || priSubj(t.name) || '—',
+            weekTotal: slots.length,
+            sessPeriods: uniqSess,
+            isAdj,
+            onLeave,
+            teachesSameClass
+          };
+
+          if (sameSubj && uniqSess.length > 0) g1.push(rec);
+          else if (sameSubj) g2.push(rec);
+          else if (teachesSameClass) g3.push(rec);
+        });
+
+        const sortRec = (a, b) =>
+          (a.onLeave ? 1 : 0) - (b.onLeave ? 1 : 0)
+          || (b.isAdj ? 1 : 0) - (a.isAdj ? 1 : 0)
+          || (b.sessPeriods.length > 0 ? 1 : 0) - (a.sessPeriods.length > 0 ? 1 : 0)
+          || (a.weekTotal - b.weekTotal)
+          || a.displayName.localeCompare(b.displayName, 'vi');
+        g1.sort(sortRec); g2.sort(sortRec); g3.sort(sortRec);
+
+        const bg = document.createElement('div');
+        bg.id = 'xtSubSuggestBg';
+        bg.className = 'xt-modal-bg open';
+        document.body.appendChild(bg);
+        const close = () => bg.remove();
+        bg.onclick = (e) => { if (e.target === bg) close(); };
+
+        let qText = '';
+        const renderContent = () => {
+          const qn = stripVi(qText);
+          const filt = (arr) => arr.filter((r) => !qn || stripVi(`${r.displayName} ${r.subj}`).includes(qn));
+          const f1 = filt(g1), f2 = filt(g2), f3 = filt(g3);
+
+          const renderGroup = (title, cls, arr) => {
+            if (!arr.length) return '';
+            return `<div class="xt-sub-sec">
+              <div class="xt-sub-sec-head ${cls}"><span>${title}</span><span>${arr.length} GV</span></div>
+              ${arr.map((r) => {
+                const tags = [];
+                if (r.onLeave) tags.push('<span class="xt-sub-tag is-lv">⚠️ Đã báo nghỉ</span>');
+                if (r.isAdj) tags.push(`<span class="xt-sub-tag is-adj">Liền tiết • T${r.sessPeriods.join(', T')}</span>`);
+                else if (r.sessPeriods.length) tags.push(`<span class="xt-sub-tag is-camp">Có mặt • T${r.sessPeriods.join(', T')}</span>`);
+                else tags.push('<span class="xt-sub-tag">Trống cả buổi</span>');
+                if (r.teachesSameClass && cls === 'is-g3') tags.push(`<span class="xt-sub-tag">Dạy ${esc(clsUp)}</span>`);
+                return `<div class="xt-sub-item${r.onLeave ? ' is-leave' : ''}">
+                  <div class="xt-sub-info">
+                    <div class="xt-sub-name">${esc(r.displayName)} <span style="font-size:11.5px;font-weight:600;color:#475569;">(${esc(r.subj)})</span></div>
+                    <div class="xt-sub-meta">${tags.join('')}<span>${r.weekTotal}t/tuần</span></div>
+                  </div>
+                  <button type="button" class="xt-sub-go" data-go-sub="${esc(r.name)}">Kê khai ›</button>
+                </div>`;
+              }).join('')}
+            </div>`;
+          };
+
+          const groupsHtml = [
+            renderGroup(`⭐ Cùng môn ${targetBaseSubj || ''} & Có mặt buổi ${sessLbl}`, 'is-g1', f1),
+            renderGroup(`✅ Cùng môn ${targetBaseSubj || ''} (Trống cả buổi)`, 'is-g2', f2),
+            renderGroup(`🔄 Cùng dạy lớp ${clsUp} (Đổi tiết / Thay môn)`, 'is-g3', f3)
+          ].filter(Boolean).join('');
+
+          bg.innerHTML = `
+            <div class="xt-modal-card" style="max-width:480px;max-height:86dvh;">
+              <div class="xt-modal-head" style="background:linear-gradient(135deg,#0f766e,#0d9488);">
+                <div style="min-width:0;">
+                  <div style="font-size:14px;font-weight:700;line-height:1.25;">🔄 Gợi ý GV dạy thay</div>
+                  <div style="font-size:11.4px;color:#ccfbf1;margin-top:1px;">Thứ ${dow} • ${sessLbl} T${period} • Lớp ${esc(clsUp)} • ${esc(subject || '—')} (${esc(shortName(dispT(teacher)))})</div>
+                </div>
+                <button type="button" id="btnCloseSubSug" class="xt-modal-x" aria-label="Đóng">✕</button>
+              </div>
+              <div class="xt-modal-search">
+                <input type="text" id="inpSubSugSearch" class="xt-search-sm" value="${esc(qText)}" placeholder="Tìm nhanh tên GV hoặc môn..." />
+              </div>
+              <div class="xt-modal-list" style="gap:8px;padding:8px 10px;">
+                ${groupsHtml || '<div style="padding:20px;text-align:center;color:#64748b;font-size:13px;">Không có GV gợi ý phù hợp cho tiết này.</div>'}
+              </div>
+              <div style="padding:7px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-size:11px;color:#64748b;">Tính theo TKB tuần mới nhất đã đồng bộ</span>
+                <button type="button" id="btnCloseSubSugFoot" class="xt-mini-btn">Đóng</button>
+              </div>
+            </div>
+          `;
+
+          bg.querySelector('#btnCloseSubSug')?.addEventListener('click', close);
+          bg.querySelector('#btnCloseSubSugFoot')?.addEventListener('click', close);
+          const inp = bg.querySelector('#inpSubSugSearch');
+          if (inp) {
+            inp.oninput = (e) => {
+              qText = e.target.value;
+              const pos = e.target.selectionStart;
+              renderContent();
+              const inp2 = bg.querySelector('#inpSubSugSearch');
+              if (inp2) { inp2.focus(); try { inp2.setSelectionRange(pos, pos); } catch (_) {} }
+            };
+          }
+          bg.querySelectorAll('[data-go-sub]').forEach((btn) => {
+            btn.onclick = () => {
+              const subTea = btn.dataset.goSub || '';
+              try {
+                sessionStorage.setItem('sg_daythay_prefill_v1', JSON.stringify({
+                  absTea: teacher,
+                  subTea,
+                  dow,
+                  sc,
+                  period,
+                  className: clsUp,
+                  subject: subject || priSubj(teacher) || '',
+                  ts: Date.now()
+                }));
+              } catch (_) {}
+              location.href = './day-thay.html' + (location.search || '');
+            };
+          });
+        };
+
+        renderContent();
+      }
+
+      function wireSlotClicks(rootEl) {
+        rootEl.querySelectorAll('[data-slot-tea]').forEach((el) => {
+          el.addEventListener('click', () => {
+            openSubSuggestModal({
+              teacher: el.dataset.slotTea || '',
+              dow: Number(el.dataset.slotDow) || 2,
+              sc: el.dataset.slotSc === 'C' ? 'C' : 'S',
+              period: Number(el.dataset.slotP) || 1,
+              className: el.dataset.slotCls || '',
+              subject: el.dataset.slotSubj || ''
+            });
+          });
         });
       }
 
@@ -783,7 +1062,9 @@
               if (!items.length) {
                 rows += `<td${clsToday}><span class="xt-cell-empty">—</span></td>`;
               } else {
-                rows += `<td${clsToday}><div class="xt-cell-box">${items.map((it) => `<span class="xt-cell-main">${esc(it.cls)}</span><span class="xt-cell-sub">${esc(it.subj)}</span>`).join('')}</div></td>`;
+                const it0 = items[0];
+                const tdCls = d === tdDow ? 'is-today-col xt-slot-click' : 'xt-slot-click';
+                rows += `<td class="${tdCls}" data-slot-tea="${esc(st.viewTeacher)}" data-slot-dow="${d}" data-slot-sc="${sc}" data-slot-p="${p}" data-slot-cls="${esc(it0.cls)}" data-slot-subj="${esc(it0.subj)}" title="Chạm để xem gợi ý GV dạy thay"><div class="xt-cell-box">${items.map((it) => `<span class="xt-cell-main">${esc(it.cls)}</span><span class="xt-cell-sub">${esc(it.subj)}</span>`).join('')}</div></td>`;
               }
             }
             rows += '</tr>';
@@ -805,6 +1086,7 @@
               ${isMine ? '' : `<button type="button" class="xt-mine-btn" id="btnBackMine">Của tôi</button>`}
             </div>
           </div>
+          <div class="xt-hint-bar">💡 Chạm vào một tiết dạy bất kỳ để xem gợi ý GV dạy thay</div>
           <div class="xt-tbl-wrap">
             <table class="xt-tbl">
               <thead><tr>
@@ -839,6 +1121,7 @@
         $('btnBackMine')?.addEventListener('click', () => {
           if (st.me) { st.viewTeacher = st.me.name; renderTeacherView(card); }
         });
+        wireSlotClicks(card);
       }
 
       function renderClassView(card) {
@@ -868,7 +1151,9 @@
               if (!items.length) {
                 rows += `<td${clsToday}><span class="xt-cell-empty">—</span></td>`;
               } else {
-                rows += `<td${clsToday}><div class="xt-cell-box">${items.map((it) => `<span class="xt-cell-main">${esc(it.subj)}</span><span class="xt-cell-tea">${esc(it.teacherShort)}</span>`).join('')}</div></td>`;
+                const it0 = items[0];
+                const tdCls = d === tdDow ? 'is-today-col xt-slot-click' : 'xt-slot-click';
+                rows += `<td class="${tdCls}" data-slot-tea="${esc(it0.teacher)}" data-slot-dow="${d}" data-slot-sc="${sc}" data-slot-p="${p}" data-slot-cls="${esc(st.viewClass)}" data-slot-subj="${esc(it0.subj)}" title="Chạm để xem gợi ý GV dạy thay"><div class="xt-cell-box">${items.map((it) => `<span class="xt-cell-main">${esc(it.subj)}</span><span class="xt-cell-tea">${esc(it.teacherShort)}</span>`).join('')}</div></td>`;
               }
             }
             rows += '</tr>';
@@ -919,6 +1204,7 @@
             sub: `${(clsMap.get(c) || []).length} tiết`
           })), st.viewClass, (v) => { st.viewClass = v; renderClassView(card); });
         };
+        wireSlotClicks(card);
       }
 
       function renderSchoolView(card) {
@@ -966,7 +1252,8 @@
                       ${[1,2,3,4,5].map((p) => {
                         const arr = r.pMap[p];
                         if (!arr.length) return `<td><span class="xt-mat-empty">—</span></td>`;
-                        return `<td class="xt-mat-cell-busy">${arr.map((it) => `<span class="xt-mat-cls">${esc(it.cls)}</span><span class="xt-mat-sub">${esc(it.subj)}</span>`).join('')}</td>`;
+                        const it0 = arr[0];
+                        return `<td class="xt-mat-cell-busy xt-slot-click" data-slot-tea="${esc(r.t.name)}" data-slot-dow="${st.schoolDow}" data-slot-sc="${st.schoolSess}" data-slot-p="${p}" data-slot-cls="${esc(it0.cls)}" data-slot-subj="${esc(it0.subj)}" title="Chạm để xem gợi ý GV dạy thay">${arr.map((it) => `<span class="xt-mat-cls">${esc(it.cls)}</span><span class="xt-mat-sub">${esc(it.subj)}</span>`).join('')}</td>`;
                       }).join('')}
                     </tr>`;
                   }).join('') : '<tr><td colspan="6" style="padding:20px;color:#64748b;">Không có GV phù hợp bộ lọc.</td></tr>'}
@@ -999,7 +1286,8 @@
                       ${[1,2,3,4,5].map((p) => {
                         const arr = pMap[p];
                         if (!arr.length) return `<td><span class="xt-mat-empty">—</span></td>`;
-                        return `<td class="xt-mat-cell-busy">${arr.map((it) => `<span class="xt-mat-cls" style="color:#1e40af;">${esc(it.subj)}</span><span class="xt-mat-sub">${esc(it.teacherShort)}</span>`).join('')}</td>`;
+                        const it0 = arr[0];
+                        return `<td class="xt-mat-cell-busy xt-slot-click" data-slot-tea="${esc(it0.teacher)}" data-slot-dow="${st.schoolDow}" data-slot-sc="${st.schoolSess}" data-slot-p="${p}" data-slot-cls="${esc(cls)}" data-slot-subj="${esc(it0.subj)}" title="Chạm để xem gợi ý GV dạy thay">${arr.map((it) => `<span class="xt-mat-cls" style="color:#1e40af;">${esc(it.subj)}</span><span class="xt-mat-sub">${esc(it.teacherShort)}</span>`).join('')}</td>`;
                       }).join('')}
                     </tr>`;
                   }).join('') : '<tr><td colspan="6" style="padding:20px;color:#64748b;">Không có lớp phù hợp.</td></tr>'}
@@ -1068,6 +1356,7 @@
         card.querySelectorAll('[data-jump-cls]').forEach((td) => {
           td.onclick = () => { st.viewClass = td.dataset.jumpCls; st.mode = 'class'; renderWorkspace(); };
         });
+        wireSlotClicks(card);
       }
 
       // ==================== EVENTS & BOOT ====================
