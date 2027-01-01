@@ -742,6 +742,27 @@
       color: #be123c;
       border-color: #fecdd3;
     }
+    /* Nút bấm, viên thuốc & ô chọn chuẩn iOS 27 Liquid Glass */
+    .dt-btn,
+    .dt-btn-primary,
+    .dt-btn-sm,
+    .dt-wk-nav-btn,
+    .dt-wk-title {
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    .dt-btn:active,
+    .dt-btn-primary:active,
+    .dt-btn-sm:active {
+      transform: scale(0.96);
+    }
+    .dt-picker,
+    .dt-input,
+    .dt-banner,
+    .dt-tkb-panel {
+      border-radius: 14px;
+    }
     .dt-footer {
       margin-top: auto;
       padding: 14px 8px 6px;
