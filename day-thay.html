@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#edf3fb" />
+  <meta name="theme-color" content="#f2f2f7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Dạy thay GV" />
@@ -664,26 +664,30 @@
     @keyframes dtPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
     @keyframes dtSpin { to { transform: rotate(360deg); } }
 
-    /* ==================== iOS 27 LIQUID GLASS UI ==================== */
+    /* ==================== iOS NATIVE CLEAN LIGHT UI (Tối giản, nền sạch, dễ nhìn & dễ thao tác) ==================== */
+    html, body, .dt-page {
+      background: #f2f2f7 !important;
+      color: #0f172a;
+    }
     .dt-header {
       position: sticky;
       top: 0;
       z-index: 9000;
       padding: calc(10px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 10px max(12px, env(safe-area-inset-left, 0px));
-      background: rgba(242, 247, 255, 0.80);
-      backdrop-filter: blur(26px) saturate(195%);
-      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       color: #0f172a;
-      border-bottom: 1px solid rgba(191, 219, 254, 0.8);
-      box-shadow: 0 4px 18px rgba(30, 64, 175, 0.07), inset 0 -1px 0 rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
     .dt-org {
-      color: #1d4ed8;
-      opacity: 0.82;
+      color: #64748b;
+      opacity: 1;
       letter-spacing: 0.35px;
     }
     .dt-title {
-      color: #1e3a8a;
+      color: #0f172a;
       font-size: clamp(14.5px, 3.8vw, 16px);
       margin-top: 2px;
     }
@@ -696,165 +700,195 @@
       border-radius: 999px;
       padding: 3px;
       margin-top: 8px;
-      background: rgba(30, 64, 175, 0.10);
-      border: 1px solid rgba(30, 64, 175, 0.16);
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+      background: #e5e7eb;
+      border: 1px solid #d1d5db;
+      box-shadow: none;
     }
     .dt-ps-btn {
       border-radius: 999px;
-      color: #1e40af;
+      color: #475569;
     }
     .dt-ps-btn.active {
       background: #ffffff;
-      color: #1d4ed8;
-      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.18), inset 0 1px 0 #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
     }
     .dt-main {
       padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     }
     .dt-card {
-      border-radius: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .dt-hwk-head {
-      background: linear-gradient(90deg, #e8f1ff 0%, #f3f7ff 100%);
-      color: #1e3a8a;
-      border-bottom: 1px solid #dbeafe;
+    .dt-card-head,
+    .dt-card-head.is-teal {
+      background: #ffffff;
+      color: #0f172a;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 9px 12px;
     }
+    .dt-card-head.is-teal span { color: #475569 !important; }
+    .dt-card-body { padding: 10px 11px; gap: 8px; }
+    .dt-hwk-head,
     .dt-hwk-head.is-this {
-      background: linear-gradient(90deg, #e6f7f5 0%, #f0fdfa 100%);
-      color: #0f766e;
-      border-bottom: 1px solid #ccfbf1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
     }
     .dt-hwk-head.is-lock,
     .dt-wk-title.is-lock {
-      background: linear-gradient(90deg, #fff1f2 0%, #fff5f7 100%);
-      color: #be123c;
-      border-color: #fecdd3;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
     }
     .dt-hwk-head .dt-hwk-cnt {
-      background: rgba(255, 255, 255, 0.92);
-      color: #1e3a8a;
-      border: 1px solid rgba(191, 219, 254, 0.9);
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
     }
     .dt-hwk-head.is-lock .dt-hwk-cnt {
-      background: #ffe4e6;
-      color: #be123c;
-      border-color: #fecdd3;
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
     }
-    /* Nút bấm, viên thuốc & ô chọn chuẩn iOS 27 Liquid Glass */
     .dt-btn,
     .dt-btn-primary,
     .dt-btn-sm,
     .dt-wk-nav-btn,
     .dt-wk-title {
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.48);
-      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+      border-radius: 10px;
+      box-shadow: none;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
     .dt-btn:active,
     .dt-btn-primary:active,
     .dt-btn-sm:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
     .dt-picker,
     .dt-input,
     .dt-banner,
     .dt-tkb-panel {
-      border-radius: 14px;
+      border-radius: 12px;
     }
-    /* Đồng bộ 100% tông Xanh dương iOS tươi sắc nét & phối màu chữ 2 cấp rõ nét (v372) */
-    .dt-card {
-      background: rgba(255, 255, 255, 0.96);
-      border-color: #93c5fd;
+    .dt-picker {
+      min-height: 40px;
+      padding: 6px 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13.5px;
+      box-shadow: none;
     }
-    .dt-card-head,
-    .dt-card-head.is-teal {
-      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 100%);
-      color: #1e3a8a;
-      border-bottom: 1px solid #93c5fd;
-    }
-    .dt-card-head.is-teal span { color: #1e40af !important; }
+    .dt-picker .txt.ph { color: #64748b; opacity: 1; font-weight: 500; }
+    .dt-picker .arr { background: #f1f5f9; color: #334155; width: 22px; height: 22px; }
+    .dt-picker.has-val { border-color: #2563eb; background: #ffffff; color: #0f172a; box-shadow: none; }
+    .dt-picker.has-val .arr { background: #2563eb; color: #ffffff; }
     #btnPickAbs {
-      border-color: #60a5fa;
-      background: #eff6ff;
-      color: #1e3a8a;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+      border-color: #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: none;
     }
-    #btnPickAbs:active { background: #dbeafe; border-color: #1d4ed8; }
-    #btnPickAbs .txt.ph { color: #1e40af; opacity: 0.92; font-weight: 700; }
-    #btnPickAbs .arr { background: #2563eb; color: #ffffff; }
+    #btnPickAbs:active { background: #f8fafc; border-color: #2563eb; }
+    #btnPickAbs .txt.ph { color: #475569; opacity: 1; font-weight: 600; }
+    #btnPickAbs .arr { background: #f1f5f9; color: #0f172a; }
     #btnPickAbs.has-val {
-      border-color: #1d4ed8;
-      background: #dbeafe;
-      color: #1e3a8a;
-      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.18);
+      border-color: #2563eb;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: none;
     }
-    #btnPickAbs.has-val .arr { background: #1e3a8a; color: #ffffff; }
+    #btnPickAbs.has-val .arr { background: #2563eb; color: #ffffff; }
+    .dt-tkb-panel {
+      border: 1px solid #cbd5e1;
+      box-shadow: none;
+    }
     .dt-wk-nav {
-      background: #e0edff;
-      border-bottom-color: #93c5fd;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 4px 5px;
+    }
+    .dt-wk-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      min-height: 34px;
     }
     .dt-wk-title {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border: 1px solid #1e40af;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.24);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      box-shadow: none;
+      padding: 5px 10px;
     }
-    .dt-wk-title .dt-wk-tag { color: #dbeafe; }
+    .dt-wk-title .dt-wk-tag { color: #64748b; }
     .dt-tkb-tbl thead th {
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-      border-bottom: 1.5px solid #1e3a8a;
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      border-bottom: 1.5px solid #94a3b8;
+      padding: 4px 2px;
     }
     .dt-tkb-tbl thead th.col-p {
-      background: #1e3a8a;
-      color: #ffffff;
+      background: #f1f5f9;
+      color: #334155;
     }
     .dt-tkb-tbl thead th.is-today {
-      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
-      color: #ffffff;
+      background: #ecfdf5;
+      color: #065f46;
     }
-    .dt-tkb-sess-row.is-m td { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
-    .dt-tkb-sess-row.is-a td { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+    .dt-tkb-sess-row.is-m td,
+    .dt-tkb-sess-row.is-a td {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      padding: 4px 6px;
+    }
+    .dt-p-num,
+    .dt-p-num.is-a {
+      background: #f8fafc;
+      color: #334155;
+    }
     .dt-cell-btn.t-0,
     .dt-cell-btn.t-1,
     .dt-cell-btn.t-2,
     .dt-cell-btn.t-3,
     .dt-cell-btn.t-4,
     .dt-cell-btn.t-5 {
-      background: linear-gradient(135deg, #dbeafe 0%, #c7dfff 100%);
-      border-color: #60a5fa;
-      color: #1e3a8a;
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #0f172a;
+      min-height: 28px;
     }
-    .dt-cell-btn .dt-cell-sub { color: #1e40af; opacity: 1; }
+    .dt-cell-btn .dt-cell-sub { color: #475569; opacity: 1; }
     .dt-modal-head {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border-bottom: none;
+      background: #ffffff;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
     }
     .dt-modal-close {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.45);
-      color: #ffffff;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
     }
-    /* Bảng Đã gửi: đầu bảng xanh rõ, 2 cấp màu chữ sắc nét + badge trạng thái */
     .dt-htbl-mob th {
-      background: #dbeafe;
-      color: #1e3a8a;
-      border-color: #93c5fd;
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
     }
-    .dt-htbl-mob td { border-color: #cbd5e1; color: #1e293b; }
+    .dt-htbl-mob td { border-color: #e2e8f0; color: #1e293b; }
     .dt-htbl-mob td.c-day,
-    .dt-htbl-mob td.c-sess { background: #f1f6ff; color: #1e3a8a; font-weight: 700; }
+    .dt-htbl-mob td.c-sess { background: #f8fafc; color: #0f172a; font-weight: 700; }
     .dt-htbl-mob .m-per strong { color: #0f172a; }
-    .dt-htbl-mob .m-per span { color: #1d4ed8; font-weight: 700; }
+    .dt-htbl-mob .m-per span { color: #475569; font-weight: 700; }
     .dt-htbl-mob .m-pair-abs { color: #0f172a; font-weight: 700; }
     .dt-htbl-mob .m-pair-sub { color: #1d4ed8; font-weight: 700; margin-top: 2px; }
-    .dt-hpair-tag.is-paid { color: #047857; background: #d1fae5; border-color: #6ee7b7; }
-    .dt-hpair-tag.is-swap { color: #1d4ed8; background: #dbeafe; border-color: #93c5fd; }
-    .dt-hpair-tag.is-abs { color: #b91c1c; background: #fee2e2; border-color: #fca5a5; }
+    .dt-hpair-tag.is-paid { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+    .dt-hpair-tag.is-swap { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .dt-hpair-tag.is-abs { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
     .dt-footer {
       margin-top: auto;
       padding: 14px 8px 6px;
@@ -880,11 +914,11 @@
       height: 58px;
       padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.74);
-      backdrop-filter: blur(26px) saturate(195%);
-      -webkit-backdrop-filter: blur(26px) saturate(195%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
     .dt-bottom-bar::after {
       display: none;
