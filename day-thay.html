@@ -763,6 +763,98 @@
     .dt-tkb-panel {
       border-radius: 14px;
     }
+    /* Đồng bộ 100% tông Xanh dương iOS & phối màu chữ 2 cấp rõ nét (v371) */
+    .dt-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: #dbeafe;
+    }
+    .dt-card-head,
+    .dt-card-head.is-teal {
+      background: linear-gradient(90deg, #eef5ff 0%, #f6f9ff 100%);
+      color: #1e3a8a;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .dt-card-head.is-teal span { color: #475569 !important; }
+    #btnPickAbs {
+      border-color: #93c5fd;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.07);
+    }
+    #btnPickAbs:active { background: #eff6ff; border-color: #2563eb; }
+    #btnPickAbs .txt.ph { color: #475569; opacity: 1; font-weight: 600; }
+    #btnPickAbs .arr { background: #e0edff; color: #1d4ed8; }
+    #btnPickAbs.has-val {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+    }
+    #btnPickAbs.has-val .arr { background: #1d4ed8; color: #ffffff; }
+    .dt-wk-nav {
+      background: #f1f6ff;
+      border-bottom-color: #dbeafe;
+    }
+    .dt-wk-title {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      box-shadow: 0 1px 4px rgba(30, 64, 175, 0.08);
+    }
+    .dt-wk-title .dt-wk-tag { color: #475569; }
+    .dt-tkb-tbl thead th {
+      background: #e8f1ff;
+      color: #1e3a8a;
+      border-color: #cbd5e1;
+      border-bottom: 1.5px solid #93c5fd;
+    }
+    .dt-tkb-tbl thead th.col-p {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+    .dt-tkb-tbl thead th.is-today {
+      background: #dcfce7;
+      color: #065f46;
+    }
+    .dt-tkb-sess-row.is-m td { background: #eef5ff; color: #1e3a8a; border-color: #cbd5e1; }
+    .dt-tkb-sess-row.is-a td { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .dt-cell-btn.t-0,
+    .dt-cell-btn.t-1,
+    .dt-cell-btn.t-2,
+    .dt-cell-btn.t-3,
+    .dt-cell-btn.t-4,
+    .dt-cell-btn.t-5 {
+      background: #f0f6ff;
+      border-color: #bfdbfe;
+      color: #0f172a;
+    }
+    .dt-cell-btn .dt-cell-sub { color: #475569; opacity: 1; }
+    .dt-modal-head {
+      background: linear-gradient(90deg, #e8f1ff 0%, #f3f7ff 100%);
+      color: #1e3a8a;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .dt-modal-close {
+      background: #ffffff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+    /* Bảng Đã gửi: gom về 2 cấp màu chữ rõ nét (Đen mực + Xanh dương + 1 badge trạng thái) */
+    .dt-htbl-mob th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-color: #cbd5e1;
+    }
+    .dt-htbl-mob td { border-color: #e2e8f0; color: #334155; }
+    .dt-htbl-mob td.c-day,
+    .dt-htbl-mob td.c-sess { background: #f8fafc; color: #334155; }
+    .dt-htbl-mob .m-per strong { color: #0f172a; }
+    .dt-htbl-mob .m-per span { color: #475569; }
+    .dt-htbl-mob .m-pair-abs { color: #0f172a; font-weight: 700; }
+    .dt-htbl-mob .m-pair-sub { color: #1d4ed8; font-weight: 700; margin-top: 2px; }
+    .dt-hpair-tag.is-paid { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+    .dt-hpair-tag.is-swap { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .dt-hpair-tag.is-abs { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
     .dt-footer {
       margin-top: auto;
       padding: 14px 8px 6px;
