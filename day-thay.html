@@ -716,6 +716,50 @@
       border-radius: 18px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
+    .dt-hwk-head {
+      background: linear-gradient(90deg, #e8f1ff 0%, #f3f7ff 100%);
+      color: #1e3a8a;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .dt-hwk-head.is-this {
+      background: linear-gradient(90deg, #e6f7f5 0%, #f0fdfa 100%);
+      color: #0f766e;
+      border-bottom: 1px solid #ccfbf1;
+    }
+    .dt-hwk-head.is-lock,
+    .dt-wk-title.is-lock {
+      background: linear-gradient(90deg, #fff1f2 0%, #fff5f7 100%);
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .dt-hwk-head .dt-hwk-cnt {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1e3a8a;
+      border: 1px solid rgba(191, 219, 254, 0.9);
+    }
+    .dt-hwk-head.is-lock .dt-hwk-cnt {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .dt-footer {
+      margin-top: auto;
+      padding: 14px 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+    }
+    .dt-footer img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
     .dt-bottom-bar {
       left: max(12px, env(safe-area-inset-left, 0px));
       right: max(12px, env(safe-area-inset-right, 0px));
@@ -880,6 +924,10 @@
           <div id="dtHistList" class="dt-hist-list"></div>
         </div>
       </section>
+      <footer class="dt-footer">
+        <img src="icons/school-logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <span>Trường THPT Sáng Sơn • Cổng kê khai dạy thay &amp; đổi giờ</span>
+      </footer>
     </main>
   </div>
 
