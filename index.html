@@ -1834,11 +1834,11 @@
       background: #0f766e; border-color: #0f766e; color: #ffffff;
     }
     .bn-cal-month-title {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      border: 1px solid #0f766e;
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      border: 1px solid #2563eb;
       color: #ffffff;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
       min-height: 34px;
     }
     .bn-cal-wrap {
@@ -1853,7 +1853,19 @@
       border-bottom: 1px solid #0f766e;
     }
     .bn-cal-head div { border-right-color: rgba(255, 255, 255, 0.24); padding: 6px 2px; }
-    .bn-cal-wk-row.is-next-week .bn-cal-wk-strip { background: #f4f9f9; color: #115e59; }
+    .bn-cal-wk-strip {
+      background: #ccfbf1 !important;
+      color: #115e59 !important;
+      border-top: 1px solid #99f6e4 !important;
+      border-bottom: 1px solid #99f6e4 !important;
+      font-weight: 700 !important;
+    }
+    .bn-cal-wk-row.is-next-week .bn-cal-wk-strip {
+      background: #dbeafe !important;
+      color: #1e3a8a !important;
+      border-top: 1px solid #bfdbfe !important;
+      border-bottom: 1px solid #bfdbfe !important;
+    }
     .bn-cal-cell { min-height: 44px; }
     .bn-cal-cell .bn-c-num { color: #115e59; }
     .bn-cal-cell:hover:not(:disabled):not(.is-past):not(.is-locked) {
