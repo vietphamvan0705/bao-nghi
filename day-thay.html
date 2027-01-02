@@ -711,7 +711,7 @@
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
     }
     .dt-main {
-      padding-bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
     .dt-card {
       background: #ffffff;
@@ -924,7 +924,7 @@
     .dt-hpair-tag.is-abs { color: #b91c1c; background: #fee2e2; border-color: #fca5a5; }
     .dt-footer {
       margin-top: auto;
-      padding: 14px 8px 18px;
+      padding: 10px 8px 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -966,11 +966,12 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .dt-sync-pill {
-      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-      background: rgba(255, 255, 255, 0.80);
+      top: calc(54px + env(safe-area-inset-top, 0px)) !important;
+      bottom: auto !important;
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(18px) saturate(180%);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     }
     .dt-modal-card {

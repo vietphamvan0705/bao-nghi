@@ -1700,7 +1700,7 @@
       margin-top: 1px;
     }
     .bn-main {
-      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
     .bn-portal-switch {
       border-radius: 999px;
@@ -1720,7 +1720,7 @@
       box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
     }
     .bn-footer {
-      padding-bottom: 18px;
+      padding: 10px 8px 6px;
     }
     .bn-card,
     .bn-card.is-step1,
@@ -1966,12 +1966,13 @@
       width: auto !important;
       max-width: calc(100vw - 32px) !important;
       margin: 0 !important;
-      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      top: calc(54px + env(safe-area-inset-top, 0px)) !important;
+      bottom: auto !important;
       padding: 5px 14px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(18px) saturate(180%);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     }
     .bn-modal-box {
